@@ -22,11 +22,11 @@ const Blogs = () => {
   });
 
   return (
-    <div className="pt-11 min-h-screen">
+    <div className="pt-11 min-h-screen pl-0 md:pl-64">
       <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
         {/* Search and filter */}
         <div className="mb-6 flex flex-col sm:flex-row gap-4">
-          <div className="flex-grow">
+          <div className="grow">
             <input
               type="text"
               placeholder="Search articles..."
@@ -67,7 +67,7 @@ const Blogs = () => {
                   />
                 </div>
               )}
-              <div className="p-4 flex-grow">
+              <div className="p-4 grow">
                 <div className="flex items-center mb-4">
                   <img
                     src={article.user.profile_image_90}

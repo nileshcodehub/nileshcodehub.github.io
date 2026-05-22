@@ -111,7 +111,7 @@ function ContactForm() {
         >
           <h1
             id="ContactMe"
-            className="text-4xl font-bold bg-gradient-to-r from-amber-400 to-yellow-500 bg-clip-text text-transparent mb-4"
+            className="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase leading-none mb-4"
           >
             Get In Touch
           </h1>
@@ -129,16 +129,16 @@ function ContactForm() {
           viewport={{ once: true }}
         >
           <motion.h2
-            className="text-xl font-semibold text-white mb-4 text-center"
+            className="label-mono text-label-mono text-secondary mb-4 text-center"
             variants={itemVariants}
           >
-            Quick Contact
+            QUICK CONTACT
           </motion.h2>
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
             {/* Email */}
             <motion.div
               onClick={handleOpenMail}
-              className="group cursor-pointer flex items-center bg-gradient-to-r from-zinc-800 to-zinc-700 hover:from-amber-500 hover:to-yellow-500 p-4 rounded-xl min-w-max sm:w-auto justify-center gap-3 border border-zinc-600 hover:border-amber-400 shadow-md"
+              className="group cursor-pointer flex items-center bg-zinc-800 p-4 rounded-none min-w-max sm:w-auto justify-center gap-3 border border-zinc-700 shadow-none"
               variants={itemVariants}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -156,7 +156,7 @@ function ContactForm() {
             {/* Phone */}
             <motion.div
               onClick={handleCall}
-              className="group cursor-pointer flex items-center bg-gradient-to-r from-zinc-800 to-zinc-700 hover:from-amber-500 hover:to-yellow-500 p-4 rounded-xl min-w-max sm:w-auto justify-center gap-3 border border-zinc-600 hover:border-amber-400 shadow-md"
+              className="group cursor-pointer flex items-center bg-zinc-800 p-4 rounded-none min-w-max sm:w-auto justify-center gap-3 border border-zinc-700 shadow-none"
               variants={itemVariants}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -181,7 +181,7 @@ function ContactForm() {
 
         {/* Contact Form */}
         <motion.div
-          className="bg-zinc-900 rounded-2xl shadow-2xl border border-zinc-800 overflow-hidden"
+          className="bg-zinc-900 rounded-none border border-zinc-800 overflow-hidden"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -211,7 +211,7 @@ function ContactForm() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Your full name"
-                  className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400"
+                  className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-none text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400"
                   required
                 />
               </motion.div>
@@ -231,7 +231,7 @@ function ContactForm() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="nilesh.document1@gmail.com"
-                  className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400"
+                  className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-none text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400"
                   required
                 />
               </motion.div>
@@ -251,7 +251,7 @@ function ContactForm() {
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder="What's this about?"
-                  className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400"
+                  className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-none text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400"
                   required
                 />
               </motion.div>
@@ -271,7 +271,7 @@ function ContactForm() {
                   onChange={handleChange}
                   placeholder="Tell me more about your project..."
                   rows="6"
-                  className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400 resize-vertical"
+                  className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-none text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400 resize-vertical"
                   required
                 />
               </motion.div>
@@ -280,7 +280,7 @@ function ContactForm() {
               <motion.button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-gradient-to-r from-amber-400 to-yellow-500 text-black font-bold py-4 px-6 rounded-lg shadow-md hover:from-amber-500 hover:to-yellow-600 focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                className="w-full border border-primary label-mono text-label-mono uppercase font-bold py-4 px-6 rounded-none hover:bg-primary hover:text-on-primary focus:ring-2 disabled:opacity-50"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 variants={itemVariants}
@@ -293,7 +293,7 @@ function ContactForm() {
           {/* Status Message */}
           {status && (
             <motion.div
-              className={`mt-6 p-4 rounded-lg ${status.includes("successfully")
+              className={`mt-6 p-4 rounded-none ${status.includes("successfully")
                   ? "bg-green-800 border border-green-600 text-green-200"
                   : "bg-red-800 border border-red-600 text-red-200"
                 }`}
@@ -308,7 +308,7 @@ function ContactForm() {
 
         {/* Footer */}
         <motion.div
-          className="bg-zinc-800/50 px-8 py-4 border-t border-zinc-700 mt-6 rounded-lg"
+          className="bg-zinc-800/50 px-8 py-4 border-t border-zinc-700 mt-6 rounded-none"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6 }}

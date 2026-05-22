@@ -1,3 +1,5 @@
+
+// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 
 const lineVariants = {
@@ -60,7 +62,7 @@ export const EachItem = ({
   image,
 }) => {
   return (
-    <div className="flex justify-between flex-col md:flex-row relative">
+          <div className="flex justify-between flex-col md:flex-row relative">
       {/* Timeline Line */}
       <motion.div
         className="absolute left-0 top-0 bottom-0 border-l-2 border-yellow-400"
@@ -80,7 +82,7 @@ export const EachItem = ({
       />
 
       {/* Text Content */}
-      <div className="flex flex-col ml-8 flex-1">
+            <div className="flex flex-col ml-8 flex-1">
         <motion.h3
           className="text-xl font-semibold"
           initial="hidden"
@@ -138,20 +140,20 @@ export const EachItem = ({
       </div>
 
       {/* Right Image */}
-      {image && (
+            {image && (
         <motion.div
-          className="flex-shrink-0 w-full pl-12 md:w-auto mt-4 md:mt-0 md:ml-4"
+          className="shrink-0 w-full pl-12 md:w-auto mt-4 md:mt-0 md:ml-4"
           variants={imageVariants}
           initial="hidden"
           whileInView="visible"
           whileHover="hover"
           viewport={{ once: true }}
         >
-          <img
-            src={image}
-            alt={title}
-            className="w-full h-auto max-h-72 md:h-44 md:w-auto object-cover rounded-lg shadow-lg"
-          />
+                <img
+                  src={image}
+                  alt={title}
+                  className="w-full h-auto max-h-72 md:h-44 md:w-auto object-cover rounded-lg shadow-lg noir-image"
+                />
         </motion.div>
       )}
     </div>

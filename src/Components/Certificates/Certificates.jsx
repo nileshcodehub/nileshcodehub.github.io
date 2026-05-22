@@ -35,17 +35,15 @@ const Certificates = () => {
         >
           <Heading text="Certificates" borderHeight={"h-9"} />
           <div className="ml-6 space-y-10">
-            {certificates.map((cert, index) => (
-              <motion.div key={index} variants={fadeInUp}>
-                <EachItem
-                  title={cert.title}
-                  institution={cert.institution}
-                  duration={cert.duration}
-                  description={cert.description}
-                  image={cert.image || ""}
-                />
-              </motion.div>
-            ))}
+              {certificates.map((cert) => (
+                <div key={cert.id} className="border border-primary p-4">
+                  <div className="w-full h-40 flex items-center justify-center overflow-hidden">
+                    <img src={cert.image} alt={cert.title} className="max-w-full max-h-full object-contain noir-image" />
+                  </div>
+                  <h4 className="mt-2 font-headline-sm">{cert.title}</h4>
+                  <p className="text-sm text-primary label-mono">{cert.institution}</p>
+                </div>
+              ))}
           </div>
         </motion.div>
       )}

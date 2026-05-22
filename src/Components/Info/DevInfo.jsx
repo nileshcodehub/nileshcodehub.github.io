@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import Typewriter from "../../SharedComponent/Typewriter/Typewriter";
 import { handleCall, scrollToSection } from "../../utils";
 import { BsWhatsapp } from "react-icons/bs";
 import { FaFacebookF, FaLinkedinIn, FaPhoneAlt } from "react-icons/fa";
 import userProfile from "./../../constant/constant.jsx";
+
+// eslint-disable-next-line no-unused-vars
+import { motion } from "framer-motion";
 
 function DevInfo() {
   const {
@@ -15,17 +17,6 @@ function DevInfo() {
     profileLinks,
   } = userProfile;
   const { facebook, linkedin, whatsapp, phone } = profileLinks || {};
-
-  // Variants
-  const letterVariant = {
-    hidden: { opacity: 0, y: 50, rotate: -15 },
-    visible: (i) => ({
-      opacity: 1,
-      y: 0,
-      rotate: 0,
-      transition: { delay: i * 0.05, type: "spring", stiffness: 120 },
-    }),
-  };
 
   const floatAnim = {
     animate: {
@@ -57,11 +48,11 @@ function DevInfo() {
   return (
     <div
       id="Home"
-      className="text-white min-h-fit shadow-xl mt-8 relative overflow-hidden"
+      className="text-white min-h-fit hard-shadow mt-8 relative overflow-hidden"
     >
       {/* Animated Gradient Background */}
       <motion.div
-        className="absolute inset-0 bg-gradient-to-r from-gray-900 via-black to-gray-900"
+        className="absolute inset-0 bg-linear-to-r from-gray-900 via-black to-gray-900"
         animate={{
           backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
         }}
@@ -77,36 +68,21 @@ function DevInfo() {
         {/* Left Section */}
         <div className="max-w-lg mb-8 md:mb-0 text-center md:text-left">
           {/* Split Heading Animation */}
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 flex flex-wrap justify-center md:justify-start">
-            {"I'M"}&nbsp;
-            {profileName.split("").map((char, i) => (
-              <motion.span
-                key={i}
-                custom={i}
-                variants={letterVariant}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="text-yellow-500 inline-block"
-              >
-                {char}
-              </motion.span>
-            ))}
+          <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase leading-none mb-4">
+            <span className="label-mono text-label-mono mr-3">I'M</span>
+            <span className="font-headline-lg">{profileName}</span>
           </h1>
 
           {/* Typewriter with blur entrance */}
           <motion.div
-            className="text-xl mb-6 flex"
+            className="mb-6"
             initial={{ opacity: 0, filter: "blur(10px)" }}
             whileInView={{ opacity: 1, filter: "blur(0px)" }}
             transition={{ duration: 1, delay: 0.3 }}
             viewport={{ once: true }}
           >
-            <Typewriter
-              texts={typeWriterTexts}
-              speed={100}
-              delayBetweenTexts={1000}
-            />
+            <div className="label-mono text-label-mono text-secondary mb-2">{typeWriterTexts[0]}</div>
+            <Typewriter texts={typeWriterTexts} speed={100} delayBetweenTexts={1000} />
           </motion.div>
 
           {/* Description with sentence slide-in */}
@@ -126,7 +102,7 @@ function DevInfo() {
 
           {/* Breathing Button */}
           <motion.button
-            className="bg-yellow-500 text-gray-800 px-6 py-2 rounded-full font-bold hover:bg-yellow-600"
+            className="label-mono text-label-mono border-2 border-primary px-6 py-3 text-primary hover:bg-primary hover:text-on-primary transition-all duration-75 uppercase"
             onClick={() => scrollToSection("ContactMe")}
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -134,7 +110,7 @@ function DevInfo() {
             animate={breathingButton.animate}
             viewport={{ once: true }}
           >
-            Contact Me
+            ENCRYPT
           </motion.button>
         </div>
 
@@ -150,7 +126,7 @@ function DevInfo() {
         >
           {profileImage && (
             <motion.div
-              className="rounded-lg w-auto border border-neutral-700 overflow-hidden"
+              className="w-auto border border-primary overflow-hidden hard-shadow"
               initial={{ clipPath: "inset(0 100% 0 0)" }}
               whileInView={{ clipPath: "inset(0 0% 0 0)" }}
               transition={{ duration: 1.2, ease: "easeInOut" }}
@@ -159,15 +135,15 @@ function DevInfo() {
               <motion.img
                 src={profileImage}
                 alt={profileName}
-                className="min-w-[330px] min-h-[330px] rounded-lg w-auto md:w-auto hover:drop-shadow-border relative"
-                whileHover={{ scale: 1.05, rotate: 2 }}
+                className="min-w-82 min-h-82 w-auto md:w-auto noir-image"
+                whileHover={{ scale: 1.02, rotate: 1 }}
                 transition={{ duration: 0.4 }}
               />
             </motion.div>
           )}
 
           {/* Social Icons with radial burst + float loop */}
-          <div className="absolute right-0 bottom-0 flex md:flex-col space-x-4 md:space-x-0 md:space-y-4 bg-gray-800 p-2 rounded-tl-lg">
+          <div className="absolute right-0 bottom-0 flex md:flex-col space-x-4 md:space-x-0 md:space-y-4 bg-transparent p-2 border border-primary">
             {[facebook, linkedin, phone, whatsapp].map(
               (link, i) =>
                 link && (

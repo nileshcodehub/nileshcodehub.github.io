@@ -75,7 +75,7 @@ function DevToBlogFeed() {
           {posts.map((post) => (
             <motion.div
               key={post.id}
-              className="bg-gray-800 rounded-lg overflow-hidden shadow-lg border border-gray-700"
+              className="bg-transparent border border-primary overflow-hidden shadow-none"
               variants={cardVariants}
               whileHover={{
                 scale: 1.03,
@@ -94,7 +94,7 @@ function DevToBlogFeed() {
                   <img
                     src={post.cover_image || post.social_image}
                     alt={post.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover noir-image"
                   />
                 </motion.div>
               )}
@@ -106,7 +106,7 @@ function DevToBlogFeed() {
               >
                 {/* Title */}
                 <motion.h3
-                  className="text-xl font-semibold text-amber-400 hover:text-amber-300 transition-colors"
+                  className="font-headline-md text-headline-md hover:text-primary transition-colors label-mono"
                   variants={contentItem}
                 >
                   <a
@@ -147,10 +147,10 @@ function DevToBlogFeed() {
                       {post.tag_list.map((tag, index) => (
                         <motion.span
                           key={index}
-                          className="px-2 py-1 bg-amber-400/20 text-amber-400 text-xs rounded-full border border-amber-400/30"
+                          className="px-2 py-1 border border-primary text-sm label-mono uppercase"
                           variants={contentItem}
                         >
-                          #{tag}
+                          {tag}
                         </motion.span>
                       ))}
                     </motion.div>

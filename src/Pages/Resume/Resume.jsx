@@ -8,7 +8,7 @@ const Resume = () => {
     <div className="pt-24 min-h-screen bg-neutral-900 text-white">
       <div className="mx-auto">
         <div className="flex justify-between items-center mb-8 px-4 md:px-8 max-w-5xl mx-auto">
-          <h1 className="text-3xl font-bold text-yellow-500">My Resume</h1>
+          <h1 className="font-headline-md text-headline-md">My Resume</h1>
           <a
             href={resume}
             download="Nilesh_Resume.pdf"

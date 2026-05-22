@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+// eslint-disable-next-line no-unused-vars
 import { AnimatePresence, motion } from "framer-motion";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import Logo from "./../../assets/images/nkLogo.webp";
@@ -16,7 +17,7 @@ function Header() {
     { id: "Certificates", label: "Certificates" },
     { id: "Portfolio", label: "Portfolio" },
     { id: "Blogs", label: "Blogs", path: "/blogs" },
-    { id: "ContactMe", label: "Contact" },
+    { id: "ContactMe", label: "ENCRYPT" },
     { id: "Resume", label: "Resume", path: "/resume" },
   ];
 
@@ -44,7 +45,7 @@ function Header() {
   };
 
   return (
-    <div className="mb-8 fixed top-0 right-0 left-0 z-50!">
+    <div className="mb-8 fixed top-0 right-0 left-0 z-50">
       <motion.header
         className="bg-neutral-800 z-50 w-full p-0 flex justify-between items-center"
         initial={{ y: -80, opacity: 0 }}
@@ -60,7 +61,7 @@ function Header() {
               scrollToSection("Home");
             }
           }}
-          className="text-2xl font-bold text-yellow-500 py-2 px-4"
+          className="label-mono text-label-mono text-primary py-2 px-4"
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ duration: 0.6, ease: "backOut" }}

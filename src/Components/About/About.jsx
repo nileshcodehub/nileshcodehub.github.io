@@ -1,6 +1,7 @@
 import Heading from "../../SharedComponent/Heading/Heading";
 import { handleNavigate } from "../../utils";
 import userProfile from "../../constant/constant.jsx";
+// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 
 function About() {
@@ -54,25 +55,21 @@ function About() {
           <Heading text="About Me" borderHeight={"h-9"} />
         </motion.div>
 
-        <div className="flex mb-4 gap-4 flex-wrap lg:flex-nowrap">
+          <div className="flex mb-4 gap-4 flex-wrap lg:flex-nowrap">
           {/* Profile Image */}
           <motion.div
-            className="hidden md:block rounded-lg mx-auto max-w-md overflow-hidden"
+            className="hidden md:block mx-auto max-w-md overflow-hidden border border-primary"
             initial={{ clipPath: "inset(0 100% 0 0)" }}
             whileInView={{ clipPath: "inset(0 0% 0 0)" }}
             transition={{ duration: 1 }}
             viewport={{ once: true }}
             whileHover={{ scale: 1.05, rotate: 2 }}
           >
-            <img
-              src={profileImage2}
-              alt="Nilesh Kumar"
-              className="rounded-lg relative"
-            />
+            <img src={profileImage2} alt="Nilesh Kumar" className="noir-image" />
           </motion.div>
 
           {/* Text and Details */}
-          <div className="flex-1 flex flex-col justify-center sm:min-w-[400px]">
+          <div className="flex-1 flex flex-col justify-center sm:min-w-100">
             {mainJobRole && (
               <motion.div
                 className="flex"
@@ -81,7 +78,7 @@ function About() {
                 variants={fadeUp}
                 viewport={{ once: true }}
               >
-                <div className="w-1 bg-yellow-400 mr-4 flex-shrink-0"></div>
+                <div className="w-1 bg-yellow-400 mr-4 shrink-0"></div>
                 <p className="text-gray-300 leading-relaxed">
                   I’m a<span className="text-yellow-400"> {mainJobRole} </span>
                   {aboutDescription}
@@ -91,7 +88,7 @@ function About() {
 
             {personalDetail.length > 0 && (
               <motion.div
-                className="text-gray-100 p-6"
+                className="text-on-background p-6"
                 variants={staggerList}
                 initial="hidden"
                 whileInView="visible"
@@ -125,11 +122,11 @@ function About() {
             <Heading text="Service" borderHeight={"h-9"} />
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 justify-center">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 justify-center">
             {services.map((service, index) => (
               <motion.div
                 key={index}
-                className="bg-neutral-900 p-4 rounded-lg flex flex-col gap-2 items-center justify-center border border-solid border-neutral-700"
+                className="p-4 flex flex-col gap-2 items-center justify-center border border-primary"
                 custom={index}
                 variants={cardVariant}
                 initial="hidden"
@@ -137,9 +134,7 @@ function About() {
                 whileHover="hover"
                 viewport={{ once: true }}
               >
-                <div
-                  className={`text-4xl mb-2 ${service.color} rounded-md p-2`}
-                >
+                <div className={`text-4xl mb-2 ${service.color} p-2`}>
                   {service.type === "image" ? (
                     <img
                       src={service.icon}
@@ -177,7 +172,7 @@ function About() {
               <motion.div
                 key={index}
                 onClick={() => handleNavigate(skill.link)}
-                className="cursor-pointer bg-neutral-900 p-4 rounded-lg flex flex-col items-center justify-center border border-solid border-neutral-700"
+                className="cursor-pointer p-4 flex flex-col items-center justify-center border border-primary"
                 custom={index}
                 variants={cardVariant}
                 initial="hidden"
@@ -185,9 +180,7 @@ function About() {
                 whileHover="hover"
                 viewport={{ once: true }}
               >
-                <div
-                  className={`text-4xl mb-2 ${skill.color} rounded-full p-2`}
-                >
+                <div className={`text-4xl mb-2 ${skill.color} p-2`}>
                   {skill.type === "image" ? (
                     <img src={skill.icon} alt={skill.name} className="h-6" />
                   ) : (

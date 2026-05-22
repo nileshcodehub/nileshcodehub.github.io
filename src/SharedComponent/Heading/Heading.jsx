@@ -1,13 +1,12 @@
-/* eslint-disable react/prop-types */
 function Heading(props) {
   const { text, borderHeight } = props;
   return (
-    <div className="flex">
-      <div className={`border-b-2 border-yellow-400 ${borderHeight} w-full`} />
-      <h2 className="text-4xl font-bold text-center mb-8 py-4 min-w-max mx-2">
+    <div className="flex items-center">
+      <div className={`border-b-2 border-primary ${borderHeight} w-full`} />
+      <h2 className="font-headline-md text-headline-md text-center mb-8 px-4 min-w-max label-mono">
         {text}
       </h2>
-      <div className={`border-b-2 border-yellow-400 ${borderHeight} w-full`} />
+      <div className={`border-b-2 border-primary ${borderHeight} w-full`} />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 import userProfile from "../../constant/constant.jsx";
 import Heading from "../../SharedComponent/Heading/Heading";
@@ -12,7 +12,7 @@ const PortfolioGrid = () => {
   return (
     <motion.div
       id="Portfolio"
-      className="text-white min-h-screen p-8"
+      className="text-on-background min-h-screen p-8 bg-transparent"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
@@ -24,7 +24,7 @@ const PortfolioGrid = () => {
         {portfolioItems.map((item, index) => (
           <motion.div
             key={index}
-            className="border border-gray-700 rounded-xl p-4 shadow-lg hover:shadow-yellow-400/30 transition-shadow duration-500"
+            className="border border-primary p-4 shadow-none transition-shadow duration-500"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: index * 0.2 }}
@@ -79,7 +79,7 @@ const ProjectDetail = ({ item, index }) => {
       viewport={{ once: true }}
     >
       <motion.h3
-        className="text-2xl font-bold text-yellow-400 mb-2"
+        className="font-headline-md text-headline-md mb-2"
         variants={itemVariants}
       >
         {item?.name}
@@ -112,14 +112,13 @@ const ProjectDetail = ({ item, index }) => {
 
       {/* Tech Badges */}
       <motion.div
-        className={`flex ${even ? "justify-start" : "justify-end"
-          } flex-wrap gap-2 mb-4`}
+        className={`flex ${even ? "justify-start" : "justify-end"} flex-wrap gap-2 mb-4`}
         variants={containerVariants}
       >
         {item.tech.map((tech, i) => (
           <motion.span
             key={i}
-            className="bg-yellow-400 text-black font-semibold text-xs px-3 py-1 rounded-full shadow-sm"
+            className="border border-primary px-3 py-1 text-sm label-mono uppercase"
             variants={itemVariants}
           >
             {tech}
@@ -156,12 +155,12 @@ const ProjectDetail = ({ item, index }) => {
       {item.link && (
         <motion.button
           onClick={() => handleNavigate(item.link)}
-          className="mt-4 bg-yellow-400 text-gray-900 px-5 py-2 rounded-full font-semibold hover:bg-yellow-300 transition-colors duration-300 shadow-md"
+          className="mt-4 border border-primary px-5 py-2 label-mono text-label-mono uppercase font-semibold hover:bg-primary hover:text-on-primary transition-colors duration-300"
           variants={itemVariants}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
         >
-          Visit Project
+          VISIT PROJECT
         </motion.button>
       )}
     </motion.div>
@@ -172,7 +171,7 @@ const ProjectDetail = ({ item, index }) => {
 const ProjectImageDetail = ({ item }) => {
   return (
     <motion.div
-      className="relative group overflow-hidden rounded-lg lg:col-span-2 shadow-md"
+      className="relative group overflow-hidden lg:col-span-2 border border-primary"
       initial={{ opacity: 0, scale: 0.9 }}
       whileInView={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.6 }}
@@ -183,10 +182,10 @@ const ProjectImageDetail = ({ item }) => {
         <img
           src={item.image}
           alt={item.alt}
-          className="w-full aspect-[3/2.2] object-cover transition-transform duration-500 group-hover:scale-110"
+          className="w-full aspect-[3/2.2] object-cover transition-transform duration-500 group-hover:scale-110 noir-image"
         />
       ) : (
-        <div className="w-full aspect-[3/2.2] bg-gradient-to-r from-blue-400 to-blue-600"></div>
+        <div className="w-full aspect-[3/2.2] bg-linear-to-r from-blue-400 to-blue-600"></div>
       )}
 
       {item.title && (
@@ -197,7 +196,7 @@ const ProjectImageDetail = ({ item }) => {
           whileHover={{ opacity: 1 }}
         >
           <motion.h3
-            className="text-xl font-bold mb-2 text-yellow-300"
+            className="font-headline-md text-headline-md mb-2"
             variants={itemVariants}
           >
             {item.title}
@@ -205,13 +204,13 @@ const ProjectImageDetail = ({ item }) => {
           <motion.p className="text-sm mb-4" variants={itemVariants}>
             {item.description}
           </motion.p>
-          {item.action && (
+            {item.action && (
             <motion.button
               onClick={() => handleNavigate(item.link)}
-              className="bg-yellow-400 text-gray-900 px-4 py-2 rounded-full font-bold hover:bg-yellow-300 transition-colors duration-300"
+              className="border border-primary px-4 py-2 label-mono text-label-mono uppercase font-bold hover:bg-primary hover:text-on-primary transition-colors duration-300"
               variants={itemVariants}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
             >
               {item.action}
             </motion.button>

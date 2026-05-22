@@ -9,6 +9,8 @@ import { Routes, Route } from "react-router-dom";
 function App() {
   return (
     <div className="">
+      {/* Grain overlay for subtle film-noir texture (Scope A) */}
+      <div className="grain-overlay" aria-hidden="true" />
       <ScrollToTop />
       <Header />
       <Routes>

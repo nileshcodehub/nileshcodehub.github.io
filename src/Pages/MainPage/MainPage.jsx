@@ -15,7 +15,9 @@ function MainPage() {
       <Experience />
       <Certificates />
       <PortfolioGrid />
-      <DevToBlogFeed />
+       <div className="mt-6">
+         <DevToBlogFeed />
+       </div>
       <ContactForm />
       
       {/* <ContactMe /> */}

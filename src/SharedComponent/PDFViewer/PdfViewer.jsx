@@ -31,26 +31,25 @@ const PdfViewer = ({ src }) => {
   };
 
   return (
-    <div className="relative rounded-lg overflow-auto h-full min-h-[500px]">
-      <div className="flex justify-center p-4">
-        <Document
-          file={src}
-          onLoadSuccess={handleLoadSuccess}
-          onLoadError={handleLoadError}
-          loading={<div className="text-xs text-gray-600">Loading PDF...</div>}
-        >
-          {numPages &&
-            Array.from(new Array(numPages), (_el, index) => (
-              <div
-                key={`page_${index + 1}`}
-                className="mb-8 last:mb-0 shadow-lg"
-              >
-                <Page pageNumber={index + 1} width={window.innerWidth * 0.9} />
-              </div>
-            ))}
-        </Document>
-      </div>
-
+    <div className="relative rounded-lg overflow-auto h-full min-h-125">
+        <div className="flex justify-center p-4 border border-primary">
+          <Document
+            file={src}
+            onLoadSuccess={handleLoadSuccess}
+            onLoadError={handleLoadError}
+            loading={<div className="text-xs text-gray-600 label-mono">Loading PDF...</div>}
+          >
+            {numPages &&
+              Array.from(new Array(numPages), (_el, index) => (
+                <div
+                  key={`page_${index + 1}`}
+                  className="mb-8 last:mb-0 shadow-lg"
+                >
+                  <Page pageNumber={index + 1} width={window.innerWidth * 0.9} />
+                </div>
+              ))}
+          </Document>
+        </div>
       {error && (
         <div className="px-4 pb-3">
           <div className="text-xs text-gray-600">{error}</div>

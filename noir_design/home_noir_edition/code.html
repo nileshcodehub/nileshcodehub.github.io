@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NILESH KUMAR | NOIR_DEV</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .hard-shadow {
+            box-shadow: 4px 4px 0px #ffffff;
+        }
+        .hard-shadow-hover:hover {
+            box-shadow: 8px 8px 0px #ffffff;
+            transform: translate(-2px, -2px);
+        }
+        .noir-image {
+            filter: grayscale(100%) contrast(150%) brightness(90%);
+        }
+        .border-slashed {
+            position: relative;
+        }
+        .border-slashed::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 10px;
+            right: 10px;
+            height: 1px;
+            background: #ffffff;
+        }
+        body {
+            background-color: #131313;
+            color: #e2e2e2;
+            cursor: crosshair;
+        }
+    </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-error-container": "#93000a", secondary: "#5e5e5f", "surface-dim": "#dadada", error: "#ba1a1a", "on-background": "#1b1b1b", "on-tertiary-container": "#767575", "on-secondary-fixed": "#1a1c1c", "on-surface": "#1b1b1b", tertiary: "#5f5e5e", "on-error": "#ffffff", "outline-variant": "#c4c7c8", "primary-fixed-dim": "#c6c6c7", "secondary-fixed-dim": "#c7c6c6", "on-surface-variant": "#444748", "inverse-primary": "#c6c6c7", outline: "#747878", "surface-container-highest": "#e2e2e2", "primary-fixed": "#e2e2e2", "surface-bright": "#f9f9f9", "on-tertiary-fixed-variant": "#474747", "surface-container-low": "#f3f3f3", "tertiary-fixed": "#e4e2e1", primary: "#5d5f5f", "tertiary-fixed-dim": "#c8c6c6", "inverse-surface": "#303030", "secondary-container": "#e0dfdf", "surface-container": "#eeeeee", "on-primary": "#ffffff", "inverse-on-surface": "#f1f1f1", "tertiary-container": "#ffffff", "secondary-fixed": "#e3e2e2", "on-primary-container": "#747676", "on-primary-fixed": "#1a1c1c", "on-primary-fixed-variant": "#454747", "surface-tint": "#5d5f5f", "on-tertiary-fixed": "#1b1c1c", background: "#f9f9f9", "surface-container-high": "#e8e8e8", "error-container": "#ffdad6", "on-tertiary": "#ffffff", "on-secondary": "#ffffff", "surface-container-lowest": "#ffffff", "on-secondary-container": "#626363", "surface-variant": "#e2e2e2", "primary-container": "#ffffff", surface: "#f9f9f9", "on-secondary-fixed-variant": "#464747"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"margin-desktop": "64px", "stack-sm": "12px", "stack-md": "32px", gutter: "24px", unit: "4px", "margin-mobile": "16px", "stack-lg": "80px"}, fontFamily: {"headline-md": ["Bodoni Moda"], "label-mono": ["Space Mono"], "body-md": ["Inter"], "body-lg": ["Inter"], "headline-lg-mobile": ["Bodoni Moda"], "headline-lg": ["Bodoni Moda"], headline: ["Bodoni Moda"], display: ["Bodoni Moda"], body: ["Inter"], label: ["Space Mono"]}, fontSize: {"headline-md": ["32px", {lineHeight: "1.2", fontWeight: "600"}], "label-mono": ["12px", {lineHeight: "1.4", letterSpacing: "0.1em", fontWeight: "400"}], "body-md": ["16px", {lineHeight: "1.6", fontWeight: "400"}], "body-lg": ["18px", {lineHeight: "1.6", fontWeight: "400"}], "headline-lg-mobile": ["40px", {lineHeight: "1.1", fontWeight: "700"}], "headline-lg": ["64px", {lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700"}]}}}};</script>
+</head>
+<body class="font-body-md text-on-background selection:bg-primary selection:text-on-primary">
+<div class="grain-overlay"></div>
+<!-- TopNavBar -->
+<nav class="w-full top-0 border-b-2 border-primary dark:border-primary bg-background dark:bg-background flex justify-between items-center px-margin-desktop py-4 mx-auto z-50 sticky">
+<div class="font-label-mono text-body-lg font-bold tracking-tighter text-primary dark:text-primary">
+            NOIR_DEV
+        </div>
+<div class="hidden md:flex gap-8">
+<a class="font-label-mono text-label-mono text-primary dark:text-primary border-b-2 border-primary pb-1" href="#">ARCHIVE</a>
+<a class="font-label-mono text-label-mono text-secondary dark:text-secondary hover:bg-primary hover:text-on-primary transition-colors duration-100 px-2" href="#">REDACTED</a>
+<a class="font-label-mono text-label-mono text-secondary dark:text-secondary hover:bg-primary hover:text-on-primary transition-colors duration-100 px-2" href="#">SIGNAL</a>
+<a class="font-label-mono text-label-mono text-secondary dark:text-secondary hover:bg-primary hover:text-on-primary transition-colors duration-100 px-2" href="#">DOSSIER</a>
+</div>
+<button class="font-label-mono text-label-mono border-2 border-primary px-6 py-2 text-primary hover:bg-primary hover:text-on-primary transition-all duration-75 active:translate-x-1 active:translate-y-1">
+            ENCRYPT
+        </button>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="min-h-[921px] flex flex-col md:flex-row items-center justify-center px-margin-desktop py-stack-lg gap-gutter">
+<div class="flex-1 space-y-stack-md">
+<span class="font-label-mono text-label-mono border border-primary px-3 py-1 inline-block">CLASSIFIED_FILE // 01</span>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase leading-none">
+                    BUILDING THE <br/> FUTURE OF AI &amp; WEB.
+                </h1>
+<p class="font-label-mono text-body-md max-w-xl text-secondary">
+                    // Full-stack developer specializing in cinematic digital experiences. 
+                    Exploring the intersection of high-fidelity aesthetics and robust machine intelligence.
+                </p>
+<div class="flex flex-wrap gap-4 pt-stack-sm">
+<button class="bg-primary text-on-primary px-8 py-4 font-label-mono text-label-mono uppercase font-bold hard-shadow transition-all hover:scale-105 active:scale-95">
+                        EXPLORE ARCHIVE
+                    </button>
+<button class="border-2 border-primary text-primary px-8 py-4 font-label-mono text-label-mono uppercase font-bold hover:bg-surface-container-high transition-all active:scale-95">
+                        VIEW STACK
+                    </button>
+</div>
+</div>
+<div class="flex-1 flex justify-center items-center relative">
+<div class="relative w-full max-w-md aspect-square border-2 border-primary p-4 hard-shadow">
+<img alt="Nilesh Kumar" class="w-full h-full object-cover noir-image grayscale grayscale-100" src="https://lh3.googleusercontent.com/aida/ADBb0ugm_LRF1WSiTDbySuHvJzluMZZMIKfKD8tQBXcmyZFgnGdLOLyJ-QpKR0WFFsQqV0b86XWgtDWO5WTXyXdBjIV1-TptzOIoHLanIAKPb0Zx-jfEICXU341FsykoPMffKEaFQZhxFynzOsgUc9ghF8iK8x-H-qRFqu6BvGYmhtU_OMxB6IJfGwvS_js8gOH79lwlCd7qLql3t4x78j4GnD85iEZAyzZB33ZShUc4VpqclJbmQ2kKZXGDbgk"/>
+<div class="absolute -bottom-4 -left-4 bg-primary text-on-primary font-label-mono text-label-mono px-4 py-2">
+                        NILESH_KUMAR.JPG
+                    </div>
+</div>
+</div>
+</section>
+<!-- Divider / Mission -->
+<section class="bg-surface-container-lowest border-y-2 border-primary py-stack-md relative overflow-hidden">
+<div class="absolute inset-0 grain-overlay opacity-10"></div>
+<div class="px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
+<h2 class="font-headline-md text-headline-md uppercase tracking-widest text-primary">
+                    DESIGNING WITH PURPOSE
+                </h2>
+<div class="h-px bg-primary flex-1 mx-8 hidden md:block"></div>
+<div class="font-label-mono text-label-mono text-secondary text-right">
+                    REF: 1954-NK-AI // EST. 2024
+                </div>
+</div>
+</section>
+<!-- Project Highlights -->
+<section class="px-margin-desktop py-stack-lg">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Project 01 -->
+<div class="border-2 border-primary p-stack-sm group hover:bg-surface-container-low transition-colors flex flex-col">
+<div class="font-label-mono text-label-mono mb-stack-sm border-b border-primary pb-2 flex justify-between">
+<span>CASE_01</span>
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="aspect-video bg-surface-container-high mb-stack-sm border border-outline overflow-hidden">
+<div class="w-full h-full bg-gradient-to-br from-surface-container-highest to-surface-container-lowest flex items-center justify-center p-8">
+<div class="text-primary opacity-20 transform -rotate-12 font-headline-lg text-headline-md">NEURAL</div>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">NeuralVision AI</h3>
+<p class="font-body-md text-secondary mb-6 flex-grow">Autonomous visual recognition engine optimized for edge processing and surveillance forensics.</p>
+<a class="font-label-mono text-label-mono text-primary flex items-center gap-2 group-hover:underline" href="#">
+                        OPEN_DOSSIER <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<!-- Project 02 -->
+<div class="border-2 border-primary p-stack-sm group hover:bg-surface-container-low transition-colors flex flex-col">
+<div class="font-label-mono text-label-mono mb-stack-sm border-b border-primary pb-2 flex justify-between">
+<span>CASE_02</span>
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</div>
+<div class="aspect-video bg-surface-container-high mb-stack-sm border border-outline overflow-hidden">
+<div class="w-full h-full bg-gradient-to-tr from-surface-container-lowest to-surface-container-highest flex items-center justify-center p-8">
+<div class="text-primary opacity-20 transform rotate-12 font-headline-lg text-headline-md">ETHER</div>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">EtherGate Dashboard</h3>
+<p class="font-body-md text-secondary mb-6 flex-grow">A decentralized node monitoring interface with real-time throughput analytics and security oversight.</p>
+<a class="font-label-mono text-label-mono text-primary flex items-center gap-2 group-hover:underline" href="#">
+                        OPEN_DOSSIER <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<!-- Project 03 -->
+<div class="border-2 border-primary p-stack-sm group hover:bg-surface-container-low transition-colors flex flex-col">
+<div class="font-label-mono text-label-mono mb-stack-sm border-b border-primary pb-2 flex justify-between">
+<span>CASE_03</span>
+<span class="material-symbols-outlined text-[18px]">speed</span>
+</div>
+<div class="aspect-video bg-surface-container-high mb-stack-sm border border-outline overflow-hidden">
+<div class="w-full h-full bg-gradient-to-b from-surface-container-highest to-surface-container-lowest flex items-center justify-center p-8">
+<div class="text-primary opacity-20 font-headline-lg text-headline-md">VELOCITY</div>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Velocity CRM</h3>
+<p class="font-body-md text-secondary mb-6 flex-grow">High-speed client relations management tool for enterprise logistics and asset tracking.</p>
+<a class="font-label-mono text-label-mono text-primary flex items-center gap-2 group-hover:underline" href="#">
+                        OPEN_DOSSIER <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Technical Arsenal -->
+<section class="px-margin-desktop py-stack-lg border-t-2 border-primary">
+<div class="flex flex-col md:flex-row gap-stack-lg">
+<div class="md:w-1/3">
+<h2 class="font-headline-md text-headline-md uppercase mb-stack-sm">Technical Arsenal</h2>
+<p class="font-label-mono text-label-mono text-secondary max-w-xs">
+                        The tools of the trade. A carefully selected stack for performance, security, and cinematic integrity.
+                    </p>
+</div>
+<div class="md:w-2/3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+<div class="border border-primary p-4 font-label-mono text-label-mono flex items-center justify-between hover:bg-primary hover:text-on-primary transition-all">
+                        TYPESCRIPT <span class="material-symbols-outlined text-xs">code</span>
+</div>
+<div class="border border-primary p-4 font-label-mono text-label-mono flex items-center justify-between hover:bg-primary hover:text-on-primary transition-all">
+                        NEXT.JS <span class="material-symbols-outlined text-xs">terminal</span>
+</div>
+<div class="border border-primary p-4 font-label-mono text-label-mono flex items-center justify-between hover:bg-primary hover:text-on-primary transition-all">
+                        PYTHON <span class="material-symbols-outlined text-xs">api</span>
+</div>
+<div class="border border-primary p-4 font-label-mono text-label-mono flex items-center justify-between hover:bg-primary hover:text-on-primary transition-all">
+                        PYTORCH <span class="material-symbols-outlined text-xs">psychology</span>
+</div>
+<div class="border border-primary p-4 font-label-mono text-label-mono flex items-center justify-between hover:bg-primary hover:text-on-primary transition-all">
+                        POSTGRESQL <span class="material-symbols-outlined text-xs">database</span>
+</div>
+<div class="border border-primary p-4 font-label-mono text-label-mono flex items-center justify-between hover:bg-primary hover:text-on-primary transition-all">
+                        TAILWIND <span class="material-symbols-outlined text-xs">palette</span>
+</div>
+<div class="border border-primary p-4 font-label-mono text-label-mono flex items-center justify-between hover:bg-primary hover:text-on-primary transition-all">
+                        DOCKER <span class="material-symbols-outlined text-xs">grid_view</span>
+</div>
+<div class="border border-primary p-4 font-label-mono text-label-mono flex items-center justify-between hover:bg-primary hover:text-on-primary transition-all">
+                        GRAPHQL <span class="material-symbols-outlined text-xs">hub</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Final Call to Action -->
+<section class="bg-primary text-on-primary px-margin-desktop py-stack-lg text-center border-t-2 border-primary">
+<div class="max-w-4xl mx-auto space-y-stack-md">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase italic">READY TO DECRYPT THE FUTURE?</h2>
+<p class="font-label-mono text-body-lg">CONTACT MISSION CONTROL FOR PROJECT INQUIRIES OR PARTNERSHIPS.</p>
+<div class="pt-8">
+<a class="inline-block border-2 border-on-primary px-12 py-6 font-label-mono text-label-mono font-bold hover:bg-on-primary hover:text-primary transition-all uppercase tracking-widest" href="mailto:nilesh@noirdev.com">
+                        INITIATE CONTACT
+                    </a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bottom-0 border-t-2 border-primary dark:border-primary bg-background dark:bg-background flex flex-col md:flex-row justify-between items-center px-margin-desktop py-stack-md gap-4 mx-auto">
+<div class="font-label-mono text-label-mono text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">fingerprint</span>
+            ©1954 NOIR_DEV. ALL RIGHTS RESERVED. [REDACTED]
+        </div>
+<div class="flex gap-8">
+<a class="font-label-mono text-label-mono text-secondary hover:invert transition-all duration-75 active:scale-95" href="#">GITHUB</a>
+<a class="font-label-mono text-label-mono text-secondary hover:invert transition-all duration-75 active:scale-95" href="#">LINKEDIN</a>
+<a class="font-label-mono text-label-mono text-secondary hover:invert transition-all duration-75 active:scale-95" href="#">SOURCE</a>
+</div>
+</footer>
+<script>
+        // Subtle Mouse Interaction for Atmosphere
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            document.body.style.backgroundColor = `rgb(${19 + (x * 5)}, ${19 + (y * 5)}, ${19 + (x * 5)})`;
+        });
+
+        // Hover sounds or effects could be added here for further "mechanical" feel
+    </script>
+</body></html>

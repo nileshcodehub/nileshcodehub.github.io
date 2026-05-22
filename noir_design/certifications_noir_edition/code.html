@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NOIR_DEV | TECHNICAL VALIDATION</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>body {
+    background-color: #131313;
+    color: #e2e2e2;
+    overflow-x: hidden
+    }
+/* Film Grain Effect */
+.film-grain::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAgYEfR1NmpCKKdYm5V-iuGPgQK_SkH4dYwWbVVNedkX5LucowxSSEEZzQGuqOq9zewxwJiY4AIr3hcAu7BeAOpKVC1V8lT_sb1qMtVwnT-7rF3Jvrq466m_5SDkUswXaWoT-syRK56C4ClqC7ql7v6Y2xbDoori9k-mIK_GFlSJNBb455YFcOpqu7ELEpP4pjJI-uLOenYdTGR1ByzhdcOjU1n1v4AoHiGHqDLCO4k4ftRrqh6AFcItwOYvuQpO3zK8H_OvZvoqUs);
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 9999
+    }
+.hard-shadow {
+    box-shadow: 8px 8px 0 #fff
+    }
+.hard-shadow-sm {
+    box-shadow: 4px 4px 0 #fff
+    }
+.hover-invert:hover {
+    filter: invert(1)
+    }
+.border-dashed-custom {
+    border-style: dashed;
+    border-width: 1px
+    }
+/* Masking for the redacted feel */
+.redacted {
+    background-color: #fff;
+    color: #131313;
+    padding: 0 4px
+    }
+@keyframes flicker {
+    0% {
+        opacity: 0.97;
+        } 5% {
+        opacity: 0.95;
+        } 10% {
+        opacity: 0.9;
+        } 15% {
+        opacity: 0.98;
+        } 20% {
+        opacity: 0.94;
+        } 100% {
+        opacity: 1;
+        }
+    }
+.noir-flicker {
+    animation: flicker 0.2s infinite
+    }</style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-error-container": "#93000a", secondary: "#5e5e5f", "surface-dim": "#dadada", error: "#ba1a1a", "on-background": "#1b1b1b", "on-tertiary-container": "#767575", "on-secondary-fixed": "#1a1c1c", "on-surface": "#1b1b1b", tertiary: "#5f5e5e", "on-error": "#ffffff", "outline-variant": "#c4c7c8", "primary-fixed-dim": "#c6c6c7", "secondary-fixed-dim": "#c7c6c6", "on-surface-variant": "#444748", "inverse-primary": "#c6c6c7", outline: "#747878", "surface-container-highest": "#e2e2e2", "primary-fixed": "#e2e2e2", "surface-bright": "#f9f9f9", "on-tertiary-fixed-variant": "#474747", "surface-container-low": "#f3f3f3", "tertiary-fixed": "#e4e2e1", primary: "#5d5f5f", "tertiary-fixed-dim": "#c8c6c6", "inverse-surface": "#303030", "secondary-container": "#e0dfdf", "surface-container": "#eeeeee", "on-primary": "#ffffff", "inverse-on-surface": "#f1f1f1", "tertiary-container": "#ffffff", "secondary-fixed": "#e3e2e2", "on-primary-container": "#747676", "on-primary-fixed": "#1a1c1c", "on-primary-fixed-variant": "#454747", "surface-tint": "#5d5f5f", "on-tertiary-fixed": "#1b1c1c", background: "#f9f9f9", "surface-container-high": "#e8e8e8", "error-container": "#ffdad6", "on-tertiary": "#ffffff", "on-secondary": "#ffffff", "surface-container-lowest": "#ffffff", "on-secondary-container": "#626363", "surface-variant": "#e2e2e2", "primary-container": "#ffffff", surface: "#f9f9f9", "on-secondary-fixed-variant": "#464747"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"margin-desktop": "64px", "stack-sm": "12px", "stack-md": "32px", gutter: "24px", unit: "4px", "margin-mobile": "16px", "stack-lg": "80px"}, fontFamily: {"headline-md": ["Bodoni Moda"], "label-mono": ["Space Mono"], "body-md": ["Inter"], "body-lg": ["Inter"], "headline-lg-mobile": ["Bodoni Moda"], "headline-lg": ["Bodoni Moda"], headline: ["Bodoni Moda"], display: ["Bodoni Moda"], body: ["Inter"], label: ["Space Mono"]}, fontSize: {"headline-md": ["32px", {lineHeight: "1.2", fontWeight: "600"}], "label-mono": ["12px", {lineHeight: "1.4", letterSpacing: "0.1em", fontWeight: "400"}], "body-md": ["16px", {lineHeight: "1.6", fontWeight: "400"}], "body-lg": ["18px", {lineHeight: "1.6", fontWeight: "400"}], "headline-lg-mobile": ["40px", {lineHeight: "1.1", fontWeight: "700"}], "headline-lg": ["64px", {lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700"}]}}}};</script>
+</head>
+<body class="film-grain font-body-md text-body-md bg-background text-on-background">
+<!-- Top Navigation Bar -->
+<header class="w-full top-0 border-b-2 border-primary bg-background flex justify-between items-center px-margin-desktop py-4 mx-auto z-50">
+<div class="font-label-mono text-body-lg font-bold tracking-tighter text-primary">NOIR_DEV</div>
+<nav class="hidden md:flex gap-8">
+<a class="font-label-mono text-label-mono text-secondary hover:bg-primary hover:text-on-primary transition-colors duration-100 px-2 py-1" href="#">ARCHIVE</a>
+<a class="font-label-mono text-label-mono text-secondary hover:bg-primary hover:text-on-primary transition-colors duration-100 px-2 py-1" href="#">REDACTED</a>
+<a class="font-label-mono text-label-mono text-secondary hover:bg-primary hover:text-on-primary transition-colors duration-100 px-2 py-1" href="#">SIGNAL</a>
+<a class="font-label-mono text-label-mono text-primary border-b-2 border-primary pb-1 px-2" href="#">DOSSIER</a>
+</nav>
+<button class="font-label-mono text-label-mono bg-primary text-on-primary px-4 py-2 border border-primary active:translate-x-1 active:translate-y-1 transition-all">ENCRYPT</button>
+</header>
+<main class="min-h-screen px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- Page Header -->
+<section class="mb-stack-lg border-l-4 border-primary pl-6">
+<p class="font-label-mono text-label-mono text-secondary mb-2 tracking-widest uppercase">Classified Information // Level 04</p>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase tracking-tight leading-none">
+                TECHNICAL <span class="italic text-primary">VALIDATION</span>.
+            </h1>
+<div class="mt-stack-sm flex items-center gap-4">
+<div class="h-[1px] w-24 bg-primary"></div>
+<span class="font-label-mono text-label-mono text-secondary">ARCHIVE-ID: 1954-CERT-X</span>
+</div>
+</section>
+<!-- Bento Grid Gallery -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Lead Certificate: Extra Mile Award -->
+<div class="md:col-span-8 group cursor-crosshair">
+<div class="relative border-2 border-primary p-4 bg-surface-container-lowest hard-shadow hover:translate-x-1 hover:translate-y-1 transition-all duration-300">
+<div class="aspect-[1.41] overflow-hidden grayscale contrast-125 mb-4 border border-primary">
+<img alt="Extra Mile Award Certificate" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/ADBb0ujbtrNEARDewHPmK7m675ymH9BR-YLEekyXG0yG7w1BvXLsfPs7x2mFvNjailOP13rc_7eld5-moLq8CjIC-OkJJp9soM5BI0c8Ii4exf2YSoHT-HMpdEmSUGMXzbUNUCpE6jTffFub0D40uMrN7TkOgqaYa908zUFeDpvkLF5C0wWSQtovv0R5FwAHw1njLSdnSqIUP3ig6CJQH0p_EP1N0e5XOel3k_lbA8BmDgDNuMyzN-KxpEC2Ag"/>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<span class="font-label-mono text-label-mono bg-primary text-on-primary px-2 mb-2 inline-block">01 // COMMENDATION</span>
+<h3 class="font-headline-md text-headline-md uppercase">Extra Mile Award</h3>
+</div>
+<div class="text-right">
+<span class="font-label-mono text-label-mono text-secondary block italic">Q1 - 2025</span>
+<span class="material-symbols-outlined text-primary" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Card: Udemy Web Development -->
+<div class="md:col-span-4 group cursor-crosshair">
+<div class="relative h-full border-2 border-primary p-4 bg-surface-container-lowest flex flex-col hard-shadow-sm hover:invert transition-all duration-300">
+<div class="flex-grow aspect-[1.34] overflow-hidden grayscale contrast-150 mb-4 border border-primary">
+<img alt="Udemy Web Development Certificate" class="w-full h-full object-cover group-hover:scale-110 transition-transform" src="https://lh3.googleusercontent.com/aida/ADBb0ugtBRZbtz2Ld9zna_2WgzIxfh3WCcg99PfoJUyZgs6xw2AlTL5YYbwMMQmFepY05ScXE-AgNUVYVTa1pfqjlr4kLb8FVW0SVo-7L4jXZzVrnxapjD6t5iJFvi7xXSAr8rEVi5cQA--srrA_Uhw7G-L8PAyMIzcFHgvU3CoqWNRB5a6M7hIG7lJBeVJdX2WIxSNZuyALOW5jg01LatTooYe5WMUuvodBRAuvir0DLztmpWqWo2HymuKVtl4"/>
+</div>
+<span class="font-label-mono text-label-mono border border-primary px-2 py-1 mb-2 self-start">02 // MASTERY</span>
+<h3 class="font-headline-md text-headline-md leading-none mb-2">UDEMY WEB <br/>DEVELOPMENT</h3>
+<p class="font-label-mono text-label-mono text-secondary mt-auto">COMPLETED: AUGUST 2022</p>
+</div>
+</div>
+<!-- Bottom Left: Responsive Web Design -->
+<div class="md:col-span-5 group cursor-crosshair">
+<div class="relative border-2 border-primary p-4 bg-surface-container-lowest hard-shadow-sm hover:translate-x-[-4px] hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-mono text-label-mono text-secondary">[SECURE_DASH]</span>
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</div>
+<div class="aspect-[1.51] overflow-hidden grayscale contrast-150 border border-primary mb-4">
+<img alt="Responsive Web Design Certificate" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uj21tsiHqzV66p5a9G18ma-hMO38NH6mkz1eJb1cA9-sU91kH-3lIEz0ET8pj_32V9gT8KGosJNas3lf1ap6R_8dEqH_9VlrqaLMuTedMKw9H8xmg0_XXTtYAIQRY6KSrSLqcdrZzYBSvkosUyjqf8KOFVq0iS9JeGqa1XOmCvHKpdFmVCXEEwyulytmBFgfZOyXD8nLIbBxOtbiOlFmVP7DV2tpBVbPO043k0qiyG68QciIe-Yw4t0wN0"/>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase mb-1">RESPONSIVE DESIGN</h3>
+<div class="font-label-mono text-label-mono redacted">CODEBASE INTEGRITY VERIFIED</div>
+</div>
+</div>
+<!-- Bottom Right: Namaste Node.js -->
+<div class="md:col-span-7 group cursor-crosshair">
+<div class="relative border-2 border-primary p-6 bg-surface-container flex flex-col md:flex-row gap-6 hard-shadow transition-all duration-300">
+<div class="w-full md:w-1/2 aspect-[1.41] overflow-hidden grayscale contrast-125 border border-primary">
+<img alt="Namaste Node.js Certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0ugjEaNnk5zY8yK-ywcenkLmMuKvWohPuGlKAJpJ6pi3WGDoRoM4FdoISwyjoaL8liwI_Cv_PoYCgfQAhx215ia0iB2IMURNQ9AqEL9w4ar8i3igLLHcBbgHcMlLpOHshBgeYnXFCvuUsNatM2HjSdtdEAZsqv68-EpQWt-7gCXth-L1UXEcZRD72Ep_G_P8uRzo8vi9fcIt8VWYYOdq_g4zYu5dlUAWWJ1ssmwnYQ2IYP8qakH4gZtvpqM"/>
+</div>
+<div class="w-full md:w-1/2 flex flex-col justify-center">
+<span class="font-label-mono text-label-mono text-primary mb-4">04 // SERVER SIDE ARCHITECTURE</span>
+<h3 class="font-headline-md text-headline-md uppercase mb-4 leading-tight">NAMASTE NODE.JS</h3>
+<p class="font-body-md text-body-md text-secondary mb-6">In-depth validation of asynchronous environments, event loops, and high-performance backend systems.</p>
+<div class="border-t border-primary pt-4 mt-auto">
+<button class="w-full py-2 border border-primary font-label-mono text-label-mono uppercase hover:bg-primary hover:text-on-primary transition-all">VIEW CREDENTIALS</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Atmospheric Quote Section -->
+<section class="mt-stack-lg border-t-2 border-primary py-stack-md flex flex-col md:flex-row justify-between items-start gap-8">
+<div class="max-w-xl">
+<span class="material-symbols-outlined text-4xl mb-4" data-icon="format_quote">format_quote</span>
+<p class="font-headline-md text-headline-md italic leading-tight">"In this city, you're only as good as the evidence you leave behind. These aren't just papers; they're alibis."</p>
+</div>
+<div class="flex flex-col gap-2 font-label-mono text-label-mono">
+<div class="flex gap-4">
+<span class="text-secondary">SCANNING:</span>
+<span class="text-primary noir-flicker">PASSED_AUTHENTICATION</span>
+</div>
+<div class="flex gap-4">
+<span class="text-secondary">OPERATOR:</span>
+<span class="text-primary">AGENT_N_7</span>
+</div>
+<div class="flex gap-4">
+<span class="text-secondary">LOCATION:</span>
+<span class="text-primary">REDACTED_SECTOR_9</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bottom-0 border-t-2 border-primary bg-background flex flex-col md:flex-row justify-between items-center px-margin-desktop py-stack-md gap-4">
+<div class="font-label-mono text-body-md text-primary font-bold">NOIR_DEV</div>
+<div class="font-label-mono text-label-mono text-secondary text-center">
+            ©1954 NOIR_DEV. ALL RIGHTS RESERVED. [REDACTED]
+        </div>
+<div class="flex gap-6">
+<a class="font-label-mono text-label-mono text-secondary hover:invert transition-all duration-75 active:scale-95" href="#">GITHUB</a>
+<a class="font-label-mono text-label-mono text-secondary hover:invert transition-all duration-75 active:scale-95" href="#">LINKEDIN</a>
+<a class="font-label-mono text-label-mono text-secondary hover:invert transition-all duration-75 active:scale-95" href="#">SOURCE</a>
+</div>
+</footer>
+<!-- Interactive Micro-interaction Script -->
+<script>
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.hard-shadow, .hard-shadow-sm');
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            
+            // Subtle parallax effect for the cards if desired, 
+            // but keeping it minimal for brutalist feel.
+        });
+
+        // Simple typing effect for redacted text on hover
+        const redactedElements = document.querySelectorAll('.redacted');
+        redactedElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                el.style.backgroundColor = 'transparent';
+                el.style.color = '#ffffff';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.backgroundColor = '#ffffff';
+                el.style.color = '#131313';
+            });
+        });
+    </script>
+</body></html>

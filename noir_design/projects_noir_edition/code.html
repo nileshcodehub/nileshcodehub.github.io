@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NOIR_DEV | PROJECT DOSSIER</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;0,700;1,400&amp;family=Space+Mono:wght@400;700&amp;family=Inter:wght@400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>body {
+    background-color: #131313;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuB_J01LBnN-50cCsJu33dMMmJb58EmwiWTij116bkCCBCMHq2KKQjW8Iwt0uJ1XTThIeVLuDKdFAE6Nng3U6WmbDVM2VWs5gcQwvGoZ2SIcR0t9_XqCxF8hSNTx-PZ5AR2qIXJXkket82xjkkpLEoF6u8L-YNwUru77SYRBIwaM6C9qMBIYiylkgZ-EjNfdNYmX0H7IaFDdg62unC1xcrgXq9WrEZEqeUsLE6sD6IOh59FnP6ZY6cLEFU2XXVD9uoh0qpxmyKi7DSk);
+    /* Subtle film grain effect */
+    background-attachment: fixed
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.hard-shadow {
+    box-shadow: 4px 4px 0 #fff
+    }
+.hard-shadow-sm {
+    box-shadow: 2px 2px 0 #fff
+    }
+.invert-on-hover:hover {
+    background-color: #fff;
+    color: #131313
+    }
+.project-card-img {
+    filter: grayscale(100%) contrast(120%);
+    transition: filter 0.3s ease
+    }
+.project-card:hover .project-card-img {
+    filter: grayscale(0%) contrast(100%)
+    }
+/* Custom scrollbar for noir aesthetic */
+::-webkit-scrollbar {
+    width: 8px
+    }
+::-webkit-scrollbar-track {
+    background: #131313
+    }
+::-webkit-scrollbar-thumb {
+    background: #fff
+    }</style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-error-container": "#93000a", secondary: "#5e5e5f", "surface-dim": "#dadada", error: "#ba1a1a", "on-background": "#1b1b1b", "on-tertiary-container": "#767575", "on-secondary-fixed": "#1a1c1c", "on-surface": "#1b1b1b", tertiary: "#5f5e5e", "on-error": "#ffffff", "outline-variant": "#c4c7c8", "primary-fixed-dim": "#c6c6c7", "secondary-fixed-dim": "#c7c6c6", "on-surface-variant": "#444748", "inverse-primary": "#c6c6c7", outline: "#747878", "surface-container-highest": "#e2e2e2", "primary-fixed": "#e2e2e2", "surface-bright": "#f9f9f9", "on-tertiary-fixed-variant": "#474747", "surface-container-low": "#f3f3f3", "tertiary-fixed": "#e4e2e1", primary: "#5d5f5f", "tertiary-fixed-dim": "#c8c6c6", "inverse-surface": "#303030", "secondary-container": "#e0dfdf", "surface-container": "#eeeeee", "on-primary": "#ffffff", "inverse-on-surface": "#f1f1f1", "tertiary-container": "#ffffff", "secondary-fixed": "#e3e2e2", "on-primary-container": "#747676", "on-primary-fixed": "#1a1c1c", "on-primary-fixed-variant": "#454747", "surface-tint": "#5d5f5f", "on-tertiary-fixed": "#1b1c1c", background: "#f9f9f9", "surface-container-high": "#e8e8e8", "error-container": "#ffdad6", "on-tertiary": "#ffffff", "on-secondary": "#ffffff", "surface-container-lowest": "#ffffff", "on-secondary-container": "#626363", "surface-variant": "#e2e2e2", "primary-container": "#ffffff", surface: "#f9f9f9", "on-secondary-fixed-variant": "#464747"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"margin-desktop": "64px", "stack-sm": "12px", "stack-md": "32px", gutter: "24px", unit: "4px", "margin-mobile": "16px", "stack-lg": "80px"}, fontFamily: {"headline-md": ["Bodoni Moda"], "label-mono": ["Space Mono"], "body-md": ["Inter"], "body-lg": ["Inter"], "headline-lg-mobile": ["Bodoni Moda"], "headline-lg": ["Bodoni Moda"], headline: ["Bodoni Moda"], display: ["Bodoni Moda"], body: ["Inter"], label: ["Space Mono"]}, fontSize: {"headline-md": ["32px", {lineHeight: "1.2", fontWeight: "600"}], "label-mono": ["12px", {lineHeight: "1.4", letterSpacing: "0.1em", fontWeight: "400"}], "body-md": ["16px", {lineHeight: "1.6", fontWeight: "400"}], "body-lg": ["18px", {lineHeight: "1.6", fontWeight: "400"}], "headline-lg-mobile": ["40px", {lineHeight: "1.1", fontWeight: "700"}], "headline-lg": ["64px", {lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700"}]}}}};</script>
+</head>
+<body class="text-on-background selection:bg-primary selection:text-background overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-background border-b-2 border-primary">
+<nav class="flex justify-between items-center w-full px-margin-desktop py-4 mx-auto">
+<div class="font-label-mono text-body-lg font-bold tracking-tighter text-primary">
+                NOIR_DEV
+            </div>
+<div class="hidden md:flex items-center gap-stack-md">
+<a class="font-label-mono text-label-mono text-secondary hover:bg-primary hover:text-on-primary transition-colors duration-100 px-2 py-1" href="#">ARCHIVE</a>
+<a class="font-label-mono text-label-mono text-primary border-b-2 border-primary pb-1" href="#">DOSSIER</a>
+<a class="font-label-mono text-label-mono text-secondary hover:bg-primary hover:text-on-primary transition-colors duration-100 px-2 py-1" href="#">SIGNAL</a>
+<a class="font-label-mono text-label-mono text-secondary hover:bg-primary hover:text-on-primary transition-colors duration-100 px-2 py-1" href="#">REDACTED</a>
+</div>
+<button class="border-2 border-primary px-4 py-1 font-label-mono text-label-mono text-primary hover:bg-primary hover:text-background transition-all active:translate-x-1 active:translate-y-1">
+                ENCRYPT
+            </button>
+</nav>
+</header>
+<main class="pt-32 pb-stack-lg px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<!-- Hero Section -->
+<section class="mb-stack-lg">
+<div class="flex flex-col gap-4 border-l-4 border-primary pl-8 py-4">
+<span class="font-label-mono text-label-mono text-primary">[ STATUS: UNCLASSIFIED ]</span>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase leading-none italic">
+                    CODE NARRATIVES <br/> &amp; ARCHITECTURES.
+                </h1>
+<p class="font-label-mono text-secondary max-w-2xl mt-4">
+                    A clinical catalog of technical achievements and digital infrastructure built under the NOIR_DEV banner. Every project is a testament to structural integrity and cold, calculated performance.
+                </p>
+</div>
+</section>
+<!-- Project Dossier Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+<!-- Project 01: Miseit AI -->
+<article class="project-card group flex flex-col border-2 border-primary p-6 bg-surface-container-lowest relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-mono text-label-mono text-primary">01 / PROJECT_MISEIT</span>
+<span class="material-symbols-outlined text-primary">folder_open</span>
+</div>
+<div class="aspect-video w-full overflow-hidden border border-outline-variant mb-6 grayscale project-card-img">
+<img alt="" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uh-pmzFefdLp7EJMe0WCOt11DoUqlcZKnFzBD5fj0C5579_w66wTUi8R4v4N4_xAqwtxl3DXhPta1jMCreaz2y2tTdNBOVamG-MjRMAzWBysmzGbOp7vNfgBTADn6WI3VgRTtpYB2le3uh86ZF-Yu2NlGDqvUER1m6mJ1fL-1Zp_QMaq9vCSqw8ROsK1_uZqasEe8Zm3gOXN9uW-uieU2sKNdGBkxoQlRBNoTfYuroyrVpKxALGWsJn7D0"/>
+</div>
+<h2 class="font-headline-md text-headline-md mb-2">MISEIT AI</h2>
+<p class="font-label-mono text-label-mono text-secondary mb-6 leading-relaxed">
+                    OBJECTIVE: AUTONOMOUS DATA SYNTHESIS. <br/>
+                    TECH_STACK: PYTHON, TORCH, REACT. <br/>
+                    SYSTEM_IMPACT: HIGH. REDUCED PROCESSING LATENCY BY 42%.
+                </p>
+<div class="mt-auto flex gap-4">
+<button class="flex-1 border-2 border-primary py-2 font-label-mono text-label-mono text-primary hover:bg-primary hover:text-background transition-all active:scale-95">VIEW_FILE</button>
+<button class="border-2 border-primary p-2 flex items-center justify-center hover:bg-primary hover:text-background"><span class="material-symbols-outlined">share</span></button>
+</div>
+</article>
+<!-- Project 02: Future AGI -->
+<article class="project-card group flex flex-col border-2 border-primary p-6 bg-surface-container-lowest relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-mono text-label-mono text-primary">02 / PROJECT_FUTURE_AGI</span>
+<span class="material-symbols-outlined text-primary" data-weight="fill">token</span>
+</div>
+<div class="aspect-video w-full overflow-hidden border border-outline-variant mb-6 grayscale project-card-img">
+<img alt="" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ui9nAQCPVUDtfYLRjOZPLYmAQnsAc92-tnpePasPawOcoxJ8m-NmN84N4PQ3Vgzql0Us8JcAJVlVGC-xjG2OWi5RB_wWMW9e0C7M5S_d7wlNdlQ0RKsxfSkeNchhI1bBXKcH0Kb9TMcx2NOp4oLFC5gX3zQ9DGTUt9_6GhEbdkq5nqrpnCk6VqVQs9wOO0mPd9w0m_-Hf2cMSz1fw4pvPD4OJRUiBgw5NbvIyn_zNtvD2mUAPO0u_gylqA"/>
+</div>
+<h2 class="font-headline-md text-headline-md mb-2">FUTURE AGI</h2>
+<p class="font-label-mono text-label-mono text-secondary mb-6 leading-relaxed">
+                    OBJECTIVE: COGNITIVE ARCHITECTURE. <br/>
+                    TECH_STACK: LLM_ORCHESTRATION, RAG_PIPELINES. <br/>
+                    STATUS: [REDACTED]. EXPERIMENTAL NEURAL NETWORKS.
+                </p>
+<div class="mt-auto flex gap-4">
+<button class="flex-1 border-2 border-primary py-2 font-label-mono text-label-mono text-primary hover:bg-primary hover:text-background transition-all active:scale-95">DECRYPT</button>
+<button class="border-2 border-primary p-2 flex items-center justify-center hover:bg-primary hover:text-background"><span class="material-symbols-outlined">key</span></button>
+</div>
+</article>
+<!-- Project 03: Kaboodle -->
+<article class="project-card group flex flex-col border-2 border-primary p-6 bg-surface-container-lowest relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-mono text-label-mono text-primary">03 / PROJECT_KABOODLE</span>
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+</div>
+<div class="aspect-video w-full overflow-hidden border border-outline-variant mb-6 grayscale project-card-img">
+<img alt="" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uiAMht9KBSzhUUWdtMt_xKWkXfpHgP3fg61vQ6lqAlfvelldX36INwn8hCBPOc5RVkc2CD66_g5NPjkfNVjlwdxSON7NsfZ4U-JqcwAsN1pnd55_1wytmdpjtK4LiUGyf3aarhlt3Si0tApEnmdcg3rfXtOmjrUU-RfuZHAmwZnBOvuI8j6O1qCSINAFjRqd_l3za1sibULeMimWNEznvMHwFXnPwsMCLo_EthhRGmEzMZp9J1CV-aHlaI"/>
+</div>
+<h2 class="font-headline-md text-headline-md mb-2">KABOODLE</h2>
+<p class="font-label-mono text-label-mono text-secondary mb-6 leading-relaxed">
+                    OBJECTIVE: ASSET MANAGEMENT PROTOCOL. <br/>
+                    TECH_STACK: CLOUD_NATIVE, KUBERNETES. <br/>
+                    CORE: DISTRIBUTED LEDGER TECHNOLOGY INTEGRATION.
+                </p>
+<div class="mt-auto flex gap-4">
+<button class="flex-1 border-2 border-primary py-2 font-label-mono text-label-mono text-primary hover:bg-primary hover:text-background transition-all active:scale-95">ACCESS_CORE</button>
+</div>
+</article>
+<!-- Project 04: Engage AI -->
+<article class="project-card group flex flex-col border-2 border-primary p-6 bg-surface-container-lowest relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-mono text-label-mono text-primary">04 / PROJECT_ENGAGE</span>
+<span class="material-symbols-outlined text-primary">forum</span>
+</div>
+<div class="aspect-video w-full overflow-hidden border border-outline-variant mb-6 grayscale project-card-img">
+<img alt="" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ugexQ0yfuA-RZkq5eacvLGlzRaFobHEDK81xxrxflX3dQ7hSHn_CbFidNBdL-lPDTWUDBm51fSrvxUd_mWh249HsPtFxWEhgJomwOzAnH-QtiHL4dCz0gClp9wHgWe63M3r4IU0BcwNoFmpQpYgO431ZyUNZ5jkuwl_dUabncX0DHHbJMaPclroJy0yGCzwudD-IBnodHGCf8-wqKgxaoeFMn5fJIROB7YGRU5kTzzAgpihkwIlCXg4zBI"/>
+</div>
+<h2 class="font-headline-md text-headline-md mb-2">ENGAGE AI</h2>
+<p class="font-label-mono text-label-mono text-secondary mb-6 leading-relaxed">
+                    OBJECTIVE: PSYCHOMETRIC SIGNAL ANALYSIS. <br/>
+                    TECH_STACK: NLP, SENTIMENT_ENGINE v2.0. <br/>
+                    IMPACT: HUMAN-MACHINE INTERFACE OPTIMIZATION.
+                </p>
+<div class="mt-auto flex gap-4">
+<button class="flex-1 border-2 border-primary py-2 font-label-mono text-label-mono text-primary hover:bg-primary hover:text-background transition-all active:scale-95">LOAD_SIGNALS</button>
+</div>
+</article>
+<!-- Project 05: Heartbeat -->
+<article class="project-card group flex flex-col border-2 border-primary p-6 bg-surface-container-lowest relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-mono text-label-mono text-primary">05 / PROJECT_HEARTBEAT</span>
+<span class="material-symbols-outlined text-primary">monitor_heart</span>
+</div>
+<div class="aspect-video w-full overflow-hidden border border-outline-variant mb-6 grayscale project-card-img">
+<img alt="" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uhzSUhaDrwDXMHMrRr9vOjk_zJvDWyAddxcUEdeyArcuzUf2GGawOk8Bl7smv5ZiIl25cG3qjxZMusHnWmiYmgkaVdqxDBvpznayO1ebpALQmJrsnxY5CcsnL5nHycokWEwWmFKV2e8VMbpo73JXJc2Qbu3h6yW2-EBF7eaIuVqlpS4zug5lcbe93Ai2ifhUplpkXl1qnOVeUoXS7SheSwkc0GcZnJOpZ9BZe8u682F-6mb7170m-UigWo"/>
+</div>
+<h2 class="font-headline-md text-headline-md mb-2">HEARTBEAT</h2>
+<p class="font-label-mono text-label-mono text-secondary mb-6 leading-relaxed">
+                    OBJECTIVE: VITAL SYSTEM TELEMETRY. <br/>
+                    TECH_STACK: IOT, REAL-TIME_STREAMING. <br/>
+                    NOTES: PERSISTENT MONITORING OF CRITICAL NODES.
+                </p>
+<div class="mt-auto flex gap-4">
+<button class="flex-1 border-2 border-primary py-2 font-label-mono text-label-mono text-primary hover:bg-primary hover:text-background transition-all active:scale-95">SYNC_VITAL</button>
+</div>
+</article>
+<!-- Project 06: PV Diagnostics -->
+<article class="project-card group flex flex-col border-2 border-primary p-6 bg-surface-container-lowest relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-mono text-label-mono text-primary">06 / PROJECT_PV_DIAG</span>
+<span class="material-symbols-outlined text-primary">query_stats</span>
+</div>
+<div class="aspect-video w-full overflow-hidden border border-outline-variant mb-6 grayscale project-card-img">
+<img alt="" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ug2CjvV9C_LbEEcstPr0kZYnYS246Er_BBG69hoDvs8xJIrCLMoZ0YEAqLFrbNOOc6FTefi7gs3FdQCNuOO3U2A7bG0IZabOzrW8ga4pMGt4RoHBhuLurJD3Nw9Pe5zUDLGNCI5ImCxcXDqQmIkbnz_v7mCqLZv4rGzeTq4hxaY23wUVjJprn43xGbZNjhyNPQuqb_igRelHFbR_D3mC4aHgpbi2qEBj0Y5Lg6VnkXvfdGhdhOwPLmqtQ"/>
+</div>
+<h2 class="font-headline-md text-headline-md mb-2">PV DIAGNOSTICS</h2>
+<p class="font-label-mono text-label-mono text-secondary mb-6 leading-relaxed">
+                    OBJECTIVE: PHOTOPHYSICAL ERROR DETECTION. <br/>
+                    TECH_STACK: COMPUTER_VISION, NUMPY. <br/>
+                    EFFICIENCY: DETECTS ANOMALIES IN &lt; 0.2ms.
+                </p>
+<div class="mt-auto flex gap-4">
+<button class="flex-1 border-2 border-primary py-2 font-label-mono text-label-mono text-primary hover:bg-primary hover:text-background transition-all active:scale-95">SCAN_SYSTEM</button>
+</div>
+</article>
+</div>
+<!-- Terminal Section -->
+<section class="mt-stack-lg border-2 border-primary p-8 bg-surface-container-lowest">
+<div class="flex items-center gap-2 mb-4 border-b border-primary pb-2">
+<span class="w-3 h-3 bg-primary"></span>
+<span class="font-label-mono text-label-mono text-primary">TERMINAL_COMMAND_CENTER</span>
+</div>
+<div class="font-label-mono text-label-mono text-secondary space-y-2">
+<p>&gt; LOADING SYSTEM LOGS...</p>
+<p>&gt; ALL PROJECT MODULES ACTIVE.</p>
+<p>&gt; ENCRYPTION LEVEL: AES-256 BIT.</p>
+<p>&gt; USER_STATUS: AUTHORIZED VISITOR.</p>
+<p>&gt; <span class="animate-pulse">_</span></p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t-2 border-primary bg-background">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-desktop py-stack-md gap-4 mx-auto">
+<div class="font-label-mono text-body-md text-primary font-bold">
+                NOIR_DEV
+            </div>
+<div class="font-label-mono text-label-mono text-secondary text-center md:text-left">
+                ©1954 NOIR_DEV. ALL RIGHTS RESERVED. [REDACTED]
+            </div>
+<div class="flex gap-stack-md">
+<a class="font-label-mono text-label-mono text-secondary hover:invert transition-all duration-75" href="#">GITHUB</a>
+<a class="font-label-mono text-label-mono text-secondary hover:invert transition-all duration-75" href="#">LINKEDIN</a>
+<a class="font-label-mono text-label-mono text-secondary hover:invert transition-all duration-75" href="#">SOURCE</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for the "Dossier" atmosphere
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('hard-shadow');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('hard-shadow');
+            });
+        });
+
+        // Typing effect for the terminal
+        const terminalTexts = [
+            "> INTEGRITY CHECK: PASSED",
+            "> DEPLOYMENT STATUS: OPTIMAL",
+            "> TRACING ORIGIN: [127.0.0.1]",
+            "> CONNECTION SECURE."
+        ];
+        let lineIdx = 0;
+        const terminal = document.querySelector('.space-y-2');
+        
+        setInterval(() => {
+            if(lineIdx < terminalTexts.length) {
+                const p = document.createElement('p');
+                p.textContent = terminalTexts[lineIdx];
+                terminal.insertBefore(p, terminal.lastElementChild);
+                lineIdx++;
+            }
+        }, 3000);
+    </script>
+</body></html>

@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { handleCall, handleOpenMail } from "../../utils";
 import { FaEnvelope, FaPhoneAlt } from "react-icons/fa";
+
+// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 
 function ContactForm() {
@@ -45,9 +47,9 @@ function ContactForm() {
     }
 
     try {
-      const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID;
-      const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
-      const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
       if (!serviceId || !templateId || !publicKey) {
         setStatus("Email service is not configured. Please contact admin.");

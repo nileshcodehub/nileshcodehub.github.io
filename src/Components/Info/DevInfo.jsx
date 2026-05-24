@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowDown, FileText, MapPin, ShieldCheck, Terminal } from "lucide-react";
 import Typewriter from "../../SharedComponent/Typewriter/Typewriter";
 import { handleCall, scrollToSection } from "../../utils";
 import { BsWhatsapp } from "react-icons/bs";
@@ -16,181 +17,173 @@ function DevInfo() {
     profileImage,
     profileLinks,
   } = userProfile;
-  const { facebook, linkedin, whatsapp, phone } = profileLinks || {};
+  const { facebook, linkedin, whatsapp, phone, location } = profileLinks || {};
 
-  const floatAnim = {
-    animate: {
-      y: [0, -10, 0],
-      transition: {
-        duration: 3,
-        repeat: Infinity,
-        ease: "easeInOut",
-      },
-    },
+  const container = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.12 } },
   };
 
-  const radialIcons = {
-    hidden: { opacity: 0, scale: 0 },
-    visible: (i) => ({
+  const item = {
+    hidden: { opacity: 0, y: 32 },
+    visible: {
       opacity: 1,
-      scale: 1,
-      transition: { delay: i * 0.2, type: "spring", stiffness: 150 },
-    }),
-  };
-
-  const breathingButton = {
-    animate: {
-      scale: [1, 1.05, 1],
-      transition: { duration: 2, repeat: Infinity },
+      y: 0,
+      transition: { duration: 0.55, ease: "easeOut" },
     },
   };
 
   return (
-    <div
+    <motion.section
       id="Home"
-      className="text-white min-h-fit hard-shadow mt-8 relative overflow-hidden"
+      className="relative min-h-screen overflow-hidden bg-[#131313] px-4 py-16 text-[#f1f1f1] md:px-16 md:py-20"
+      initial="hidden"
+      animate="visible"
+      variants={container}
     >
-      {/* Animated Gradient Background */}
-      <motion.div
-        className="absolute inset-0 bg-linear-to-r from-gray-900 via-black to-gray-900"
-        animate={{
-          backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-        }}
-        transition={{
-          duration: 15,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-        style={{ backgroundSize: "200% 200%" }}
-      />
+      <div className="pointer-events-none absolute inset-0 opacity-20">
+        <div className="h-full bg-[repeating-linear-gradient(135deg,rgba(255,255,255,0.12)_0_1px,transparent_1px_32px)]" />
+      </div>
 
-      <main className="relative z-10 container mx-auto max-w-7xl flex flex-col md:flex-row justify-between items-center px-4 md:px-8 py-8 md:py-14 gap-4">
-        {/* Left Section */}
-        <div className="max-w-lg mb-8 md:mb-0 text-center md:text-left">
-          {/* Split Heading Animation */}
-          <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase leading-none mb-4">
-            <span className="label-mono text-label-mono mr-3">I'M</span>
-            <span className="font-headline-lg">{profileName}</span>
-          </h1>
-
-          {/* Typewriter with blur entrance */}
+      <div className="relative z-10 mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_420px] lg:items-center">
+        <motion.div variants={container}>
           <motion.div
-            className="mb-6"
-            initial={{ opacity: 0, filter: "blur(10px)" }}
-            whileInView={{ opacity: 1, filter: "blur(0px)" }}
-            transition={{ duration: 1, delay: 0.3 }}
-            viewport={{ once: true }}
+            className="mb-8 flex flex-wrap items-center gap-3"
+            variants={item}
           >
-            <div className="label-mono text-label-mono text-secondary mb-2">{typeWriterTexts[0]}</div>
-            <Typewriter texts={typeWriterTexts} speed={100} delayBetweenTexts={1000} />
+            <span className="label-mono text-label-mono border border-[#f1f1f1] px-3 py-1">
+              Classified_File // 01
+            </span>
+            <span className="label-mono text-label-mono text-[#a0a0a0]">
+              Status: Available
+            </span>
           </motion.div>
 
-          {/* Description with sentence slide-in */}
-          <div className="mb-4 space-y-2">
-            {description.split(". ").map((sentence, i) => (
-              <motion.p
-                key={i}
-                initial={{ opacity: 0, x: i % 2 === 0 ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: i * 0.3 }}
-                viewport={{ once: true }}
-              >
-                {sentence}.
-              </motion.p>
-            ))}
-          </div>
-
-          {/* Breathing Button */}
-          <motion.button
-            className="label-mono text-label-mono border-2 border-primary px-6 py-3 text-primary hover:bg-primary hover:text-on-primary transition-all duration-75 uppercase"
-            onClick={() => scrollToSection("ContactMe")}
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            animate={breathingButton.animate}
-            viewport={{ once: true }}
+          <motion.h1
+            className="font-headline-lg text-headline-lg-mobile uppercase leading-none md:text-headline-lg"
+            variants={item}
           >
-            ENCRYPT
-          </motion.button>
-        </div>
+            {profileName}
+            <span className="block italic text-[#8e8e8e]">Builds Systems.</span>
+          </motion.h1>
 
-        {/* Right Section */}
-        <motion.div
-          className="relative"
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
-          viewport={{ once: true }}
-          variants={floatAnim}
-          animate="animate"
-        >
-          {profileImage && (
-            <motion.div
-              className="w-auto border border-primary overflow-hidden hard-shadow"
-              initial={{ clipPath: "inset(0 100% 0 0)" }}
-              whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-              transition={{ duration: 1.2, ease: "easeInOut" }}
-              viewport={{ once: true }}
+          <motion.div className="mt-6" variants={item}>
+            <div className="label-mono text-label-mono mb-3 text-[#a0a0a0]">
+              Active Protocol
+            </div>
+            <div className="border-l-2 border-[#f1f1f1] pl-4 text-2xl md:text-3xl">
+              <Typewriter
+                texts={typeWriterTexts}
+                speed={100}
+                delayBetweenTexts={1000}
+              />
+            </div>
+          </motion.div>
+
+          <motion.p
+            className="mt-8 max-w-3xl text-lg leading-relaxed text-[#d0d0d0]"
+            variants={item}
+          >
+            {description}
+          </motion.p>
+
+          <motion.div
+            className="mt-10 grid gap-4 sm:grid-cols-3"
+            variants={container}
+          >
+            <SignalCard icon={Terminal} label="Stack" value="MERN / React" />
+            <SignalCard icon={ShieldCheck} label="Experience" value="4+ Years" />
+            <SignalCard icon={MapPin} label="Base" value={location || "India"} />
+          </motion.div>
+
+          <motion.div className="mt-10 flex flex-wrap gap-4" variants={item}>
+            <button
+              type="button"
+              onClick={() => scrollToSection("Portfolio")}
+              className="label-mono text-label-mono inline-flex items-center gap-2 bg-[#f1f1f1] px-6 py-3 font-bold uppercase text-[#131313] transition-transform active:translate-x-1 active:translate-y-1"
             >
-              <motion.img
+              View Archive
+              <FileText className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("ContactMe")}
+              className="label-mono text-label-mono inline-flex items-center gap-2 border-2 border-[#f1f1f1] px-6 py-3 font-bold uppercase transition-colors hover:bg-[#f1f1f1] hover:text-[#131313]"
+            >
+              Contact Signal
+              <ArrowDown className="h-4 w-4" />
+            </button>
+          </motion.div>
+        </motion.div>
+
+        <motion.div className="relative" variants={item}>
+          <div className="absolute inset-0 translate-x-4 translate-y-4 border-2 border-[#f1f1f1]" />
+          <div className="relative border-2 border-[#f1f1f1] bg-[#0d0d0d] p-4">
+            {profileImage && (
+              <img
                 src={profileImage}
                 alt={profileName}
-                className="min-w-82 min-h-82 w-auto md:w-auto noir-image"
-                whileHover={{ scale: 1.02, rotate: 1 }}
-                transition={{ duration: 0.4 }}
+                className="aspect-[4/5] w-full object-cover noir-image"
               />
-            </motion.div>
-          )}
+            )}
+            <div className="label-mono text-label-mono mt-4 flex items-center justify-between border-t border-[#f1f1f1] pt-4 text-[#d0d0d0]">
+              <span>NILESH_KUMAR.JPG</span>
+              <span>VERIFIED</span>
+            </div>
+          </div>
 
-          {/* Social Icons with radial burst + float loop */}
-          <div className="absolute right-0 bottom-0 flex md:flex-col space-x-4 md:space-x-0 md:space-y-4 bg-transparent p-2 border border-primary">
-            {[facebook, linkedin, phone, whatsapp].map(
-              (link, i) =>
-                link && (
-                  <motion.div
-                    key={i}
-                    custom={i}
-                    variants={radialIcons}
-                    initial="hidden"
-                    whileInView="visible"
-                    whileHover={{ scale: 1.2, y: -5 }}
-                    viewport={{ once: true }}
-                    className="text-[1.65rem]"
-                    animate={{ y: [0, -3, 0] }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      delay: i * 0.3,
-                    }}
+          <div className="absolute bottom-8 right-0 flex border border-[#f1f1f1] bg-[#131313]">
+            {[
+              { link: facebook, icon: FaFacebookF, label: "Facebook" },
+              { link: linkedin, icon: FaLinkedinIn, label: "LinkedIn" },
+              { link: phone, icon: FaPhoneAlt, label: "Phone", call: true },
+              { link: whatsapp, icon: BsWhatsapp, label: "WhatsApp" },
+            ].map(({ link, icon: Icon, label, call }) =>
+              link ? (
+                call ? (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={handleCall}
+                    className="border-r border-[#f1f1f1] p-3 last:border-r-0 hover:bg-[#f1f1f1] hover:text-[#131313]"
+                    aria-label={label}
                   >
-                    {i === 0 && (
-                      <Link to={facebook} target="_blank">
-                        <FaFacebookF className="text-gray-400 hover:text-white cursor-pointer" />
-                      </Link>
-                    )}
-                    {i === 1 && (
-                      <Link to={linkedin} target="_blank">
-                        <FaLinkedinIn className="text-gray-400 hover:text-white cursor-pointer" />
-                      </Link>
-                    )}
-                    {i === 2 && (
-                      <div onClick={handleCall}>
-                        <FaPhoneAlt className="text-gray-400 hover:text-white cursor-pointer" />
-                      </div>
-                    )}
-                    {i === 3 && (
-                      <Link to={whatsapp} target="_blank">
-                        <BsWhatsapp className="text-gray-400 hover:text-white cursor-pointer" />
-                      </Link>
-                    )}
-                  </motion.div>
+                    <Icon />
+                  </button>
+                ) : (
+                  <Link
+                    key={label}
+                    to={link}
+                    target="_blank"
+                    className="border-r border-[#f1f1f1] p-3 last:border-r-0 hover:bg-[#f1f1f1] hover:text-[#131313]"
+                    aria-label={label}
+                  >
+                    <Icon />
+                  </Link>
                 )
+              ) : null
             )}
           </div>
         </motion.div>
-      </main>
-    </div>
+      </div>
+    </motion.section>
   );
 }
 
 export default DevInfo;
+
+const SignalCard = ({ icon: Icon, label, value }) => (
+  <motion.div
+    className="border border-[#f1f1f1] bg-[#171717] p-4"
+    variants={{
+      hidden: { opacity: 0, y: 18 },
+      visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
+    }}
+  >
+    <div className="mb-5 flex items-center justify-between">
+      <Icon className="h-5 w-5" />
+      <span className="label-mono text-label-mono text-[#a0a0a0]">{label}</span>
+    </div>
+    <p className="label-mono text-label-mono text-[#f1f1f1]">{value}</p>
+  </motion.div>
+);

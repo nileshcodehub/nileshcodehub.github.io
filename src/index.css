@@ -1,11 +1,42 @@
 @import "tailwindcss";
 
-/* Noir global styles (Scope A): fonts, grain overlay, image filters */
+@theme {
+  --color-background: #131313;
+  --color-surface: #181818;
+  --color-surface-container: #202020;
+  --color-surface-container-low: #171717;
+  --color-surface-container-high: #2a2a2a;
+  --color-surface-container-lowest: #0f0f0f;
+  --color-primary: #d8d8d8;
+  --color-secondary: #a0a0a0;
+  --color-on-primary: #0f0f0f;
+  --color-on-background: #f1f1f1;
+  --color-inverse-on-surface: #f1f1f1;
+  --color-outline: #747878;
+  --font-headline-lg: "Bodoni Moda", serif;
+  --font-headline-md: "Bodoni Moda", serif;
+  --font-label-mono: "Space Mono", monospace;
+  --font-body-md: "Inter", sans-serif;
+  --text-headline-lg: 64px;
+  --text-headline-lg--line-height: 1.1;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-lg-mobile: 40px;
+  --text-headline-lg-mobile--line-height: 1.1;
+  --text-headline-lg-mobile--font-weight: 700;
+  --text-headline-md: 32px;
+  --text-headline-md--line-height: 1.2;
+  --text-headline-md--font-weight: 600;
+  --text-label-mono: 12px;
+  --text-label-mono--line-height: 1.4;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.6;
+}
+
 :root {
-  --bg: #0f0f0f;
-  --text: #e8e8e8;
+  --bg: #131313;
+  --text: #f1f1f1;
   --muted: #9b9b9b;
-  --primary-border: #bfbfbf;
+  --primary-border: #d8d8d8;
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -13,12 +44,57 @@
   background-color: var(--bg);
 }
 
-/* Headline and label helpers using imported fonts */
-h1,h2,h3,h4,h5,h6 {
-  font-family: 'Bodoni Moda', serif;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  background: var(--bg);
 }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.045), transparent 28rem),
+    linear-gradient(135deg, #101010 0%, #171717 48%, #0d0d0d 100%);
+  cursor: crosshair;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  color: #0f0f0f;
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101010;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8d8d8;
+  border: 3px solid #101010;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Bodoni Moda", serif;
+  letter-spacing: 0;
+}
+
 .label-mono {
-  font-family: 'Space Mono', monospace;
+  font-family: "Space Mono", monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -35,13 +111,20 @@ h1,h2,h3,h4,h5,h6 {
 
 /* Noir image treatment */
 .noir-image {
-  filter: grayscale(100%) contrast(125%) brightness(95%);
+  filter: grayscale(100%) contrast(145%) brightness(92%);
 }
 
-/* Small helpers */
 .hard-shadow {
-  box-shadow: 4px 4px 0 rgba(255,255,255,0.06);
+  box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* Keep body reset */
-html, body { margin: 0; padding: 0; }
+.hard-shadow-hover {
+  transition:
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+.hard-shadow-hover:hover {
+  box-shadow: 8px 8px 0 rgba(255, 255, 255, 0.9);
+  transform: translate(-2px, -2px);
+}

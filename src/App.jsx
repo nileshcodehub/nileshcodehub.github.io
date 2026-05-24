@@ -1,33 +1,23 @@
 import "./App.css";
 import Header from "./Components/Header/Header";
 import Sidebar from "./SharedComponent/Sidebar/Sidebar";
-import Home from "./Pages/Home/Home";
-import AboutPage from "./Pages/About/About";
-import ExperiencePage from "./Pages/Experience/Experience";
-import CertificatesPage from "./Pages/Certificates/Certificates";
-import PortfolioPage from "./Pages/Portfolio/Portfolio";
-import Blogs from "./Pages/Blogs";
-import Contact from "./Pages/Contact/Contact";
 import Resume from "./Pages/Resume/Resume";
+import MainPage from "./Pages/MainPage/MainPage";
 import ScrollToTop from "./SharedComponent/ScrollToTop";
+import { sectionRoutes } from "./utils";
 import { Routes, Route } from "react-router-dom";
 
 function App() {
   return (
-    <div className="">
-      {/* Grain overlay for subtle film-noir texture (Scope A) */}
+    <div className="min-h-screen bg-background text-inverse-on-surface">
       <div className="grain-overlay" aria-hidden="true" />
       <ScrollToTop />
       <Header />
       <Sidebar />
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/experience" element={<ExperiencePage />} />
-        <Route path="/certificates" element={<CertificatesPage />} />
-        <Route path="/portfolio" element={<PortfolioPage />} />
-        <Route path="/blogs" element={<Blogs />} />
-        <Route path="/contact" element={<Contact />} />
+        {sectionRoutes.map(({ path }) => (
+          <Route key={path} path={path} element={<MainPage />} />
+        ))}
         <Route path="/resume" element={<Resume />} />
       </Routes>
     </div>

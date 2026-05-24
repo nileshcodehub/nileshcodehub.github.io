@@ -4,21 +4,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import Logo from "../../assets/images/nkLogo.webp";
+import { routeSections } from "../../utils";
 
 function Sidebar() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
-  const pages = [
-    { path: "/", label: "Home" },
-    { path: "/about", label: "About" },
-    { path: "/experience", label: "Experience" },
-    { path: "/certificates", label: "Certificates" },
-    { path: "/portfolio", label: "Portfolio" },
-    { path: "/blogs", label: "Blogs" },
-    { path: "/contact", label: "Contact" },
-    { path: "/resume", label: "Resume" },
-  ];
+  const pages = [...routeSections, { path: "/resume", label: "Resume" }];
 
   const isActive = (path) => location.pathname === path;
 
@@ -68,7 +60,7 @@ function Sidebar() {
               >
                 <Link
                   to={page.path}
-                  className={`block px-4 py-2 text-label-mono uppercase text-sm transition-all duration-300 ${
+                  className={`block px-4 py-2 uppercase text-sm transition-all duration-300 ${
                     isActive(page.path)
                       ? "bg-primary text-black border border-primary font-bold"
                       : "border border-transparent text-primary hover:border-primary hover:text-gray-200"
@@ -146,7 +138,7 @@ function Sidebar() {
                     <Link
                       to={page.path}
                       onClick={() => setIsOpen(false)}
-                      className={`block px-4 py-2 text-label-mono uppercase text-sm transition-all duration-300 ${
+                      className={`block px-4 py-2 uppercase text-sm transition-all duration-300 ${
                         isActive(page.path)
                           ? "bg-primary text-black border border-primary font-bold"
                           : "border border-transparent text-primary hover:border-primary hover:text-gray-200"

@@ -6,22 +6,22 @@ import Experience from "../../Components/Experience/Experience";
 import Certificates from "../../Components/Certificates/Certificates";
 import DevInfo from "../../Components/Info/DevInfo";
 import PortfolioGrid from "../../Components/Portfolio/Portfolio";
+import ScrollRouteSync from "../../SharedComponent/ScrollRouteSync";
 
 function MainPage() {
   return (
-    <div className="overflow-y-auto scroll-smooth">
+    <main className="pt-20 md:pt-0 md:pl-64 min-h-screen overflow-x-hidden scroll-smooth">
+      <ScrollRouteSync />
       <DevInfo />
       <About />
       <Experience />
       <Certificates />
       <PortfolioGrid />
-       <div className="mt-6">
-         <DevToBlogFeed />
-       </div>
+      <div className="mt-6">
+        <DevToBlogFeed />
+      </div>
       <ContactForm />
-      
-      {/* <ContactMe /> */}
-    </div>
+    </main>
   );
 }
 

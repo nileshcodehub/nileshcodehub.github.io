@@ -41,15 +41,17 @@ const typeWriterTexts = [
 ];
 const mainJobRole = "Full Stack Developer";
 const description =
-  "I’m a passionate and detail-oriented Front-End Developer with over 4+ years of experience building responsive, accessible, and SEO-optimized web interfaces. I specialize in modern front-end technologies including ReactJS, NextJS, NodeJS, ExpressJS and MongoDB.";
-const aboutDescription = `with a passion for transforming ideas into dynamic web applications. Proficient in both front-end technologies like ReactJS and back-end frameworks such as Node.js, I focus on creating seamless user experiences. With a strong problem-solving mindset and a commitment to continuous learning, I thrive on collaboration and am always eager to tackle new challenges.`;
+  "I’m a passionate and detail-oriented Full Stack Developer with over 4+ years of experience building responsive, accessible, and SEO-optimized web applications. I specialize in modern technologies including ReactJS, NextJS, NodeJS, ExpressJS and MongoDB.";
+const aboutDescription = `with a proven track record of building polished user experiences and scalable MERN applications. I combine intuitive UI design with resilient backend architecture, secure API integration, and performance-first delivery. I enjoy working closely with product and design teams to transform business goals into maintainable digital solutions.`;
 
 const personalDetail = [
   { title: "Full Name", value: "Nilesh Kumar" },
-  { title: "Age", value: "27 Years" },
-  { title: "Nationality", value: "Indian" },
+  { title: "Experience", value: "4+ Years" },
+  { title: "Role", value: "Full Stack Developer" },
+  { title: "Location", value: "Gurgaon, Haryana, India" },
   { title: "Languages", value: "English, Hindi" },
-  { title: "Address", value: "Gurgaon, Haryana (122001)" },
+  { title: "Availability", value: "Immediate" },
+  { title: "Contact", value: "nilesh.document1@gmail.com" },
   { title: "Job Type", value: "Full-Time" },
 ];
 
@@ -67,44 +69,44 @@ const devBlogProfileLink = "https://dev.to/api/articles?username=nileshcodehub";
 
 const services = [
   {
-    color: "bg-blue-500",
+    color: "bg-cyan-500",
     type: "image",
     icon: responsive,
-    title: "Responsive Design",
+    title: "Responsive Interfaces",
     description:
-      "We craft responsive, accessible, and user-friendly UIs using modern frameworks to deliver seamless, high-performance experiences across all devices, aligned with your business goals.",
+      "Designing fast, accessible, mobile-first user interfaces that adapt elegantly to every screen size and deliver consistent usability across devices.",
   },
   {
     color: "bg-blue-500",
     type: "image",
     icon: frontEnd,
-    title: "Web Development",
+    title: "Web Applications",
     description:
-      "We build dynamic, responsive web apps with smooth UX, cross-browser support, API integrations, and performance optimizations to ensure top-tier functionality across all platforms.",
+      "Building full-featured web applications with clean component architecture, intuitive navigation, and engaging UI animations for a premium user experience.",
   },
   {
-    color: "bg-blue-500",
+    color: "bg-indigo-500",
     type: "image",
     icon: frontEnd,
-    title: "Front-End Development",
+    title: "Frontend Engineering",
     description:
-      "We create engaging, fast, and accessible front-ends with modern tools and frameworks, ensuring responsive layouts, smooth navigation, and intuitive user experiences.",
+      "Crafting reusable design systems and production-ready front-end code with React, performance tuning, accessibility, and strong state management.",
   },
   {
     color: "bg-red-500",
     type: "image",
     icon: backend,
-    title: "Back-End Development",
+    title: "Backend Engineering",
     description:
-      "We develop scalable back-end systems with secure APIs, database integration, and authentication to ensure fast, reliable, and robust application performance.",
+      "Engineering scalable server-side systems with secure REST APIs, database design, authentication workflows, and deployment-ready architecture.",
   },
   {
-    color: "bg-green-400",
+    color: "bg-emerald-500",
     type: "image",
     icon: api,
-    title: "API Development",
+    title: "API Architecture",
     description:
-      "We design secure, scalable APIs for seamless data exchange between systems, supporting third-party integrations and enabling consistent app performance across platforms.",
+      "Designing robust API layers for reliable data exchange, third-party integration, and seamless communication between frontend and backend services.",
   },
 ];
 

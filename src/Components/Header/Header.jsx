@@ -15,21 +15,18 @@ function Header() {
   };
 
   return (
-    <div className="fixed top-0 right-0 left-0 z-40">
-      <header className="bg-neutral-800 z-40 w-full p-0 flex justify-between items-center px-4 py-2 md:pl-64">
-        {/* Logo - Hidden on mobile since sidebar menu is there, visible on desktop */}
+    <div className="fixed top-0 right-0 left-0 z-30">
+      <header className="bg-neutral-800 z-30 w-full p-0 flex justify-between items-center px-4 py-3 md:pl-80">
+        {/* Logo - Hidden on mobile, visible on desktop */}
         <div
           onClick={handleLogoClick}
-          className="hidden md:block label-mono text-label-mono text-primary py-2"
+          className="hidden md:block label-mono text-label-mono text-primary"
         >
           <img src={Logo} alt="logo" className="w-14 h-10 cursor-pointer" />
         </div>
 
-        {/* Empty spacer on mobile to keep layout balanced */}
-        <div className="md:hidden" />
-
-        {/* Right side empty for now - or add additional elements as needed */}
-        <div />
+        {/* Right side empty - space for future elements */}
+        <div className="flex-1" />
       </header>
     </div>
   );

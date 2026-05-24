@@ -2,7 +2,7 @@ import Experience from "../../Components/Experience/Experience";
 
 function ExperiencePage() {
   return (
-    <div className="overflow-y-auto scroll-smooth min-h-screen pl-0 md:pl-64">
+    <div className="pt-20 md:pt-0 md:pl-64 min-h-screen">
       <Experience />
     </div>
   );

@@ -2,7 +2,7 @@ import Certificates from "../../Components/Certificates/Certificates";
 
 function CertificatesPage() {
   return (
-    <div className="pt-20 md:pt-0 md:pl-64 min-h-screen">
+    <div className="pt-20 lg:pt-0 lg:pl-64 min-h-screen">
       <Certificates />
     </div>
   );

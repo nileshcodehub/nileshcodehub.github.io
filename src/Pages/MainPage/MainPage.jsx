@@ -10,7 +10,7 @@ import ScrollRouteSync from "../../SharedComponent/ScrollRouteSync";
 
 function MainPage() {
   return (
-    <main className="pt-20 md:pt-0 md:pl-64 min-h-screen overflow-x-hidden scroll-smooth">
+    <main className="pt-20 lg:pt-0 lg:pl-64 min-h-screen overflow-x-hidden scroll-smooth">
       <ScrollRouteSync />
       <DevInfo />
       <About />

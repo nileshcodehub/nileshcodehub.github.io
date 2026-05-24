@@ -47,7 +47,7 @@ function DevToBlogFeed() {
     return (
       <section
         id="Blogs"
-        className="flex min-h-screen items-center justify-center bg-background px-4 py-16 text-[#f1f1f1]"
+        className="flex min-h-screen items-center justify-center bg-background px-4 py-14 text-[#f1f1f1] sm:px-6 lg:px-10 lg:py-20 xl:px-16"
       >
         <motion.div
           className="label-mono text-label-mono border border-[#f1f1f1] px-5 py-3"
@@ -63,10 +63,10 @@ function DevToBlogFeed() {
   return (
     <motion.section
       id="Blogs"
-      className="relative min-h-screen overflow-hidden bg-background px-4 py-16 text-[#f1f1f1] md:px-16 md:py-20"
-      initial="hidden"
+      className="relative min-h-screen overflow-hidden bg-background px-4 py-14 text-[#f1f1f1] sm:px-6 lg:px-10 lg:py-20 xl:px-16"
+      initial="visible"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.01 }}
       variants={container}
     >
       <motion.div
@@ -76,7 +76,7 @@ function DevToBlogFeed() {
         <span className="label-mono text-label-mono text-secondry">
           [ Signal: Public Archive ]
         </span>
-        <h2 className="mt-5 font-headline-lg text-headline-lg-mobile uppercase italic leading-none md:text-headline-lg">
+        <h2 className="mt-5 font-headline-lg text-headline-lg-mobile uppercase italic leading-none lg:text-headline-lg">
           Field Notes
           <br />
           &amp; Technical Logs.

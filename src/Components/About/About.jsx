@@ -42,10 +42,10 @@ function About() {
   return (
     <motion.section
       id="About"
-      className="relative overflow-hidden bg-[#f3f3f3] px-4 py-16 text-[#111] md:px-16 md:py-20"
-      initial="hidden"
+      className="relative overflow-hidden bg-[#f3f3f3] px-4 py-14 text-[#111] sm:px-6 lg:px-10 lg:py-20 xl:px-16"
+      initial="visible"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.01 }}
       variants={container}
     >
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 opacity-30">
@@ -58,7 +58,7 @@ function About() {
       >
         <div className="grid gap-8 lg:grid-cols-[1fr_320px] lg:items-end">
           <div>
-            <h2 className="font-headline-lg text-headline-lg-mobile uppercase leading-none md:text-headline-lg">
+            <h2 className="font-headline-lg text-headline-lg-mobile uppercase leading-none lg:text-headline-lg">
               About Me.
             </h2>
             <p className="mt-5 max-w-4xl text-lg leading-relaxed text-[#444]">
@@ -143,7 +143,7 @@ function About() {
             <span className="h-px w-full bg-[#111]" />
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {skills.map((skill, index) => (
               <SkillCard
                 key={skill.name}

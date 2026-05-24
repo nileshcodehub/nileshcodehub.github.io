@@ -22,7 +22,7 @@ const Blogs = () => {
   });
 
   return (
-    <div className="pt-20 md:pt-0 md:pl-64 min-h-screen">
+    <div className="pt-20 lg:pt-0 lg:pl-64 min-h-screen">
       <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
         {/* Search and filter */}
         <div className="mb-6 flex flex-col sm:flex-row gap-4">

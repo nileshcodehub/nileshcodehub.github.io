@@ -40,7 +40,7 @@ function Sidebar() {
         initial={{ x: -300 }}
         animate={{ x: 0 }}
         transition={{ duration: 0.5 }}
-        className="hidden md:block fixed left-0 top-0 h-screen w-64 bg-neutral-900 border-r border-primary z-50 overflow-y-auto"
+        className="hidden lg:block fixed left-0 top-0 h-screen w-64 bg-neutral-900 border-r border-primary z-50 overflow-y-auto"
       >
         <div className="p-6">
           {/* Logo */}
@@ -88,7 +88,7 @@ function Sidebar() {
       {/* Mobile Menu Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed md:hidden top-6 left-6 z-50 p-2 text-primary hover:text-gray-300 transition-colors bg-neutral-900 border border-primary rounded"
+        className="fixed lg:hidden top-6 left-6 z-50 p-2 text-primary hover:text-gray-300 transition-colors bg-neutral-900 border border-primary rounded"
         aria-label="Toggle menu"
       >
         {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -104,7 +104,7 @@ function Sidebar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
-              className="fixed md:hidden inset-0 bg-black/60 z-30"
+              className="fixed lg:hidden inset-0 bg-black/60 z-30"
             />
 
             {/* Mobile Sidebar Panel */}
@@ -113,7 +113,7 @@ function Sidebar() {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="fixed md:hidden left-0 top-0 h-screen w-64 bg-neutral-900 border-r border-primary z-40 overflow-y-auto p-6 pt-20"
+              className="fixed lg:hidden left-0 top-0 h-screen w-64 max-w-[85vw] bg-neutral-900 border-r border-primary z-40 overflow-y-auto p-6 pt-20"
             >
               {/* Logo */}
               <motion.div

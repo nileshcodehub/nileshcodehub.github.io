@@ -93,10 +93,10 @@ function ContactForm() {
   return (
     <motion.section
       id="ContactMe"
-      className="bg-[#f3f3f3] px-4 py-16 text-[#111] md:px-16 md:py-20"
-      initial="hidden"
+      className="bg-[#f3f3f3] px-4 py-14 text-[#111] sm:px-6 lg:px-10 lg:py-20 xl:px-16"
+      initial="visible"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.01 }}
       variants={container}
     >
       <motion.div
@@ -106,7 +106,7 @@ function ContactForm() {
         <p className="label-mono text-label-mono mb-3 text-[#555]">
           Signal_Channel: Open
         </p>
-        <h2 className="font-headline-lg text-headline-lg-mobile uppercase leading-none md:text-headline-lg">
+        <h2 className="font-headline-lg text-headline-lg-mobile uppercase leading-none lg:text-headline-lg">
           Get In Touch.
         </h2>
         <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[#444]">
@@ -115,7 +115,7 @@ function ContactForm() {
         </p>
       </motion.div>
 
-      <div className="grid gap-8 lg:grid-cols-[360px_1fr]">
+      <div className="grid gap-8 xl:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
         <motion.aside
           className="space-y-5"
           variants={container}
@@ -145,7 +145,7 @@ function ContactForm() {
                 Contact_Protocol
               </span>
             </div>
-            <div className="label-mono text-label-mono space-y-3 text-[#d8d8d8]">
+            <div className="label-mono text-label-mono space-y-3 text-primary">
               <p>&gt; Response mode: direct</p>
               <p>&gt; Inquiry type: project / role / collaboration</p>
               <p>&gt; Status: monitored</p>
@@ -259,6 +259,7 @@ function ContactForm() {
 
 export default ContactForm;
 
+// eslint-disable-next-line no-unused-vars
 const ContactAction = ({ icon: Icon, label, value, onClick, variants }) => (
   <motion.button
     type="button"
@@ -270,7 +271,7 @@ const ContactAction = ({ icon: Icon, label, value, onClick, variants }) => (
       <Icon className="h-5 w-5" />
     </span>
     <span className="min-w-0">
-      <span className="label-mono text-label-mono block text-[#666] group-hover:text-[#d8d8d8]">
+      <span className="label-mono text-label-mono block text-[#666] group-hover:text-primary">
         {label}
       </span>
       <span className="block truncate font-semibold">{value}</span>

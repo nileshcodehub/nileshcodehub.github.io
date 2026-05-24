@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 import {
   BriefcaseBusiness,
@@ -28,20 +29,17 @@ const Experience = () => {
   return (
     <motion.section
       id="Experience"
-      className="bg-[#f3f3f3] px-4 py-16 text-[#111] md:px-16 md:py-20"
-      initial="hidden"
+      className="bg-[#f3f3f3] px-4 py-14 text-[#111] sm:px-6 lg:px-10 lg:py-20 xl:px-16"
+      initial="visible"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.01 }}
       variants={container}
     >
       <motion.div
         className="mb-14 border-b border-[#111] pb-10"
         variants={item}
       >
-        <p className="label-mono text-label-mono mb-3 text-[#555]">
-          File_No: 1954-XP-01
-        </p>
-        <h2 className="font-headline-lg text-headline-lg-mobile uppercase leading-none md:text-headline-lg">
+        <h2 className="font-headline-lg text-headline-lg-mobile uppercase leading-none lg:text-headline-lg">
           Professional Trajectory.
         </h2>
         <p className="mt-5 max-w-4xl text-lg leading-relaxed text-[#444]">
@@ -103,6 +101,7 @@ const Experience = () => {
 
 export default Experience;
 
+// eslint-disable-next-line no-unused-vars
 const RecordColumn = ({ title, code, icon: Icon, entries, variants }) => (
   <motion.div
     className="border-2 border-[#111] bg-white p-5 shadow-[6px_6px_0_#111]"

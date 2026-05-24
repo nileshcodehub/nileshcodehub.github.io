@@ -5,7 +5,7 @@ import { Download } from "lucide-react";
 
 const Resume = () => {
   return (
-    <div className="pt-20 md:pt-0 md:pl-64 min-h-screen bg-neutral-900 text-white">
+    <div className="pt-20 lg:pt-0 lg:pl-64 min-h-screen bg-neutral-900 text-white">
       <div className="mx-auto">
         <div className="flex justify-between items-center mb-8 px-4 md:px-8 max-w-5xl mx-auto">
           <h1 className="font-headline-md text-headline-md">My Resume</h1>

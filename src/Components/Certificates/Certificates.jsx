@@ -26,10 +26,10 @@ const Certificates = () => {
   return (
     <motion.section
       id="Certificates"
-      className="bg-[#f3f3f3] text-[#111] px-4 py-16 md:px-16 md:py-20"
-      initial="hidden"
+      className="bg-[#f3f3f3] text-[#111] px-4 py-14 sm:px-6 lg:px-10 lg:py-20 xl:px-16"
+      initial="visible"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.01 }}
       variants={cards}
     >
       <motion.div
@@ -39,13 +39,13 @@ const Certificates = () => {
         <p className="label-mono text-label-mono text-[#656565] mb-3">
           Classified Information // Level 04
         </p>
-        <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase leading-none">
+        <h2 className="font-headline-lg text-headline-lg-mobile lg:text-headline-lg uppercase leading-none">
           Technical <span className="italic text-[#666]">Validation</span>.
         </h2>
       </motion.div>
 
       <motion.div
-        className="grid grid-cols-1 gap-6 md:grid-cols-12"
+        className="grid grid-cols-1 gap-6 lg:grid-cols-12"
         variants={cards}
       >
         {certificates.map((cert, index) => (
@@ -70,7 +70,7 @@ const CertificateCard = ({ cert, index, variants }) => {
 
   return (
     <motion.article
-      className={`${featured ? "md:col-span-7" : wide ? "md:col-span-7" : "md:col-span-5"} group`}
+      className={`${featured ? "lg:col-span-7" : wide ? "lg:col-span-7" : "lg:col-span-5"} group`}
       variants={variants}
       whileHover={{ x: featured ? 2 : -2, y: featured ? 2 : -2 }}
     >

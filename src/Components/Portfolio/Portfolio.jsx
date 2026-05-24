@@ -55,10 +55,10 @@ const PortfolioGrid = () => {
   return (
     <motion.section
       id="Portfolio"
-      className="relative min-h-screen overflow-hidden bg-bacground px-4 py-16 text-[#f1f1f1] md:px-16 md:py-20"
-      initial="hidden"
+      className="relative min-h-screen overflow-hidden bg-background px-4 py-14 text-[#f1f1f1] sm:px-6 lg:px-10 lg:py-20 xl:px-16"
+      initial="visible"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.01 }}
       variants={container}
     >
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 opacity-25">
@@ -72,7 +72,7 @@ const PortfolioGrid = () => {
         <span className="label-mono text-label-mono text-secondary">
           [ Status: Unclassified ]
         </span>
-        <h2 className="mt-5 font-headline-lg text-headline-lg-mobile uppercase italic leading-none md:text-headline-lg">
+        <h2 className="mt-5 font-headline-lg text-headline-lg-mobile uppercase italic leading-none lg:text-headline-lg">
           Code Narratives
           <br />
           &amp; Architectures.
@@ -85,7 +85,7 @@ const PortfolioGrid = () => {
       </motion.div>
 
       <motion.div
-        className="relative z-10 grid grid-cols-1 gap-10 lg:grid-cols-2"
+        className="relative z-10 grid grid-cols-1 gap-10 xl:grid-cols-2"
         variants={container}
       >
         {portfolioItems.map((project, index) => (
@@ -265,4 +265,3 @@ const getProjectCode = (name = "") =>
     .toUpperCase()
     .replace(/[^A-Z0-9]+/g, "_")
     .replace(/^_|_$/g, "");
-

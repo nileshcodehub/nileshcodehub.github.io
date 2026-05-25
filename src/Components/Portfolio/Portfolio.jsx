@@ -88,7 +88,7 @@ const PortfolioGrid = () => {
         className="relative z-10 grid grid-cols-1 gap-10 xl:grid-cols-2"
         variants={container}
       >
-        {portfolioItems.map((project, index) => (
+        {portfolioItems.filter(item => item.status==="active").map((project, index) => (
           <ProjectCard
             key={`${project.title}-${index}`}
             project={project}

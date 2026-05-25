@@ -297,6 +297,7 @@ const certificates = [
 
 const portfolioItems = [
   {
+    status: "active",
     image: miseit,
     alt: "MiseIt AI",
     title: "MiseIt AI",
@@ -328,6 +329,7 @@ const portfolioItems = [
     },
   },
   {
+    status: "active",
     image: futureagi,
     alt: "Future AGI",
     title: "Future AGI",
@@ -354,6 +356,7 @@ const portfolioItems = [
     },
   },
   {
+    status: "inactive",
     image: "",
     alt: "Caregrowth Language App",
     title: "Caregrowth Language App",
@@ -382,6 +385,7 @@ const portfolioItems = [
     },
   },
   {
+    status: "inactive",
     image: story_lego,
     alt: "Chatwell AI Dashboard",
     title: "ChatWell AI",
@@ -410,6 +414,7 @@ const portfolioItems = [
     },
   },
   {
+    status: "inactive",
     image: Kaboodle,
     alt: "Kaboodle Dashboard",
     title: "Kaboodle",
@@ -440,6 +445,7 @@ const portfolioItems = [
     },
   },
   {
+    status: "active",
     image: EngageAi,
     alt: "EngageAi Dashboard",
     title: "Engage Ai",
@@ -461,6 +467,7 @@ const portfolioItems = [
     },
   },
   {
+    status: "inactive",
     image: Heartbeat_Design,
     alt: "Heartbeat_Design Dashboard",
     title: "Heartbeat Design",
@@ -482,6 +489,7 @@ const portfolioItems = [
     },
   },
   {
+    status: "active",
     image: PVDiagnostics,
     alt: "PVDiagnostics Dashboard",
     title: "PV Diagnostics",
@@ -503,6 +511,7 @@ const portfolioItems = [
     },
   },
   {
+    status: "inactive",
     image: Reblding,
     alt: "Reblding Dashboard",
     title: "Reblding",

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/TextLayer.css";
 import "react-pdf/dist/Page/AnnotationLayer.css";
@@ -30,9 +30,37 @@ const PdfViewer = ({ src }) => {
     );
   };
 
+  const containerRef = useRef(null);
+  const [pageWidth, setPageWidth] = useState(800);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const updateWidth = () => {
+      // account for padding and potential scrollbar
+      const computed = Math.max(200, el.clientWidth - 32);
+      setPageWidth(computed);
+    };
+
+    updateWidth();
+
+    let ro;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(updateWidth);
+      ro.observe(el);
+    }
+    window.addEventListener("resize", updateWidth);
+
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener("resize", updateWidth);
+    };
+  }, []);
+
   return (
-    <div className="relative rounded-lg overflow-auto h-full min-h-125">
-        <div className="flex justify-center p-4 border border-primary">
+    <div ref={containerRef} className="relative rounded-lg overflow-auto h-full min-h-125">
+        <div className="flex justify-center p-4">
           <Document
             file={src}
             onLoadSuccess={handleLoadSuccess}
@@ -41,12 +69,9 @@ const PdfViewer = ({ src }) => {
           >
             {numPages &&
               Array.from(new Array(numPages), (_el, index) => (
-                <div
-                  key={`page_${index + 1}`}
-                  className="mb-8 last:mb-0 shadow-lg"
-                >
-                  <Page pageNumber={index + 1} width={window.innerWidth * 0.9} />
-                </div>
+                  <div key={`page_${index + 1}`} className="mb-8 last:mb-0 shadow-lg">
+                    <Page pageNumber={index + 1} width={pageWidth} />
+                  </div>
               ))}
           </Document>
         </div>

@@ -64,8 +64,13 @@ function DevInfo() {
             variants={item}
           >
             {profileName}
-            <span className="block italic text-[#8e8e8e]">Builds Systems.</span>
           </motion.h1>
+          <motion.h1
+            className="font-headline-sm text-headline-sm-mobile uppercase leading-none lg:text-headline-sm"
+            variants={item}
+          >
+            <span className="block italic text-[#8e8e8e]">Builds Systems.</span>
+            </motion.h1>
 
           <motion.div className="mt-6" variants={item}>
             <div className="label-mono text-label-mono mb-3 text-secondry">

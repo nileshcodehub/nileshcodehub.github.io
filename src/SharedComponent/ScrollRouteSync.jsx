@@ -40,33 +40,28 @@ const ScrollRouteSync = () => {
 
     if (sections.length === 0) return;
 
-    const ratios = new Map(sections.map((route) => [route.id, 0]));
-
     const observer = new IntersectionObserver(
       (entries) => {
         if (isProgrammaticScroll.current) return;
 
-        entries.forEach((entry) => {
-          const route = sections.find((item) => item.element === entry.target);
-          if (route) {
-            ratios.set(route.id, entry.isIntersecting ? entry.intersectionRatio : 0);
-          }
-        });
+        const visibleEntries = entries.filter((entry) => entry.isIntersecting);
+        if (visibleEntries.length === 0) return;
 
-        const visible = [...ratios.entries()].sort((a, b) => b[1] - a[1])[0];
+        const bestEntry = visibleEntries.sort(
+          (a, b) => b.intersectionRatio - a.intersectionRatio
+        )[0];
 
-        if (!visible || visible[1] === 0) return;
+        const activeRoute = sections.find((route) => route.element === bestEntry.target);
+        if (!activeRoute) return;
 
-        const activeRoute = sections.find((route) => route.id === visible[0]);
-
-        if (activeRoute && activeRoute.path !== currentPath.current) {
+        if (activeRoute.path !== currentPath.current) {
           navigate(activeRoute.path, { replace: true });
         }
       },
       {
         root: null,
-        rootMargin: "-35% 0px -45% 0px",
-        threshold: [0.15, 0.35, 0.55],
+        rootMargin: "0px 0px -50% 0px",
+        threshold: [0.5],
       }
     );
 

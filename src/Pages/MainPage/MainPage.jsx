@@ -10,17 +10,38 @@ import ScrollRouteSync from "../../SharedComponent/ScrollRouteSync";
 
 function MainPage() {
   return (
-    <main className="pt-20 lg:pt-0 lg:pl-64 min-h-screen overflow-x-hidden scroll-smooth">
+    <main className="pt-20 lg:pt-0 lg:pl-64 min-h-screen overflow-x-hidden scroll-smooth snap-y snap-mandatory">
       <ScrollRouteSync />
-      <DevInfo />
-      <About />
-      <Experience />
-      <Certificates />
-      <PortfolioGrid />
-      <div className="mt-6">
-        <DevToBlogFeed />
-      </div>
-      <ContactForm />
+
+      <section id="Home" className="min-h-screen snap-start">
+        <DevInfo />
+      </section>
+
+      <section id="About" className="min-h-screen snap-start">
+        <About />
+      </section>
+
+      <section id="Experience" className="min-h-screen snap-start">
+        <Experience />
+      </section>
+
+      <section id="Certificates" className="min-h-screen snap-start">
+        <Certificates />
+      </section>
+
+      <section id="Portfolio" className="min-h-screen snap-start">
+        <PortfolioGrid />
+      </section>
+
+      <section id="Blogs" className="min-h-screen snap-start">
+        <div className="h-full">
+          <DevToBlogFeed />
+        </div>
+      </section>
+
+      <section id="ContactMe" className="min-h-screen snap-start">
+        <ContactForm />
+      </section>
     </main>
   );
 }

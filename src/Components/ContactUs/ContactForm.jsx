@@ -1,10 +1,8 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { handleCall, handleOpenMail } from "../../utils";
 import { FaEnvelope, FaPhoneAlt } from "react-icons/fa";
-
-// eslint-disable-next-line no-unused-vars
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 
 function ContactForm() {
   const [formData, setFormData] = useState({
@@ -90,20 +88,20 @@ function ContactForm() {
   };
 
   return (
-    <motion.div
-      className="min-h-screen bg-black flex items-center justify-center p-4"
+    <Motion.div
+      className="min-h-screen bg-bg flex items-center justify-center p-4 text-text-primary"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
     >
-      <motion.div
-        className="w-full max-w-2xl"
+      <Motion.div
+        className="w-full max-w-2xl mt-12"
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
         {/* Header */}
-        <motion.div
+        <Motion.div
           className="text-center mb-8"
           initial={{ y: -30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -111,83 +109,83 @@ function ContactForm() {
         >
           <h1
             id="ContactMe"
-            className="text-4xl font-bold bg-gradient-to-r from-amber-400 to-yellow-500 bg-clip-text text-transparent mb-4"
+            className="text-4xl font-extrabold text-accent mb-4"
           >
             Get In Touch
           </h1>
-          <p className="text-gray-500 text-lg">
+          <p className="text-text-secondary text-lg">
             Have a question or want to work together? I'd love to hear from you.
           </p>
-        </motion.div>
+        </Motion.div>
 
         {/* Quick Contact Options */}
-        <motion.div
+        <Motion.div
           className="mb-8"
           variants={containerVariants}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
         >
-          <motion.h2
-            className="text-xl font-semibold text-white mb-4 text-center"
+          <Motion.h2
+            className="text-xl font-bold text-text-primary mb-4 text-center"
             variants={itemVariants}
           >
             Quick Contact
-          </motion.h2>
+          </Motion.h2>
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
             {/* Email */}
-            <motion.div
+            <Motion.div
               onClick={handleOpenMail}
-              className="group cursor-pointer flex items-center bg-gradient-to-r from-zinc-800 to-zinc-700 hover:from-amber-500 hover:to-yellow-500 p-4 rounded-xl min-w-max sm:w-auto justify-center gap-3 border border-zinc-600 hover:border-amber-400 shadow-md"
+              className="group cursor-pointer flex items-center bg-card-bg hover:bg-accent/10 p-4 rounded-2xl min-w-max sm:w-auto justify-center gap-4 border border-border-custom hover:border-accent/40 shadow-xs hover:shadow-md transition-all duration-300"
               variants={itemVariants}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
             >
-              <FaEnvelope className="text-xl text-amber-400 group-hover:text-black transition-colors duration-300" />
+              <FaEnvelope className="text-xl text-accent group-hover:text-accent-hover transition-colors duration-300" />
               <div className="flex flex-col">
-                <span className="text-xs text-gray-400 group-hover:text-black/70">
+                <span className="text-xs text-text-secondary font-medium">
                   Email
                 </span>
-                <span className="text-white group-hover:text-black font-medium">
+                <span className="text-text-primary font-bold group-hover:text-accent transition-colors duration-200">
                   nilesh.document1@gmail.com
                 </span>
               </div>
-            </motion.div>
+            </Motion.div>
             {/* Phone */}
-            <motion.div
+            <Motion.div
               onClick={handleCall}
-              className="group cursor-pointer flex items-center bg-gradient-to-r from-zinc-800 to-zinc-700 hover:from-amber-500 hover:to-yellow-500 p-4 rounded-xl min-w-max sm:w-auto justify-center gap-3 border border-zinc-600 hover:border-amber-400 shadow-md"
+              className="group cursor-pointer flex items-center bg-card-bg hover:bg-accent/10 p-4 rounded-2xl min-w-max sm:w-auto justify-center gap-4 border border-border-custom hover:border-accent/40 shadow-xs hover:shadow-md transition-all duration-300"
               variants={itemVariants}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
             >
-              <FaPhoneAlt className="text-xl text-amber-400 group-hover:text-black transition-colors duration-300" />
+              <FaPhoneAlt className="text-xl text-accent group-hover:text-accent-hover transition-colors duration-300" />
               <div className="flex flex-col">
-                <span className="text-xs text-gray-400 group-hover:text-black/70">
+                <span className="text-xs text-text-secondary font-medium">
                   Phone
                 </span>
-                <span className="text-white group-hover:text-black font-medium">
+                <span className="text-text-primary font-bold group-hover:text-accent transition-colors duration-200">
                   (+91) 9911148122
                 </span>
               </div>
-            </motion.div>
+            </Motion.div>
           </div>
-          <motion.div className="text-center mt-4" variants={itemVariants}>
-            <p className="text-gray-500 text-sm">
+          <Motion.div className="text-center mt-4" variants={itemVariants}>
+            <p className="text-text-secondary text-sm">
               Or fill out the form below for detailed inquiries
             </p>
-          </motion.div>
-        </motion.div>
+          </Motion.div>
+        </Motion.div>
 
         {/* Contact Form */}
-        <motion.div
-          className="bg-zinc-900 rounded-2xl shadow-2xl border border-zinc-800 overflow-hidden"
+        <Motion.div
+          className="bg-card-bg border border-border-custom rounded-3xl shadow-xs overflow-hidden"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <motion.form
+          <Motion.form
             onSubmit={handleSubmit}
             className="p-8"
             variants={containerVariants}
@@ -197,10 +195,10 @@ function ContactForm() {
           >
             <div className="space-y-6">
               {/* Name Field */}
-              <motion.div variants={itemVariants}>
+              <Motion.div variants={itemVariants}>
                 <label
                   htmlFor="name"
-                  className="block text-sm font-semibold text-amber-400 mb-2"
+                  className="block text-sm font-bold text-text-primary mb-2"
                 >
                   Full Name
                 </label>
@@ -211,16 +209,16 @@ function ContactForm() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Your full name"
-                  className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400"
+                  className="w-full px-4 py-3 bg-bg border border-border-custom rounded-xl text-text-primary placeholder-text-secondary/40 focus:outline-hidden focus:ring-2 focus:ring-accent/40 transition-all"
                   required
                 />
-              </motion.div>
+              </Motion.div>
 
               {/* Email Field */}
-              <motion.div variants={itemVariants}>
+              <Motion.div variants={itemVariants}>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-semibold text-amber-400 mb-2"
+                  className="block text-sm font-bold text-text-primary mb-2"
                 >
                   Email Address
                 </label>
@@ -231,16 +229,16 @@ function ContactForm() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="nilesh.document1@gmail.com"
-                  className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400"
+                  className="w-full px-4 py-3 bg-bg border border-border-custom rounded-xl text-text-primary placeholder-text-secondary/40 focus:outline-hidden focus:ring-2 focus:ring-accent/40 transition-all"
                   required
                 />
-              </motion.div>
+              </Motion.div>
 
               {/* Subject Field */}
-              <motion.div variants={itemVariants}>
+              <Motion.div variants={itemVariants}>
                 <label
                   htmlFor="subject"
-                  className="block text-sm font-semibold text-amber-400 mb-2"
+                  className="block text-sm font-bold text-text-primary mb-2"
                 >
                   Subject
                 </label>
@@ -251,16 +249,16 @@ function ContactForm() {
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder="What's this about?"
-                  className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400"
+                  className="w-full px-4 py-3 bg-bg border border-border-custom rounded-xl text-text-primary placeholder-text-secondary/40 focus:outline-hidden focus:ring-2 focus:ring-accent/40 transition-all"
                   required
                 />
-              </motion.div>
+              </Motion.div>
 
               {/* Description Field */}
-              <motion.div variants={itemVariants}>
+              <Motion.div variants={itemVariants}>
                 <label
                   htmlFor="description"
-                  className="block text-sm font-semibold text-amber-400 mb-2"
+                  className="block text-sm font-bold text-text-primary mb-2"
                 >
                   Message
                 </label>
@@ -271,55 +269,56 @@ function ContactForm() {
                   onChange={handleChange}
                   placeholder="Tell me more about your project..."
                   rows="6"
-                  className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400 resize-vertical"
+                  className="w-full px-4 py-3 bg-bg border border-border-custom rounded-xl text-text-primary placeholder-text-secondary/40 focus:outline-hidden focus:ring-2 focus:ring-accent/40 resize-vertical transition-all"
                   required
                 />
-              </motion.div>
+              </Motion.div>
 
               {/* Submit Button */}
-              <motion.button
+              <Motion.button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-gradient-to-r from-amber-400 to-yellow-500 text-black font-bold py-4 px-6 rounded-lg shadow-md hover:from-amber-500 hover:to-yellow-600 focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                className="w-full bg-accent text-white font-bold py-4 px-6 rounded-xl shadow-xs hover:bg-accent-hover focus:ring-2 focus:ring-accent/40 disabled:opacity-50 cursor-pointer transition-colors"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 variants={itemVariants}
               >
                 {isLoading ? "Sending..." : "Send Message"}
-              </motion.button>
+              </Motion.button>
             </div>
-          </motion.form>
+          </Motion.form>
 
           {/* Status Message */}
           {status && (
-            <motion.div
-              className={`mt-6 p-4 rounded-lg ${status.includes("successfully")
-                  ? "bg-green-800 border border-green-600 text-green-200"
-                  : "bg-red-800 border border-red-600 text-red-200"
-                }`}
+            <Motion.div
+              className={`mx-8 mb-8 p-4 rounded-xl text-sm font-medium ${
+                status.includes("successfully")
+                  ? "bg-green-100 border border-green-300 text-green-800 dark:bg-green-950/20 dark:border-green-800 dark:text-green-200"
+                  : "bg-red-100 border border-red-300 text-red-800 dark:bg-red-950/20 dark:border-red-800 dark:text-red-200"
+              }`}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
             >
               {status}
-            </motion.div>
+            </Motion.div>
           )}
-        </motion.div>
+        </Motion.div>
 
         {/* Footer */}
-        <motion.div
-          className="bg-zinc-800/50 px-8 py-4 border-t border-zinc-700 mt-6 rounded-lg"
+        <Motion.div
+          className="bg-card-bg/50 px-8 py-4 border-t border-border-custom mt-6 rounded-2xl"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <div className="flex items-center justify-between text-sm text-gray-500">
+          <div className="flex items-center justify-between text-xs text-text-secondary">
             <span>Your information is secure and never shared</span>
             <div className="flex items-center space-x-4">
               <span className="flex items-center">
                 <svg
-                  className="w-4 h-4 mr-1 text-amber-400"
+                  className="w-4 h-4 mr-1 text-accent"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -335,9 +334,9 @@ function ContactForm() {
               </span>
             </div>
           </div>
-        </motion.div>
-      </motion.div>
-    </motion.div>
+        </Motion.div>
+      </Motion.div>
+    </Motion.div>
   );
 }
 

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import Typewriter from "../../SharedComponent/Typewriter/Typewriter";
 import { handleCall, scrollToSection } from "../../utils";
 import { BsWhatsapp } from "react-icons/bs";
@@ -47,56 +47,39 @@ function DevInfo() {
     }),
   };
 
-  const breathingButton = {
-    animate: {
-      scale: [1, 1.05, 1],
-      transition: { duration: 2, repeat: Infinity },
-    },
-  };
-
   return (
     <div
       id="Home"
-      className="text-white min-h-fit shadow-xl mt-8 relative overflow-hidden"
+      className="bg-bg text-text-primary min-h-fit mt-12 relative overflow-hidden"
     >
-      {/* Animated Gradient Background */}
-      <motion.div
-        className="absolute inset-0 bg-gradient-to-r from-gray-900 via-black to-gray-900"
-        animate={{
-          backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-        }}
-        transition={{
-          duration: 15,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-        style={{ backgroundSize: "200% 200%" }}
-      />
+      {/* Organic Soft Radial Background Mesh */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(90,119,103,0.12),transparent_50%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_80%,rgba(200,122,99,0.08),transparent_50%)] pointer-events-none" />
 
-      <main className="relative z-10 container mx-auto max-w-7xl flex flex-col md:flex-row justify-between items-center px-4 md:px-8 py-8 md:py-14 gap-4">
+      <main className="relative z-10 container mx-auto max-w-7xl flex flex-col md:flex-row justify-between items-center px-6 md:px-8 py-12 md:py-20 gap-8">
         {/* Left Section */}
         <div className="max-w-lg mb-8 md:mb-0 text-center md:text-left">
           {/* Split Heading Animation */}
           <h1 className="text-4xl md:text-5xl font-bold mb-4 flex flex-wrap justify-center md:justify-start">
             {"I'M"}&nbsp;
             {profileName.split("").map((char, i) => (
-              <motion.span
+              <Motion.span
                 key={i}
                 custom={i}
                 variants={letterVariant}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="text-yellow-500 inline-block"
+                className="text-accent inline-block"
               >
                 {char}
-              </motion.span>
+              </Motion.span>
             ))}
           </h1>
 
           {/* Typewriter with blur entrance */}
-          <motion.div
-            className="text-xl mb-6 flex"
+          <Motion.div
+            className="text-xl font-semibold text-text-secondary mb-6 flex justify-center md:justify-start"
             initial={{ opacity: 0, filter: "blur(10px)" }}
             whileInView={{ opacity: 1, filter: "blur(0px)" }}
             transition={{ duration: 1, delay: 0.3 }}
@@ -107,40 +90,41 @@ function DevInfo() {
               speed={100}
               delayBetweenTexts={1000}
             />
-          </motion.div>
+          </Motion.div>
 
           {/* Description with sentence slide-in */}
-          <div className="mb-4 space-y-2">
+          <div className="mb-8 space-y-3 text-text-secondary leading-relaxed">
             {description.split(". ").map((sentence, i) => (
-              <motion.p
+              <Motion.p
                 key={i}
-                initial={{ opacity: 0, x: i % 2 === 0 ? -50 : 50 }}
+                initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: i * 0.3 }}
+                transition={{ duration: 0.8, delay: i * 0.2 }}
                 viewport={{ once: true }}
               >
                 {sentence}.
-              </motion.p>
+              </Motion.p>
             ))}
           </div>
 
-          {/* Breathing Button */}
-          <motion.button
-            className="bg-yellow-500 text-gray-800 px-6 py-2 rounded-full font-bold hover:bg-yellow-600"
+          {/* Action Button */}
+          <Motion.button
+            className="bg-accent text-white px-8 py-3 rounded-full font-bold shadow-xs hover:bg-accent-hover transition-all duration-300 cursor-pointer"
             onClick={() => scrollToSection("ContactMe")}
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.8 }}
-            animate={breathingButton.animate}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             viewport={{ once: true }}
           >
             Contact Me
-          </motion.button>
+          </Motion.button>
         </div>
 
         {/* Right Section */}
-        <motion.div
-          className="relative"
+        <Motion.div
+          className="relative flex justify-center items-center"
           initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1 }}
@@ -149,69 +133,69 @@ function DevInfo() {
           animate="animate"
         >
           {profileImage && (
-            <motion.div
-              className="rounded-lg w-auto border border-neutral-700 overflow-hidden"
+            <Motion.div
+              className="rounded-[3rem] md:rounded-[4.5rem] w-auto border-2 border-border-custom overflow-hidden shadow-md"
               initial={{ clipPath: "inset(0 100% 0 0)" }}
               whileInView={{ clipPath: "inset(0 0% 0 0)" }}
               transition={{ duration: 1.2, ease: "easeInOut" }}
               viewport={{ once: true }}
             >
-              <motion.img
+              <Motion.img
                 src={profileImage}
                 alt={profileName}
-                className="min-w-[330px] min-h-[330px] rounded-lg w-auto md:w-auto hover:drop-shadow-border relative"
-                whileHover={{ scale: 1.05, rotate: 2 }}
+                className="w-80 h-80 md:w-96 md:h-96 object-cover rounded-[3rem] md:rounded-[4.5rem] relative"
+                whileHover={{ scale: 1.03, rotate: 1 }}
                 transition={{ duration: 0.4 }}
               />
-            </motion.div>
+            </Motion.div>
           )}
 
-          {/* Social Icons with radial burst + float loop */}
-          <div className="absolute right-0 bottom-0 flex md:flex-col space-x-4 md:space-x-0 md:space-y-4 bg-gray-800 p-2 rounded-tl-lg">
+          {/* Social Icons Panel */}
+          <div className="absolute right-4 bottom-4 flex md:flex-col space-x-3 md:space-x-0 md:space-y-3 bg-card-bg/90 backdrop-blur-md p-3 rounded-2xl border border-border-custom shadow-md">
             {[facebook, linkedin, phone, whatsapp].map(
               (link, i) =>
                 link && (
-                  <motion.div
+                  <Motion.div
                     key={i}
                     custom={i}
                     variants={radialIcons}
                     initial="hidden"
                     whileInView="visible"
-                    whileHover={{ scale: 1.2, y: -5 }}
+                    whileHover={{ scale: 1.15, y: -3 }}
                     viewport={{ once: true }}
-                    className="text-[1.65rem]"
-                    animate={{ y: [0, -3, 0] }}
+                    className="text-2xl"
+                    animate={{ y: [0, -2, 0] }}
                     transition={{
-                      duration: 2,
+                      duration: 3,
                       repeat: Infinity,
                       delay: i * 0.3,
                     }}
                   >
                     {i === 0 && (
                       <Link to={facebook} target="_blank">
-                        <FaFacebookF className="text-gray-400 hover:text-white cursor-pointer" />
+                        <FaFacebookF className="text-text-secondary hover:text-accent cursor-pointer transition-colors duration-200" />
                       </Link>
                     )}
                     {i === 1 && (
                       <Link to={linkedin} target="_blank">
-                        <FaLinkedinIn className="text-gray-400 hover:text-white cursor-pointer" />
+                        <FaLinkedinIn className="text-text-secondary hover:text-accent cursor-pointer transition-colors duration-200" />
                       </Link>
                     )}
                     {i === 2 && (
                       <div onClick={handleCall}>
-                        <FaPhoneAlt className="text-gray-400 hover:text-white cursor-pointer" />
+                        <FaPhoneAlt className="text-text-secondary hover:text-accent cursor-pointer transition-colors duration-200" />
                       </div>
                     )}
                     {i === 3 && (
                       <Link to={whatsapp} target="_blank">
-                        <BsWhatsapp className="text-gray-400 hover:text-white cursor-pointer" />
+                        <BsWhatsapp className="text-text-secondary hover:text-accent cursor-pointer transition-colors duration-200" />
                       </Link>
                     )}
-                  </motion.div>
+                  </Motion.div>
                 )
             )}
           </div>
-        </motion.div>
+        </Motion.div>
       </main>
     </div>
   );

@@ -1,14 +1,28 @@
 @import "tailwindcss";
 
+@theme {
+  --color-bg: var(--color-bg);
+  --color-card-bg: var(--color-card-bg);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-border-custom: var(--color-border);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-badge-bg: var(--color-badge-bg);
+  --color-badge-text: var(--color-badge-text);
+  
+  --animate-float: float 6s ease-in-out infinite;
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+}
 
 :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
-  /* color-scheme: light dark; */
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -17,19 +31,42 @@
 
   /* Hide scrollbar across browsers */
   scrollbar-width: none;
-  /* Firefox */
   -ms-overflow-style: none;
-  /* IE & Edge */
+
+  /* Default Theme: Dark (Obsidian Forest & Luminous Mint) */
+  --color-bg: #090D0B;              /* Deep obsidian forest */
+  --color-card-bg: #111815;         /* Rich forest charcoal */
+  --color-text-primary: #F4F3EF;    /* Brilliant linen cream white (High Contrast) */
+  --color-text-secondary: #BACBC2;  /* Soft visible sage grey (High Readability) */
+  --color-border: #1B2420;          /* Subtle forest border */
+  --color-accent: #00E599;          /* Luminous Biophilic Emerald/Mint */
+  --color-accent-hover: #00CC88;    /* Deep mint */
+  --color-badge-bg: #11261E;        /* Deep mint tint */
+  --color-badge-text: #00E599;      /* Mint tag text */
+}
+
+.light {
+  /* Light Theme: Neutral Minimalist & Vibrant Sunlit Orange */
+  --color-bg: #F9FAFB;              /* Clean soft off-white background */
+  --color-card-bg: #FFFFFF;         /* Crisp pure white cards */
+  --color-text-primary: #111827;    /* Deep slate charcoal text */
+  --color-text-secondary: #4B5563;  /* Readable slate grey secondary text */
+  --color-border: #E5E7EB;          /* Clean minimalist grey border */
+  --color-accent: #F97316;          /* Vibrant sunlit orange */
+  --color-accent-hover: #EA580C;    /* Deep orange */
+  --color-badge-bg: #FFF7ED;        /* Light orange tint bg */
+  --color-badge-text: #F97316;      /* Orange text */
 }
 
 :root::-webkit-scrollbar {
   display: none;
-  /* Chrome, Safari, Opera */
 }
 
-/* optional global styles */
 html,
 body {
   margin: 0;
   padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }

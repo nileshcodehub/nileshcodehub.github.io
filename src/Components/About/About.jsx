@@ -1,7 +1,7 @@
 import Heading from "../../SharedComponent/Heading/Heading";
 import { handleNavigate } from "../../utils";
 import userProfile from "../../constant/constant.jsx";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 
 function About() {
   const {
@@ -42,56 +42,56 @@ function About() {
   };
 
   return (
-    <div id="About" className="text-white p-8 font-sans">
+    <div id="About" className="text-text-primary p-8 font-sans bg-bg">
       {/* About Me Section */}
-      <section className="mb-12">
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
+      <section className="mb-16">
+        <Motion.div
+          initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
           <Heading text="About Me" borderHeight={"h-9"} />
-        </motion.div>
+        </Motion.div>
 
-        <div className="flex mb-4 gap-4 flex-wrap lg:flex-nowrap">
+        <div className="flex mb-4 gap-8 flex-wrap lg:flex-nowrap items-center">
           {/* Profile Image */}
-          <motion.div
-            className="hidden md:block rounded-lg mx-auto max-w-md overflow-hidden"
+          <Motion.div
+            className="hidden md:block rounded-[2.5rem] mx-auto max-w-sm overflow-hidden border-2 border-border-custom shadow-xs shrink-0"
             initial={{ clipPath: "inset(0 100% 0 0)" }}
             whileInView={{ clipPath: "inset(0 0% 0 0)" }}
             transition={{ duration: 1 }}
             viewport={{ once: true }}
-            whileHover={{ scale: 1.05, rotate: 2 }}
+            whileHover={{ scale: 1.03, rotate: 1 }}
           >
             <img
               src={profileImage2}
               alt="Nilesh Kumar"
-              className="rounded-lg relative"
+              className="rounded-[2.5rem] relative object-cover w-full h-auto"
             />
-          </motion.div>
+          </Motion.div>
 
           {/* Text and Details */}
           <div className="flex-1 flex flex-col justify-center sm:min-w-[400px]">
             {mainJobRole && (
-              <motion.div
-                className="flex"
+              <Motion.div
+                className="flex items-start"
                 initial="hidden"
                 whileInView="visible"
                 variants={fadeUp}
                 viewport={{ once: true }}
               >
-                <div className="w-1 bg-yellow-400 mr-4 flex-shrink-0"></div>
-                <p className="text-gray-300 leading-relaxed">
-                  I’m a<span className="text-yellow-400"> {mainJobRole} </span>
+                <div className="w-1.5 h-16 bg-accent mr-4 shrink-0 rounded-full"></div>
+                <p className="text-text-secondary leading-relaxed text-lg">
+                  I’m a <span className="text-accent font-bold"> {mainJobRole} </span>
                   {aboutDescription}
                 </p>
-              </motion.div>
+              </Motion.div>
             )}
 
             {personalDetail.length > 0 && (
-              <motion.div
-                className="text-gray-100 p-6"
+              <Motion.div
+                className="text-text-primary p-6 bg-card-bg/50 border border-border-custom rounded-2xl mt-6 shadow-2xs"
                 variants={staggerList}
                 initial="hidden"
                 whileInView="visible"
@@ -99,15 +99,15 @@ function About() {
               >
                 <ul className="space-y-3">
                   {personalDetail.map((item, index) => (
-                    <motion.li key={index} className="flex" variants={listItem}>
-                      <span className="min-w-24 md:min-w-48 font-semibold text-gray-400">
+                    <Motion.li key={index} className="flex text-sm" variants={listItem}>
+                      <span className="min-w-24 md:min-w-40 font-semibold text-text-secondary">
                         {item.title}
                       </span>
                       <span>: {item.value}</span>
-                    </motion.li>
+                    </Motion.li>
                   ))}
                 </ul>
-              </motion.div>
+              </Motion.div>
             )}
           </div>
         </div>
@@ -115,21 +115,21 @@ function About() {
 
       {/* Services Section */}
       {services.length > 0 && (
-        <section className="mb-8">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
+        <section className="mb-16">
+          <Motion.div
+            initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <Heading text="Service" borderHeight={"h-9"} />
-          </motion.div>
+            <Heading text="Services" borderHeight={"h-9"} />
+          </Motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-center">
             {services.map((service, index) => (
-              <motion.div
+              <Motion.div
                 key={index}
-                className="bg-neutral-900 p-4 rounded-lg flex flex-col gap-2 items-center justify-center border border-solid border-neutral-700"
+                className="bg-card-bg p-6 rounded-3xl flex flex-col gap-3 items-center text-center border border-border-custom shadow-xs hover:shadow-md transition-all duration-300"
                 custom={index}
                 variants={cardVariant}
                 initial="hidden"
@@ -138,23 +138,23 @@ function About() {
                 viewport={{ once: true }}
               >
                 <div
-                  className={`text-4xl mb-2 ${service.color} rounded-md p-2`}
+                  className="text-4xl mb-2 text-accent bg-bg/50 rounded-2xl p-3"
                 >
                   {service.type === "image" ? (
                     <img
                       src={service.icon}
                       alt={service.title}
-                      className="h-16 p-1"
+                      className="h-12 w-12 object-contain"
                     />
                   ) : (
                     service.icon
                   )}
                 </div>
-                <h3 className="text-lg font-semibold">{service.title}</h3>
-                <p className="text-sm text-gray-400 text-justify">
+                <h3 className="text-lg font-bold text-text-primary">{service.title}</h3>
+                <p className="text-sm text-text-secondary text-justify leading-relaxed">
                   {service.description}
                 </p>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
         </section>
@@ -162,22 +162,22 @@ function About() {
 
       {/* Skills Section */}
       {skills?.length > 0 && (
-        <section>
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
+        <section className="mb-8">
+          <Motion.div
+            initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
             <Heading text="My Skills" borderHeight={"h-9"} />
-          </motion.div>
+          </Motion.div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {skills.map((skill, index) => (
-              <motion.div
+              <Motion.div
                 key={index}
                 onClick={() => handleNavigate(skill.link)}
-                className="cursor-pointer bg-neutral-900 p-4 rounded-lg flex flex-col items-center justify-center border border-solid border-neutral-700"
+                className="group cursor-pointer bg-card-bg p-4 rounded-2xl flex flex-col items-center justify-center border border-border-custom shadow-xs hover:shadow-md hover:border-accent/40 transition-all duration-300"
                 custom={index}
                 variants={cardVariant}
                 initial="hidden"
@@ -186,18 +186,18 @@ function About() {
                 viewport={{ once: true }}
               >
                 <div
-                  className={`text-4xl mb-2 ${skill.color} rounded-full p-2`}
+                  className="text-4xl mb-2 text-accent bg-bg/50 rounded-full p-2.5"
                 >
                   {skill.type === "image" ? (
-                    <img src={skill.icon} alt={skill.name} className="h-6" />
+                    <img src={skill.icon} alt={skill.name} className="h-7 w-7 object-contain" />
                   ) : (
                     skill.icon
                   )}
                 </div>
-                <div className="text-sm font-medium text-gray-400">
+                <div className="text-sm font-semibold text-text-secondary group-hover:text-accent transition-colors duration-200">
                   {skill.name}
                 </div>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
         </section>

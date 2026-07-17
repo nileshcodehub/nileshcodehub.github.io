@@ -6,19 +6,25 @@ import userProfile from "../../constant/constant.jsx";
 function DevToBlogFeed() {
   const { devBlogProfileLink, blogs } = userProfile;
   const [posts, setPosts] = useState(blogs || []);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(posts.length === 0);
 
   useEffect(() => {
+    let active = true;
     fetch(devBlogProfileLink)
       .then((res) => res.json())
       .then((data) => {
-        setPosts(data);
+        if (active && Array.isArray(data) && data.length > 0) {
+          setPosts(data);
+        }
         setLoading(false);
       })
       .catch((err) => {
         console.error("Error fetching articles:", err);
         setLoading(false);
       });
+    return () => {
+      active = false;
+    };
   }, [devBlogProfileLink]);
 
   if (loading) {

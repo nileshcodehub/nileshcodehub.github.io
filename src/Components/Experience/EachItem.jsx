@@ -27,17 +27,13 @@ const textVariants = {
   visible: { opacity: 1, x: 0, transition: { duration: 0.6 } },
 };
 
-const descParent = {
-  hidden: { opacity: 0 },
+const descriptionVariants = {
+  hidden: { opacity: 0, y: 10 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut", delay: 0.2 },
   },
-};
-
-const descWord = {
-  hidden: { opacity: 0, y: 1 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.1 } },
 };
 
 const imageVariants = {
@@ -117,12 +113,13 @@ export const EachItem = ({
 
           {description && (
             <motion.p
-              className="text-gray-300 flex flex-wrap -gap-1"
-              variants={descParent}
+              className="text-gray-300 leading-relaxed text-justify"
+              variants={descriptionVariants}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
             >
+              {description}
               {description.split(" ").map((word, i) => (
                 <motion.span
                   key={i}
@@ -140,7 +137,7 @@ export const EachItem = ({
       {/* Right Image */}
       {image && (
         <motion.div
-          className="flex-shrink-0 w-full pl-12 md:w-auto mt-4 md:mt-0 md:ml-4"
+          className="shrink-0 w-full pl-12 md:w-auto mt-4 md:mt-0 md:ml-4"
           variants={imageVariants}
           initial="hidden"
           whileInView="visible"

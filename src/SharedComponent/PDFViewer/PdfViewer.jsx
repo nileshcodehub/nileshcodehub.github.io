@@ -10,13 +10,6 @@ const PdfViewer = ({ src }) => {
   const [numPages, setNumPages] = useState(null);
   const [error, setError] = useState(null);
 
-  if (!src) {
-    return (
-      <div className="text-xs text-gray-500">
-        No download link available for this document.
-      </div>
-    );
-  }
 
   const handleLoadSuccess = ({ numPages: nextNumPages }) => {
     setNumPages(nextNumPages);
@@ -57,6 +50,15 @@ const PdfViewer = ({ src }) => {
       window.removeEventListener("resize", updateWidth);
     };
   }, []);
+
+
+  if (!src) {
+    return (
+      <div className="text-xs text-gray-500">
+        No download link available for this document.
+      </div>
+    );
+  }
 
   return (
     <div ref={containerRef} className="relative rounded-lg overflow-auto h-full min-h-125">

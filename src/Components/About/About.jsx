@@ -138,7 +138,7 @@ function About() {
                 viewport={{ once: true }}
               >
                 <div
-                  className={`text-4xl mb-2 ${service.color} bg-bg/50 rounded-2xl p-3`}
+                  className="text-4xl mb-2 text-accent bg-bg/50 rounded-2xl p-3"
                 >
                   {service.type === "image" ? (
                     <img
@@ -186,7 +186,7 @@ function About() {
                 viewport={{ once: true }}
               >
                 <div
-                  className={`text-4xl mb-2 ${skill.color} bg-bg/50 rounded-full p-2.5`}
+                  className="text-4xl mb-2 text-accent bg-bg/50 rounded-full p-2.5"
                 >
                   {skill.type === "image" ? (
                     <img src={skill.icon} alt={skill.name} className="h-7 w-7 object-contain" />

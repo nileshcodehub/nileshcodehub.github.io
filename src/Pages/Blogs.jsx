@@ -22,22 +22,22 @@ const Blogs = () => {
   });
 
   return (
-    <div className="pt-11 min-h-screen">
-      <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <div className="pt-24 min-h-screen bg-bg text-text-primary">
+      <main className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
         {/* Search and filter */}
         <div className="mb-6 flex flex-col sm:flex-row gap-4">
-          <div className="flex-grow">
+          <div className="grow">
             <input
               type="text"
               placeholder="Search articles..."
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-white bg-black text-white"
+              className="w-full px-4 py-2 border border-border-custom rounded-xl focus:outline-hidden focus:ring-2 focus:ring-accent/40 bg-card-bg text-text-primary placeholder-text-secondary/40"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           <div>
             <select
-              className="w-full sm:w-auto px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-white bg-black text-white"
+              className="w-full sm:w-auto px-4 py-2 border border-border-custom rounded-xl focus:outline-hidden focus:ring-2 focus:ring-accent/40 bg-card-bg text-text-primary"
               value={selectedTag}
               onChange={(e) => setSelectedTag(e.target.value)}
             >
@@ -56,10 +56,10 @@ const Blogs = () => {
           {filteredArticles.map((article) => (
             <div
               key={article.id}
-              className="bg-black text-white overflow-hidden shadow rounded-lg flex flex-col h-full"
+              className="bg-card-bg text-text-primary overflow-hidden border border-border-custom rounded-3xl flex flex-col h-full shadow-xs hover:shadow-md transition-all duration-300"
             >
               {article.cover_image && (
-                <div className="h-48 overflow-hidden">
+                <div className="h-48 overflow-hidden border-b border-border-custom">
                   <img
                     src={article.cover_image}
                     alt={article.title}
@@ -67,22 +67,22 @@ const Blogs = () => {
                   />
                 </div>
               )}
-              <div className="p-4 flex-grow">
+              <div className="p-5 grow">
                 <div className="flex items-center mb-4">
                   <img
                     src={article.user.profile_image_90}
                     alt={article.user.name}
-                    className="w-8 h-8 rounded-full mr-2"
+                    className="w-8 h-8 rounded-full mr-2 border border-border-custom"
                   />
                   <div>
-                    <p className="text-sm font-medium">{article.user.name}</p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-sm font-semibold">{article.user.name}</p>
+                    <p className="text-xs text-text-secondary">
                       {article.readable_publish_date}
                     </p>
                   </div>
                 </div>
-                <h2 className="text-xl font-semibold mb-2">{article.title}</h2>
-                <p className="text-gray-400 text-sm mb-4 line-clamp-3">
+                <h2 className="text-xl font-bold text-accent mb-2">{article.title}</h2>
+                <p className="text-text-secondary text-sm mb-4 line-clamp-3">
                   {article.description}
                 </p>
                 <div className="flex flex-wrap gap-2 mb-4">
@@ -90,18 +90,18 @@ const Blogs = () => {
                     article.tag_list.map((tag) => (
                       <span
                         key={tag}
-                        className="bg-gray-100 text-black text-xs px-2 py-1 rounded"
+                        className="bg-badge-bg text-badge-text font-bold text-xs px-2.5 py-1 rounded-full border border-border-custom/50 shadow-2xs"
                       >
                         {tag}
                       </span>
                     ))}
                 </div>
               </div>
-              <div className="border-t border-gray-200 px-4 py-4 text-black text-sm flex justify-between items-center bg-gray-50">
+              <div className="border-t border-border-custom/60 px-5 py-4 text-text-secondary text-xs flex justify-between items-center bg-card-bg/30">
                 <div className="flex items-center space-x-4">
                   <span className="flex items-center">
                     <svg
-                      className="w-4 h-4 text-red-400 mr-1"
+                      className="w-4 h-4 text-accent mr-1"
                       fill="currentColor"
                       viewBox="0 0 20 20"
                     >
@@ -115,7 +115,7 @@ const Blogs = () => {
                   </span>
                   <span className="flex items-center">
                     <svg
-                      className="w-4 h-4 text-gray-500 mr-1"
+                      className="w-4 h-4 text-text-secondary mr-1"
                       fill="currentColor"
                       viewBox="0 0 20 20"
                     >
@@ -136,7 +136,7 @@ const Blogs = () => {
 
         {filteredArticles.length === 0 && (
           <div className="text-center pt-24">
-            <p className="text-xl text-white">
+            <p className="text-xl text-text-secondary">
               No articles found matching your search criteria
             </p>
           </div>

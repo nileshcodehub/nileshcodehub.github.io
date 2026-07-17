@@ -46,16 +46,16 @@
 }
 
 .light {
-  /* Light Theme: Linen Paper & Deep Jade */
+  /* Light Theme: Linen Paper & Vibrant Sunlit Orange */
   --color-bg: #FAF8F5;              /* Premium linen white */
   --color-card-bg: #EFECE6;         /* Warm grey-beige linen card */
-  --color-text-primary: #18221D;    /* Deep charcoal forest green */
-  --color-text-secondary: #586F63;  /* Sage green */
-  --color-border: #E2DDD5;          /* Warm grey stone border */
-  --color-accent: #0B8A5A;          /* Sophisticated deep jade green */
-  --color-accent-hover: #09724A;    /* Dark jade */
-  --color-badge-bg: #E6EDE9;        /* Light sage tag bg */
-  --color-badge-text: #0B8A5A;      /* Deep jade tag text */
+  --color-text-primary: #211B18;    /* Charcoal dark brown */
+  --color-text-secondary: #6B5B54;  /* Muted grey-brown wood */
+  --color-border: #E5DFD5;          /* Light border */
+  --color-accent: #F97316;          /* Vibrant sunlit orange */
+  --color-accent-hover: #EA580C;    /* Deep orange */
+  --color-badge-bg: #fbe8cf;        /* Light orange tint */
+  --color-badge-text: #F97316;      /* Contrast orange text */
 }
 
 :root::-webkit-scrollbar {

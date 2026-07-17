@@ -5,6 +5,7 @@ import Blogs from "./Pages/Blogs";
 import MainPage from "./Pages/MainPage/MainPage";
 import Resume from "./Pages/Resume/Resume";
 import ScrollToTop from "./SharedComponent/ScrollToTop";
+import Chatbot from "./Components/Chatbot/Chatbot";
 import { Routes, Route } from "react-router-dom";
 
 function App() {
@@ -37,6 +38,7 @@ function App() {
         <Route path="/blogs" element={<Blogs />} />
         <Route path="/resume" element={<Resume />} />
       </Routes>
+      <Chatbot />
     </div>
   );
 }

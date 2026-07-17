@@ -11,7 +11,7 @@ const PortfolioGrid = () => {
   return (
     <Motion.div
       id="Portfolio"
-      className="text-white min-h-screen p-8"
+      className="text-text-primary min-h-screen p-8 bg-bg"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
@@ -23,7 +23,7 @@ const PortfolioGrid = () => {
         {portfolioItems.map((item, index) => (
           <Motion.div
             key={index}
-            className="border border-gray-700 rounded-xl p-4 shadow-lg hover:shadow-yellow-400/30 transition-shadow duration-500"
+            className="bg-card-bg/60 border border-border-custom rounded-3xl p-6 shadow-xs hover:shadow-md transition-all duration-300"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: index * 0.2 }}
@@ -55,7 +55,7 @@ const containerVariants = {
   show: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15, // 🔥 step by step reveal
+      staggerChildren: 0.15,
     },
   },
 };
@@ -78,7 +78,7 @@ const ProjectDetail = ({ item, index }) => {
       viewport={{ once: true }}
     >
       <Motion.h3
-        className="text-2xl font-bold text-yellow-400 mb-2"
+        className="text-2xl font-bold text-accent mb-2"
         variants={itemVariants}
       >
         {item?.name}
@@ -86,16 +86,16 @@ const ProjectDetail = ({ item, index }) => {
 
       {item?.role && (
         <Motion.p
-          className="text-sm italic text-gray-300 mb-1"
+          className="text-sm italic text-text-secondary mb-1"
           variants={itemVariants}
         >
-          Role: <span className="text-yellow-300">{item.role}</span>
+          Role: <span className="text-accent font-semibold">{item.role}</span>
         </Motion.p>
       )}
 
       {item?.duration && (
         <Motion.p
-          className="text-xs text-gray-400 mb-4"
+          className="text-xs text-text-secondary mb-4"
           variants={itemVariants}
         >
           📅 {item.duration}
@@ -103,7 +103,7 @@ const ProjectDetail = ({ item, index }) => {
       )}
 
       <Motion.p
-        className="text-gray-300 mb-4 leading-relaxed"
+        className="text-text-secondary mb-4 leading-relaxed"
         variants={itemVariants}
       >
         {item?.description}
@@ -111,14 +111,13 @@ const ProjectDetail = ({ item, index }) => {
 
       {/* Tech Badges */}
       <Motion.div
-        className={`flex ${even ? "justify-start" : "justify-end"
-          } flex-wrap gap-2 mb-4`}
+        className={`flex ${even ? "justify-start" : "justify-end"} flex-wrap gap-2 mb-4`}
         variants={containerVariants}
       >
         {item.tech.map((tech, i) => (
           <Motion.span
             key={i}
-            className="bg-yellow-400 text-black font-semibold text-xs px-3 py-1 rounded-full shadow-sm"
+            className="bg-badge-bg text-badge-text font-bold text-xs px-3 py-1 rounded-full border border-border-custom/50 shadow-2xs"
             variants={itemVariants}
           >
             {tech}
@@ -128,14 +127,13 @@ const ProjectDetail = ({ item, index }) => {
 
       {/* Responsibilities */}
       <Motion.h4
-        className="text-lg underline text-yellow-300 mb-2"
+        className="text-lg font-bold text-text-primary mb-2"
         variants={itemVariants}
       >
         Responsibilities
       </Motion.h4>
       <Motion.ul
-        className={`${!even ? "flex flex-col items-end" : ""
-          } space-y-2 text-gray-300`}
+        className={`${!even ? "flex flex-col items-end" : ""} space-y-2 text-text-secondary`}
         variants={containerVariants}
       >
         {item?.responsibilities?.map((task, i) => (
@@ -144,9 +142,9 @@ const ProjectDetail = ({ item, index }) => {
             className="flex items-start gap-2"
             variants={itemVariants}
           >
-            {even && <span className="text-yellow-400">●</span>}
+            {even && <span className="text-accent font-extrabold">•</span>}
             <span>{task}</span>
-            {!even && <span className="text-yellow-400">●</span>}
+            {!even && <span className="text-accent font-extrabold">•</span>}
           </Motion.li>
         ))}
       </Motion.ul>
@@ -155,7 +153,7 @@ const ProjectDetail = ({ item, index }) => {
       {item.link && (
         <Motion.button
           onClick={() => handleNavigate(item.link)}
-          className="mt-4 bg-yellow-400 text-gray-900 px-5 py-2 rounded-full font-semibold hover:bg-yellow-300 transition-colors duration-300 shadow-md"
+          className="mt-6 bg-accent text-white px-6 py-2.5 rounded-full font-bold hover:bg-accent-hover transition-colors duration-300 shadow-xs cursor-pointer"
           variants={itemVariants}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
@@ -171,7 +169,7 @@ const ProjectDetail = ({ item, index }) => {
 const ProjectImageDetail = ({ item }) => {
   return (
     <Motion.div
-      className="relative group overflow-hidden rounded-lg lg:col-span-2 shadow-md"
+      className="relative group overflow-hidden rounded-2xl lg:col-span-2 shadow-xs border border-border-custom"
       initial={{ opacity: 0, scale: 0.9 }}
       whileInView={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.6 }}
@@ -185,29 +183,28 @@ const ProjectImageDetail = ({ item }) => {
           className="w-full aspect-[3/2.2] object-cover transition-transform duration-500 group-hover:scale-110"
         />
       ) : (
-        <div className="w-full aspect-[3/2.2] bg-linear-to-r from-blue-400 to-blue-600"></div>
+        <div className="w-full aspect-[3/2.2] bg-linear-to-r from-accent/20 to-accent/40"></div>
       )}
 
       {item.title && (
         <Motion.div
-          className={`absolute inset-0 bg-black/70 flex flex-col justify-center items-center text-center p-6 ${item.image ? "opacity-0" : "opacity-100"
-            } group-hover:opacity-100 transition-opacity duration-500`}
+          className={`absolute inset-0 bg-card-bg/95 backdrop-blur-xs flex flex-col justify-center items-center text-center p-6 ${item.image ? "opacity-0" : "opacity-100"} group-hover:opacity-100 transition-opacity duration-500`}
           initial={{ opacity: item.image ? 0 : 1 }}
           whileHover={{ opacity: 1 }}
         >
           <Motion.h3
-            className="text-xl font-bold mb-2 text-yellow-300"
+            className="text-xl font-bold mb-2 text-accent"
             variants={itemVariants}
           >
             {item.title}
           </Motion.h3>
-          <Motion.p className="text-sm mb-4" variants={itemVariants}>
+          <Motion.p className="text-sm text-text-secondary mb-4" variants={itemVariants}>
             {item.description}
           </Motion.p>
           {item.action && (
             <Motion.button
               onClick={() => handleNavigate(item.link)}
-              className="bg-yellow-400 text-gray-900 px-4 py-2 rounded-full font-bold hover:bg-yellow-300 transition-colors duration-300"
+              className="bg-accent text-white px-5 py-2 rounded-full font-bold hover:bg-accent-hover transition-colors duration-300 cursor-pointer"
               variants={itemVariants}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}

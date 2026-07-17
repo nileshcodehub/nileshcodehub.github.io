@@ -59,7 +59,7 @@ export const EachItem = ({
     <div className="flex justify-between flex-col md:flex-row relative">
       {/* Timeline Line */}
       <Motion.div
-        className="absolute left-0 top-0 bottom-0 border-l-2 border-yellow-400"
+        className="absolute left-0 top-0 bottom-0 border-l-2 border-accent/40"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
@@ -68,7 +68,7 @@ export const EachItem = ({
 
       {/* Timeline Dot */}
       <Motion.div
-        className="absolute -left-[0.48rem] mt-2 bg-yellow-400 w-4 h-4 rounded-full drop-shadow-glow-yellow"
+        className="absolute -left-[0.45rem] mt-2 bg-accent w-3.5 h-3.5 rounded-full border border-bg shadow-xs"
         initial="hidden"
         whileInView={["visible", "pulse"]}
         viewport={{ once: true }}
@@ -78,7 +78,7 @@ export const EachItem = ({
       {/* Text Content */}
       <div className="flex flex-col ml-8 flex-1">
         <Motion.h3
-          className="text-xl font-semibold"
+          className="text-xl font-bold text-text-primary"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
@@ -87,7 +87,7 @@ export const EachItem = ({
           {title}
         </Motion.h3>
         <Motion.p
-          className="text-gray-400"
+          className="text-text-secondary font-semibold text-sm mt-0.5"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
@@ -97,10 +97,10 @@ export const EachItem = ({
           {institution}
         </Motion.p>
 
-        <div className="pl-4 mt-2">
+        <div className="pl-2 mt-2">
           {duration && (
             <Motion.p
-              className="text-gray-400 mb-2"
+              className="text-text-secondary text-xs mb-3 font-mono"
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
@@ -113,7 +113,7 @@ export const EachItem = ({
 
           {description && (
             <Motion.p
-              className="text-gray-300 leading-relaxed text-justify"
+              className="text-text-secondary leading-relaxed text-justify text-sm"
               variants={descriptionVariants}
               initial="hidden"
               whileInView="visible"
@@ -128,7 +128,7 @@ export const EachItem = ({
       {/* Right Image */}
       {image && (
         <Motion.div
-          className="shrink-0 w-full pl-12 md:w-auto mt-4 md:mt-0 md:ml-4"
+          className="shrink-0 w-full pl-8 md:w-auto mt-4 md:mt-0 md:ml-4"
           variants={imageVariants}
           initial="hidden"
           whileInView="visible"
@@ -138,7 +138,7 @@ export const EachItem = ({
           <img
             src={image}
             alt={title}
-            className="w-full h-auto max-h-72 md:h-44 md:w-auto object-cover rounded-lg shadow-lg"
+            className="w-full h-auto max-h-72 md:h-40 md:w-auto object-cover rounded-2xl border border-border-custom shadow-xs"
           />
         </Motion.div>
       )}

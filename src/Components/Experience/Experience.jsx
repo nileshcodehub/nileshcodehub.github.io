@@ -27,7 +27,7 @@ const Experience = () => {
       {experience.length > 0 && (
         <Motion.div
           id="Experience"
-          className="bg-neutral-900 text-white py-8 px-8"
+          className="bg-bg text-text-primary py-12 px-8"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
@@ -52,7 +52,7 @@ const Experience = () => {
 
       {education.length > 0 && (
         <Motion.div
-          className="bg-neutral-900 text-white py-8 px-8 pb-16"
+          className="bg-bg text-text-primary py-12 px-8 pb-16"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}

@@ -64,8 +64,8 @@ function DevToBlogFeed() {
   };
 
   return (
-    <div id="Blogs" className=" text-white min-h-screen p-8">
-      <Heading text="My Latest Blog" borderHeight={"h-9"} />
+    <div id="Blogs" className="text-text-primary min-h-screen p-8 bg-bg">
+      <Heading text="My Latest Blogs" borderHeight={"h-9"} />
 
       <div className="container mx-auto">
         <Motion.div
@@ -81,18 +81,17 @@ function DevToBlogFeed() {
           {posts.map((post) => (
             <Motion.div
               key={post.id}
-              className="bg-gray-800 rounded-lg overflow-hidden shadow-lg border border-gray-700"
+              className="bg-card-bg border border-border-custom rounded-3xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300"
               variants={cardVariants}
               whileHover={{
-                scale: 1.03,
-                boxShadow: "0px 8px 20px rgba(0,0,0,0.5)",
+                scale: 1.02,
               }}
             >
               {/* Image */}
               {(post.cover_image || post.social_image) && (
                 <Motion.div
-                  className="aspect-video overflow-hidden"
-                  initial={{ scale: 1.1, opacity: 0 }}
+                  className="aspect-16/10 overflow-hidden border-b border-border-custom"
+                  initial={{ scale: 1.05, opacity: 0 }}
                   whileInView={{ scale: 1, opacity: 1 }}
                   transition={{ duration: 0.8 }}
                   viewport={{ once: true }}
@@ -112,7 +111,7 @@ function DevToBlogFeed() {
               >
                 {/* Title */}
                 <Motion.h3
-                  className="text-xl font-semibold text-amber-400 hover:text-amber-300 transition-colors"
+                  className="text-xl font-bold text-accent hover:text-accent-hover transition-colors"
                   variants={contentItem}
                 >
                   <a
@@ -127,7 +126,7 @@ function DevToBlogFeed() {
 
                 {/* Description */}
                 <Motion.p
-                  className="text-gray-300 line-clamp-3 leading-relaxed"
+                  className="text-text-secondary line-clamp-3 leading-relaxed text-sm"
                   variants={contentItem}
                 >
                   {post.description}
@@ -135,11 +134,11 @@ function DevToBlogFeed() {
 
                 {/* Metadata */}
                 <Motion.div
-                  className="space-y-2 text-sm text-gray-400"
+                  className="space-y-2 text-xs text-text-secondary"
                   variants={contentItem}
                 >
                   <p className="flex items-center gap-2">
-                    <span className="text-amber-400 font-semibold">
+                    <span className="text-accent font-semibold">
                       📅 Published:
                     </span>
                     {post.readable_publish_date}
@@ -153,7 +152,7 @@ function DevToBlogFeed() {
                       {post.tag_list.map((tag, index) => (
                         <Motion.span
                           key={index}
-                          className="px-2 py-1 bg-amber-400/20 text-amber-400 text-xs rounded-full border border-amber-400/30"
+                          className="px-3 py-1 bg-badge-bg text-badge-text font-bold text-xs rounded-full border border-border-custom/50 shadow-2xs"
                           variants={contentItem}
                         >
                           #{tag}
@@ -165,7 +164,7 @@ function DevToBlogFeed() {
 
                 {/* Footer */}
                 <Motion.div
-                  className="mt-4 pt-4 border-t border-gray-700 flex items-center justify-between text-xs text-gray-500"
+                  className="mt-4 pt-4 border-t border-border-custom/60 flex items-center justify-between text-xs text-text-secondary font-medium"
                   variants={contentItem}
                 >
                   <span>💖 {post.public_reactions_count} reactions</span>
@@ -178,7 +177,7 @@ function DevToBlogFeed() {
 
         {posts.length === 0 && (
           <Motion.div
-            className="text-center text-gray-400 mt-12"
+            className="text-center text-text-secondary mt-12"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >

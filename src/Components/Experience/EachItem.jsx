@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 
 const lineVariants = {
   hidden: { scaleY: 0 },
@@ -58,7 +58,7 @@ export const EachItem = ({
   return (
     <div className="flex justify-between flex-col md:flex-row relative">
       {/* Timeline Line */}
-      <motion.div
+      <Motion.div
         className="absolute left-0 top-0 bottom-0 border-l-2 border-yellow-400"
         initial="hidden"
         whileInView="visible"
@@ -67,7 +67,7 @@ export const EachItem = ({
       />
 
       {/* Timeline Dot */}
-      <motion.div
+      <Motion.div
         className="absolute -left-[0.48rem] mt-2 bg-yellow-400 w-4 h-4 rounded-full drop-shadow-glow-yellow"
         initial="hidden"
         whileInView={["visible", "pulse"]}
@@ -77,7 +77,7 @@ export const EachItem = ({
 
       {/* Text Content */}
       <div className="flex flex-col ml-8 flex-1">
-        <motion.h3
+        <Motion.h3
           className="text-xl font-semibold"
           initial="hidden"
           whileInView="visible"
@@ -85,8 +85,8 @@ export const EachItem = ({
           variants={textVariants}
         >
           {title}
-        </motion.h3>
-        <motion.p
+        </Motion.h3>
+        <Motion.p
           className="text-gray-400"
           initial="hidden"
           whileInView="visible"
@@ -95,11 +95,11 @@ export const EachItem = ({
           transition={{ delay: 0.2 }}
         >
           {institution}
-        </motion.p>
+        </Motion.p>
 
         <div className="pl-4 mt-2">
           {duration && (
-            <motion.p
+            <Motion.p
               className="text-gray-400 mb-2"
               initial="hidden"
               whileInView="visible"
@@ -108,11 +108,11 @@ export const EachItem = ({
               transition={{ delay: 0.3 }}
             >
               {duration}
-            </motion.p>
+            </Motion.p>
           )}
 
           {description && (
-            <motion.p
+            <Motion.p
               className="text-gray-300 leading-relaxed text-justify"
               variants={descriptionVariants}
               initial="hidden"
@@ -120,23 +120,14 @@ export const EachItem = ({
               viewport={{ once: true }}
             >
               {description}
-              {description.split(" ").map((word, i) => (
-                <motion.span
-                  key={i}
-                  className="mr-1 inline-block"
-                  variants={descWord}
-                >
-                  {word}
-                </motion.span>
-              ))}
-            </motion.p>
+            </Motion.p>
           )}
         </div>
       </div>
 
       {/* Right Image */}
       {image && (
-        <motion.div
+        <Motion.div
           className="shrink-0 w-full pl-12 md:w-auto mt-4 md:mt-0 md:ml-4"
           variants={imageVariants}
           initial="hidden"
@@ -149,7 +140,7 @@ export const EachItem = ({
             alt={title}
             className="w-full h-auto max-h-72 md:h-44 md:w-auto object-cover rounded-lg shadow-lg"
           />
-        </motion.div>
+        </Motion.div>
       )}
     </div>
   );

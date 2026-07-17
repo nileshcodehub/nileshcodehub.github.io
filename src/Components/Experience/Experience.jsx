@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import userProfile from "../../constant/constant.jsx";
 import Heading from "../../SharedComponent/Heading/Heading";
 import { EachItem } from "./EachItem";
@@ -25,7 +25,7 @@ const Experience = () => {
   return (
     <section>
       {experience.length > 0 && (
-        <motion.div
+        <Motion.div
           id="Experience"
           className="bg-neutral-900 text-white py-8 px-8"
           initial="hidden"
@@ -36,7 +36,7 @@ const Experience = () => {
           <Heading text="Experience" borderHeight={"h-9"} />
           <div className="ml-6 space-y-10">
             {experience.map((exp, index) => (
-              <motion.div key={index} variants={fadeInUp}>
+              <Motion.div key={index} variants={fadeInUp}>
                 <EachItem
                   title={exp.title}
                   institution={exp.company}
@@ -44,14 +44,14 @@ const Experience = () => {
                   description={exp.description}
                   image={exp.image || ""}
                 />
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
-        </motion.div>
+        </Motion.div>
       )}
 
       {education.length > 0 && (
-        <motion.div
+        <Motion.div
           className="bg-neutral-900 text-white py-8 px-8 pb-16"
           initial="hidden"
           whileInView="visible"
@@ -61,7 +61,7 @@ const Experience = () => {
           <Heading text="Education" borderHeight={"h-9"} />
           <div className="ml-6 space-y-10">
             {education.map((edu, index) => (
-              <motion.div key={index} variants={fadeInUp}>
+              <Motion.div key={index} variants={fadeInUp}>
                 <EachItem
                   title={edu.title}
                   institution={edu.institution}
@@ -69,10 +69,10 @@ const Experience = () => {
                   description={edu.description}
                   image={edu.image || ""}
                 />
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
-        </motion.div>
+        </Motion.div>
       )}
     </section>
   );

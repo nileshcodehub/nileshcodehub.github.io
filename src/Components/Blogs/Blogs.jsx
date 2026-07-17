@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import Heading from "../../SharedComponent/Heading/Heading";
 import userProfile from "../../constant/constant.jsx";
 
@@ -30,13 +30,13 @@ function DevToBlogFeed() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-900 flex items-center justify-center">
-        <motion.div
+        <Motion.div
           className="text-amber-400 text-xl"
           animate={{ opacity: [0.4, 1, 0.4] }}
           transition={{ repeat: Infinity, duration: 1.5 }}
         >
           Loading articles...
-        </motion.div>
+        </Motion.div>
       </div>
     );
   }
@@ -68,7 +68,7 @@ function DevToBlogFeed() {
       <Heading text="My Latest Blog" borderHeight={"h-9"} />
 
       <div className="container mx-auto">
-        <motion.div
+        <Motion.div
           className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
           initial="hidden"
           whileInView="visible"
@@ -79,7 +79,7 @@ function DevToBlogFeed() {
           }}
         >
           {posts.map((post) => (
-            <motion.div
+            <Motion.div
               key={post.id}
               className="bg-gray-800 rounded-lg overflow-hidden shadow-lg border border-gray-700"
               variants={cardVariants}
@@ -90,7 +90,7 @@ function DevToBlogFeed() {
             >
               {/* Image */}
               {(post.cover_image || post.social_image) && (
-                <motion.div
+                <Motion.div
                   className="aspect-video overflow-hidden"
                   initial={{ scale: 1.1, opacity: 0 }}
                   whileInView={{ scale: 1, opacity: 1 }}
@@ -102,16 +102,16 @@ function DevToBlogFeed() {
                     alt={post.title}
                     className="w-full h-full object-cover"
                   />
-                </motion.div>
+                </Motion.div>
               )}
 
               {/* Inner Content with staggered animation */}
-              <motion.div
+              <Motion.div
                 className="p-6 flex flex-col gap-3"
                 variants={contentParent}
               >
                 {/* Title */}
-                <motion.h3
+                <Motion.h3
                   className="text-xl font-semibold text-amber-400 hover:text-amber-300 transition-colors"
                   variants={contentItem}
                 >
@@ -123,18 +123,18 @@ function DevToBlogFeed() {
                   >
                     {post.title}
                   </a>
-                </motion.h3>
+                </Motion.h3>
 
                 {/* Description */}
-                <motion.p
+                <Motion.p
                   className="text-gray-300 line-clamp-3 leading-relaxed"
                   variants={contentItem}
                 >
                   {post.description}
-                </motion.p>
+                </Motion.p>
 
                 {/* Metadata */}
-                <motion.div
+                <Motion.div
                   className="space-y-2 text-sm text-gray-400"
                   variants={contentItem}
                 >
@@ -146,44 +146,44 @@ function DevToBlogFeed() {
                   </p>
 
                   {post.tag_list && post.tag_list.length > 0 && (
-                    <motion.div
+                    <Motion.div
                       className="flex flex-wrap gap-1 mt-3"
                       variants={contentParent}
                     >
                       {post.tag_list.map((tag, index) => (
-                        <motion.span
+                        <Motion.span
                           key={index}
                           className="px-2 py-1 bg-amber-400/20 text-amber-400 text-xs rounded-full border border-amber-400/30"
                           variants={contentItem}
                         >
                           #{tag}
-                        </motion.span>
+                        </Motion.span>
                       ))}
-                    </motion.div>
+                    </Motion.div>
                   )}
-                </motion.div>
+                </Motion.div>
 
                 {/* Footer */}
-                <motion.div
+                <Motion.div
                   className="mt-4 pt-4 border-t border-gray-700 flex items-center justify-between text-xs text-gray-500"
                   variants={contentItem}
                 >
                   <span>💖 {post.public_reactions_count} reactions</span>
                   <span>💬 {post.comments_count} comments</span>
-                </motion.div>
-              </motion.div>
-            </motion.div>
+                </Motion.div>
+              </Motion.div>
+            </Motion.div>
           ))}
-        </motion.div>
+        </Motion.div>
 
         {posts.length === 0 && (
-          <motion.div
+          <Motion.div
             className="text-center text-gray-400 mt-12"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >
             <p className="text-xl">No articles found</p>
-          </motion.div>
+          </Motion.div>
         )}
       </div>
     </div>

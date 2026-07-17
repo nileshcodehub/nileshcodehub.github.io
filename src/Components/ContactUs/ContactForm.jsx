@@ -1,10 +1,8 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { handleCall, handleOpenMail } from "../../utils";
 import { FaEnvelope, FaPhoneAlt } from "react-icons/fa";
-
-// eslint-disable-next-line no-unused-vars
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 
 function ContactForm() {
   const [formData, setFormData] = useState({
@@ -90,20 +88,20 @@ function ContactForm() {
   };
 
   return (
-    <motion.div
+    <Motion.div
       className="min-h-screen bg-black flex items-center justify-center p-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
     >
-      <motion.div
+      <Motion.div
         className="w-full max-w-2xl"
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
         {/* Header */}
-        <motion.div
+        <Motion.div
           className="text-center mb-8"
           initial={{ y: -30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -111,34 +109,34 @@ function ContactForm() {
         >
           <h1
             id="ContactMe"
-            className="text-4xl font-bold bg-gradient-to-r from-amber-400 to-yellow-500 bg-clip-text text-transparent mb-4"
+            className="text-4xl font-bold bg-linear-to-r from-amber-400 to-yellow-500 bg-clip-text text-transparent mb-4"
           >
             Get In Touch
           </h1>
           <p className="text-gray-500 text-lg">
             Have a question or want to work together? I'd love to hear from you.
           </p>
-        </motion.div>
+        </Motion.div>
 
         {/* Quick Contact Options */}
-        <motion.div
+        <Motion.div
           className="mb-8"
           variants={containerVariants}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
         >
-          <motion.h2
+          <Motion.h2
             className="text-xl font-semibold text-white mb-4 text-center"
             variants={itemVariants}
           >
             Quick Contact
-          </motion.h2>
+          </Motion.h2>
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
             {/* Email */}
-            <motion.div
+            <Motion.div
               onClick={handleOpenMail}
-              className="group cursor-pointer flex items-center bg-gradient-to-r from-zinc-800 to-zinc-700 hover:from-amber-500 hover:to-yellow-500 p-4 rounded-xl min-w-max sm:w-auto justify-center gap-3 border border-zinc-600 hover:border-amber-400 shadow-md"
+              className="group cursor-pointer flex items-center bg-linear-to-r from-zinc-800 to-zinc-700 hover:from-amber-500 hover:to-yellow-500 p-4 rounded-xl min-w-max sm:w-auto justify-center gap-3 border border-zinc-600 hover:border-amber-400 shadow-md"
               variants={itemVariants}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -152,11 +150,11 @@ function ContactForm() {
                   nilesh.document1@gmail.com
                 </span>
               </div>
-            </motion.div>
+            </Motion.div>
             {/* Phone */}
-            <motion.div
+            <Motion.div
               onClick={handleCall}
-              className="group cursor-pointer flex items-center bg-gradient-to-r from-zinc-800 to-zinc-700 hover:from-amber-500 hover:to-yellow-500 p-4 rounded-xl min-w-max sm:w-auto justify-center gap-3 border border-zinc-600 hover:border-amber-400 shadow-md"
+              className="group cursor-pointer flex items-center bg-linear-to-r from-zinc-800 to-zinc-700 hover:from-amber-500 hover:to-yellow-500 p-4 rounded-xl min-w-max sm:w-auto justify-center gap-3 border border-zinc-600 hover:border-amber-400 shadow-md"
               variants={itemVariants}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -170,24 +168,24 @@ function ContactForm() {
                   (+91) 9911148122
                 </span>
               </div>
-            </motion.div>
+            </Motion.div>
           </div>
-          <motion.div className="text-center mt-4" variants={itemVariants}>
+          <Motion.div className="text-center mt-4" variants={itemVariants}>
             <p className="text-gray-500 text-sm">
               Or fill out the form below for detailed inquiries
             </p>
-          </motion.div>
-        </motion.div>
+          </Motion.div>
+        </Motion.div>
 
         {/* Contact Form */}
-        <motion.div
+        <Motion.div
           className="bg-zinc-900 rounded-2xl shadow-2xl border border-zinc-800 overflow-hidden"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <motion.form
+          <Motion.form
             onSubmit={handleSubmit}
             className="p-8"
             variants={containerVariants}
@@ -197,7 +195,7 @@ function ContactForm() {
           >
             <div className="space-y-6">
               {/* Name Field */}
-              <motion.div variants={itemVariants}>
+              <Motion.div variants={itemVariants}>
                 <label
                   htmlFor="name"
                   className="block text-sm font-semibold text-amber-400 mb-2"
@@ -214,10 +212,10 @@ function ContactForm() {
                   className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400"
                   required
                 />
-              </motion.div>
+              </Motion.div>
 
               {/* Email Field */}
-              <motion.div variants={itemVariants}>
+              <Motion.div variants={itemVariants}>
                 <label
                   htmlFor="email"
                   className="block text-sm font-semibold text-amber-400 mb-2"
@@ -234,10 +232,10 @@ function ContactForm() {
                   className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400"
                   required
                 />
-              </motion.div>
+              </Motion.div>
 
               {/* Subject Field */}
-              <motion.div variants={itemVariants}>
+              <Motion.div variants={itemVariants}>
                 <label
                   htmlFor="subject"
                   className="block text-sm font-semibold text-amber-400 mb-2"
@@ -254,10 +252,10 @@ function ContactForm() {
                   className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400"
                   required
                 />
-              </motion.div>
+              </Motion.div>
 
               {/* Description Field */}
-              <motion.div variants={itemVariants}>
+              <Motion.div variants={itemVariants}>
                 <label
                   htmlFor="description"
                   className="block text-sm font-semibold text-amber-400 mb-2"
@@ -274,25 +272,25 @@ function ContactForm() {
                   className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-amber-400 resize-vertical"
                   required
                 />
-              </motion.div>
+              </Motion.div>
 
               {/* Submit Button */}
-              <motion.button
+              <Motion.button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-gradient-to-r from-amber-400 to-yellow-500 text-black font-bold py-4 px-6 rounded-lg shadow-md hover:from-amber-500 hover:to-yellow-600 focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                className="w-full bg-linear-to-r from-amber-400 to-yellow-500 text-black font-bold py-4 px-6 rounded-lg shadow-md hover:from-amber-500 hover:to-yellow-600 focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 variants={itemVariants}
               >
                 {isLoading ? "Sending..." : "Send Message"}
-              </motion.button>
+              </Motion.button>
             </div>
-          </motion.form>
+          </Motion.form>
 
           {/* Status Message */}
           {status && (
-            <motion.div
+            <Motion.div
               className={`mt-6 p-4 rounded-lg ${status.includes("successfully")
                   ? "bg-green-800 border border-green-600 text-green-200"
                   : "bg-red-800 border border-red-600 text-red-200"
@@ -302,12 +300,12 @@ function ContactForm() {
               transition={{ duration: 0.4 }}
             >
               {status}
-            </motion.div>
+            </Motion.div>
           )}
-        </motion.div>
+        </Motion.div>
 
         {/* Footer */}
-        <motion.div
+        <Motion.div
           className="bg-zinc-800/50 px-8 py-4 border-t border-zinc-700 mt-6 rounded-lg"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -335,9 +333,9 @@ function ContactForm() {
               </span>
             </div>
           </div>
-        </motion.div>
-      </motion.div>
-    </motion.div>
+        </Motion.div>
+      </Motion.div>
+    </Motion.div>
   );
 }
 

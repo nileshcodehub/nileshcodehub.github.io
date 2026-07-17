@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import Logo from "./../../assets/images/nkLogo.webp";
 import { scrollToSection } from "../../utils";
@@ -45,14 +45,14 @@ function Header() {
 
   return (
     <div className="mb-8 fixed top-0 right-0 left-0 z-50!">
-      <motion.header
+      <Motion.header
         className="bg-neutral-800 z-50 w-full p-0 flex justify-between items-center"
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
         {/* Logo */}
-        <motion.div
+        <Motion.div
           onClick={() => {
             if (location.pathname !== "/") {
               navigate("/");
@@ -66,20 +66,20 @@ function Header() {
           transition={{ duration: 0.6, ease: "backOut" }}
         >
           <img src={Logo} alt="logo" className="w-14 h-10 cursor-pointer" />
-        </motion.div>
+        </Motion.div>
 
         {/* Desktop Nav */}
         <nav className="hidden md:block rounded-bl-full h-full bg-red-700 py-4 pl-20 pr-10">
           <ul className="md:flex md:space-x-4 space-y-2 md:space-y-0">
             {links.map((link, index) => (
-              <motion.li
+              <Motion.li
                 key={link.id}
                 initial="hidden"
                 animate="visible"
                 variants={linkAnimation}
                 transition={{ delay: index * 0.1, duration: 0.4 }}
               >
-                <motion.div
+                <Motion.div
                   whileHover={{
                     scale: 1.1,
                     color: "#facc15",
@@ -89,8 +89,8 @@ function Header() {
                   onClick={() => handleLinkClick(link)}
                 >
                   {link.label}
-                </motion.div>
-              </motion.li>
+                </Motion.div>
+              </Motion.li>
             ))}
           </ul>
         </nav>
@@ -102,12 +102,12 @@ function Header() {
         >
           {isMenuOpen ? <X /> : <Menu />}
         </button>
-      </motion.header>
+      </Motion.header>
 
       {/* Mobile Menu */}
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.div
+          <Motion.div
             className="md:hidden fixed w-full bg-gray-700 p-4"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
@@ -116,14 +116,14 @@ function Header() {
           >
             <ul className="flex flex-col space-y-3">
               {links.map((link, index) => (
-                <motion.li
+                <Motion.li
                   key={link.id}
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ delay: index * 0.1 }}
                 >
-                  <motion.div
+                  <Motion.div
                     whileHover={{
                       scale: 1.05,
                       color: "#facc15",
@@ -133,11 +133,11 @@ function Header() {
                     onClick={() => handleLinkClick(link)}
                   >
                     {link.label}
-                  </motion.div>
-                </motion.li>
+                  </Motion.div>
+                </Motion.li>
               ))}
             </ul>
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
     </div>

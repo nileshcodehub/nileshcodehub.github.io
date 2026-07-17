@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import Typewriter from "../../SharedComponent/Typewriter/Typewriter";
 import { handleCall, scrollToSection } from "../../utils";
 import { BsWhatsapp } from "react-icons/bs";
@@ -60,8 +60,8 @@ function DevInfo() {
       className="text-white min-h-fit shadow-xl mt-8 relative overflow-hidden"
     >
       {/* Animated Gradient Background */}
-      <motion.div
-        className="absolute inset-0 bg-gradient-to-r from-gray-900 via-black to-gray-900"
+      <Motion.div
+        className="absolute inset-0 bg-linear-to-r from-gray-900 via-black to-gray-900"
         animate={{
           backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
         }}
@@ -80,7 +80,7 @@ function DevInfo() {
           <h1 className="text-4xl md:text-5xl font-bold mb-4 flex flex-wrap justify-center md:justify-start">
             {"I'M"}&nbsp;
             {profileName.split("").map((char, i) => (
-              <motion.span
+              <Motion.span
                 key={i}
                 custom={i}
                 variants={letterVariant}
@@ -90,12 +90,12 @@ function DevInfo() {
                 className="text-yellow-500 inline-block"
               >
                 {char}
-              </motion.span>
+              </Motion.span>
             ))}
           </h1>
 
           {/* Typewriter with blur entrance */}
-          <motion.div
+          <Motion.div
             className="text-xl mb-6 flex"
             initial={{ opacity: 0, filter: "blur(10px)" }}
             whileInView={{ opacity: 1, filter: "blur(0px)" }}
@@ -107,12 +107,12 @@ function DevInfo() {
               speed={100}
               delayBetweenTexts={1000}
             />
-          </motion.div>
+          </Motion.div>
 
           {/* Description with sentence slide-in */}
           <div className="mb-4 space-y-2">
             {description.split(". ").map((sentence, i) => (
-              <motion.p
+              <Motion.p
                 key={i}
                 initial={{ opacity: 0, x: i % 2 === 0 ? -50 : 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -120,12 +120,12 @@ function DevInfo() {
                 viewport={{ once: true }}
               >
                 {sentence}.
-              </motion.p>
+              </Motion.p>
             ))}
           </div>
 
           {/* Breathing Button */}
-          <motion.button
+          <Motion.button
             className="bg-yellow-500 text-gray-800 px-6 py-2 rounded-full font-bold hover:bg-yellow-600"
             onClick={() => scrollToSection("ContactMe")}
             initial={{ opacity: 0, scale: 0.8 }}
@@ -135,11 +135,11 @@ function DevInfo() {
             viewport={{ once: true }}
           >
             Contact Me
-          </motion.button>
+          </Motion.button>
         </div>
 
         {/* Right Section */}
-        <motion.div
+        <Motion.div
           className="relative"
           initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -149,21 +149,21 @@ function DevInfo() {
           animate="animate"
         >
           {profileImage && (
-            <motion.div
+            <Motion.div
               className="rounded-lg w-auto border border-neutral-700 overflow-hidden"
               initial={{ clipPath: "inset(0 100% 0 0)" }}
               whileInView={{ clipPath: "inset(0 0% 0 0)" }}
               transition={{ duration: 1.2, ease: "easeInOut" }}
               viewport={{ once: true }}
             >
-              <motion.img
+              <Motion.img
                 src={profileImage}
                 alt={profileName}
                 className="min-w-[330px] min-h-[330px] rounded-lg w-auto md:w-auto hover:drop-shadow-border relative"
                 whileHover={{ scale: 1.05, rotate: 2 }}
                 transition={{ duration: 0.4 }}
               />
-            </motion.div>
+            </Motion.div>
           )}
 
           {/* Social Icons with radial burst + float loop */}
@@ -171,7 +171,7 @@ function DevInfo() {
             {[facebook, linkedin, phone, whatsapp].map(
               (link, i) =>
                 link && (
-                  <motion.div
+                  <Motion.div
                     key={i}
                     custom={i}
                     variants={radialIcons}
@@ -207,11 +207,11 @@ function DevInfo() {
                         <BsWhatsapp className="text-gray-400 hover:text-white cursor-pointer" />
                       </Link>
                     )}
-                  </motion.div>
+                  </Motion.div>
                 )
             )}
           </div>
-        </motion.div>
+        </Motion.div>
       </main>
     </div>
   );

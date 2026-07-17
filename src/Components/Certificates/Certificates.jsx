@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import userProfile from "../../constant/constant.jsx";
 import Heading from "../../SharedComponent/Heading/Heading";
 import { EachItem } from "../Experience/EachItem";
@@ -25,7 +25,7 @@ const Certificates = () => {
   return (
     <section>
       {certificates && certificates.length > 0 && (
-        <motion.div
+        <Motion.div
           id="Certificates"
           className="bg-neutral-900 text-white py-8 px-8 pb-16"
           initial="hidden"
@@ -36,7 +36,7 @@ const Certificates = () => {
           <Heading text="Certificates" borderHeight={"h-9"} />
           <div className="ml-6 space-y-10">
             {certificates.map((cert, index) => (
-              <motion.div key={index} variants={fadeInUp}>
+              <Motion.div key={index} variants={fadeInUp}>
                 <EachItem
                   title={cert.title}
                   institution={cert.institution}
@@ -44,10 +44,10 @@ const Certificates = () => {
                   description={cert.description}
                   image={cert.image || ""}
                 />
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
-        </motion.div>
+        </Motion.div>
       )}
     </section>
   );

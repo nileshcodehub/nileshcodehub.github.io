@@ -1,13 +1,12 @@
 import profileImage from "../assets/images/profile-small.webp";
 import profileImage2 from "../assets/images/profile-2.webp";
 import EngageAi from "./../assets/images/projects/EngageAi.webp";
-import Heartbeat_Design from "./../assets/images/projects/Heartbeat_Design.webp";
-import PVDiagnostics from "./../assets/images/projects/PVDiagnostics.webp";
 import Reblding from "./../assets/images/projects/Reblding.webp";
 import Kaboodle from "./../assets/images/projects/Kaboodle.webp";
-import story_lego from "./../assets/images/projects/story_lego.jpeg";
 import futureagi from "./../assets/images/projects/futureagi.webp";
 import miseit from "./../assets/images/projects/miseit.webp";
+import Heartbeat_Design from "./../assets/images/projects/Heartbeat_Design.webp";
+import PVDiagnostics from "./../assets/images/projects/PVDiagnostics.webp";
 import responsive from "./../assets/images/icons/responsive.svg";
 import ExtraMileAward from "./../assets/certificates/Extra_Mile_Award_Q01_2025.webp";
 import UdemyWebDev from "./../assets/certificates/Web_Development_Udemy_course_compeletion_2022.webp";
@@ -295,33 +294,100 @@ const certificates = [
 
 const portfolioItems = [
   {
+    image: "",
+    alt: "MenTel Telehealth Portal",
+    title: "MenTel App",
+    description:
+      "A modern mental health telehealth portal facilitating secure, real-time communication and case management between clinicians and patients.",
+    action: "See More",
+    link: "",
+    projectData: {
+      name: "MenTel (Mental Health Portal)",
+      tech: [
+        "ReactJS",
+        "Redux Toolkit",
+        "Vite",
+        "SockJS-Client",
+        "StompJS (WebSockets)",
+        "Recharts",
+        "Tailwind CSS",
+        "Geoapify API",
+      ],
+      description:
+        "A real-time telehealth dashboard featuring secure patient-provider chat, infinite-scroll notification history, clinical charts, and a provider search filter system.",
+      responsibilities: [
+        "Refactored chat database queries to load active user chat histories regardless of session types.",
+        "Programmed infinite-scroll pagination logic inside PatientNotificationsList to load historical alerts.",
+        "Developed the sidebar filter system, resolving a critical issue where contacts like testX failed to display.",
+        "Integrated the ProviderFilter layout interface to organize provider lists by specialty.",
+        "Optimized notification list rendering, reducing UI freezing during batch message alerts.",
+      ],
+    },
+  },
+  {
+    image: "",
+    alt: "Meds15 Dashboard",
+    title: "Meds15",
+    description:
+      "A state-of-the-art, multi-tenant Enterprise Resource Planning (ERP) platform custom-designed to modernize pharmacy operations and retail workflows.",
+    action: "See More",
+    link: "",
+    projectData: {
+      name: "Meds15 (Pharmacy ERP)",
+      tech: [
+        "React 19",
+        "Vite",
+        "Redux Toolkit",
+        "RTK Query",
+        "Tailwind CSS (v4)",
+        "Ag-Grid",
+        "React Hook Form",
+        "Zod Validation",
+        "React Router DOM (v7)",
+      ],
+      description:
+        "A state-of-the-art, multi-tenant Enterprise Resource Planning (ERP) platform custom-designed to modernize pharmacy operations and retail workflows. It includes digital Point of Sale (POS), real-time inventory tracking, expiration alerts, subscription management, billing modifications, and Multi-tenant analytics.",
+      responsibilities: [
+        "Architected and implemented the core administrative subscription dashboard.",
+        "Developed the dynamic Change Plan workflow, including the interactive ChangePlanModal for tier upgrades/downgrades.",
+        "Integrated RTK Query mutations to handle auto-renewal states on the admin billing backend.",
+        "Implemented client-side binary base64 decoder for downloading and viewing historical invoices.",
+        "Formulated and integrated strict phone number validation rules inside TenantFormModal using Zod.",
+        "Responsible for securing client-side payment workflows and implementing responsive Ag-Grid tables.",
+      ],
+    },
+  },
+  {
     image: miseit,
     alt: "MiseIt AI",
     title: "MiseIt AI",
     description:
-      "An AI-powered restaurant operations platform that helps restaurant owners and super admins manage recipes, policies, staff workflows, and daily operations with intelligent automation.",
+      "An AI-powered restaurant operations and compliance management platform utilizing generative AI (Gemini) to optimize backend processes.",
     action: "See More",
     link: "https://miseit.ai/",
     projectData: {
       name: "MiseIt AI",
       tech: [
         "ReactJS",
+        "Next.js",
+        "Vite",
         "Tailwind CSS",
         "Redux Toolkit",
-        "React Hook Form",
-        "React Query",
-        "React Ag Grid",
-        "Axios",
-        "REST APIs",
+        "TanStack Query",
+        "React Native",
+        "TypeScript",
+        "Django REST Framework",
+        "PostgreSQL (Supabase)",
+        "Google Gemini AI",
       ],
       description:
-        "A complete restaurant operations automation platform that enables owners and super admins to manage recipes, policies, staff workflows, and day-to-day operations using AI-driven features to improve efficiency and reduce manual tasks.",
+        "An enterprise restaurant operations and compliance management platform. Integrates Google Gemini APIs and RAG to query recipe ingredients, food prep steps, and safety guidelines from uploaded SOPs, with role-based schedules and Stripe billing.",
       responsibilities: [
-        "Developed scalable UI components for Super Admin and Restaurant Owner dashboards.",
-        "Integrated REST APIs for restaurant management, workflows, recipes, and policy features.",
-        "Implemented responsive UI based on Figma designs with optimized user experience.",
-        "Created role-based layouts and interactions for multi-level access control.",
-        "Added analytics tracking to enhance user engagement and operational insights.",
+        "Built the Axios Interceptor setup inside the web project for JWT token injection and silent refresh.",
+        "Coded the role-based permission access controller on document edit modals to restrict SOP visibility.",
+        "Optimized the React Native mobile app bundle, reducing APK size by 35% using Proguard release rules.",
+        "Designed the React Native theme system and built secure JWT token refresh loops.",
+        "Hardened dashboard security by introducing route guards and strict HTTP-only cookie validations.",
       ],
     },
   },
@@ -330,80 +396,30 @@ const portfolioItems = [
     alt: "Future AGI",
     title: "Future AGI",
     description:
-      "This project Build, evaluate, observe, and optimize your LLMs applications 10x faster without Human-in-the-Loop or Ground Truth.",
+      "An enterprise-grade AI Agent Evaluation and Lifecycle Management platform to test, evaluate, and trace LLM applications 10x faster.",
     action: "See More",
     link: "https://app.futureagi.com/",
     projectData: {
       name: "Future AGI",
       tech: [
         "ReactJS",
+        "Next.js",
+        "TypeScript",
         "MUI",
-        "React-ag-grid",
-        "React-form-hook",
-        "React-query",
-      ],
-      description:
-        "This project Build, evaluate, observe, and optimize your LLMs applications 10x faster without Human-in-the-Loop or Ground Truth.",
-      responsibilities: [
-        "Create UI and Integrate rest api for all the required functionality.",
-        "Revamp UI according to Figma.",
-        "Create multiple complex UI and its functionality as different sections.",
-      ],
-    },
-  },
-  {
-    image: "",
-    alt: "Caregrowth Language App",
-    title: "Caregrowth Language App",
-    description:
-      "This is a language learning app that helps users to learn english languages with the help of AI.",
-    // action: "See More",
-    link: "",
-    projectData: {
-      name: "Caregrowth Language App",
-      tech: [
-        "React Native",
+        "React Flow",
+        "Ag-Grid Enterprise",
+        "Monaco Editor",
+        "TanStack Query",
         "Zustand",
-        "Tailwind CSS",
-        "Django",
-        "Postgres",
-        "OpenAI",
       ],
       description:
-        "This is the English language learning app. It includes google login, apple login for ios, simple email password login for all.",
+        "An enterprise-grade AI Agent Evaluation and Lifecycle Management platform to monitor, grade, and trace multi-agent setups. Developers can trace LLM calls, run batch evaluations, construct datasets, and measure prompt efficiency in real-time.",
       responsibilities: [
-        "Create UI for all screens and REST API integration",
-        "Record audio for pronunciation and send it to BE",
-        "Create practices for listening, speaking, vocabulary, and writing.",
-        "Build and test apk for android and test flight for IOS.",
-      ],
-    },
-  },
-  {
-    image: story_lego,
-    alt: "Chatwell AI Dashboard",
-    title: "ChatWell AI",
-    description:
-      "This project works to record the thought and transcribe it. Then all thoughts within a login session combine together and generate a story in text and audio format.",
-    // action: "See More",
-    // link: "https://app.writeoutloud.app/",
-    projectData: {
-      name: "Chatwell AI",
-      tech: [
-        "ReactJS",
-        "Redux Toolkit",
-        "Tailwind",
-        "Django",
-        "Postgres",
-        "OpenAI",
-      ],
-      description:
-        "This project works to record the thought and transcribe it. Then all thoughts within a login session combine together and generate a story in text and audio format.",
-      responsibilities: [
-        "Create UI for all pages and REST API integration",
-        "Record audio and send it to backend to transcribe it",
-        "play recorded audio and Edit transcript data of the same audio",
-        "Export PDF of the generated stories and download the audio for the same story",
+        "Designed and built the feedback overlay module and feedback submission dialog on the Evaluation Playground.",
+        "Programmed the 'Improve Prompt' modal logic to execute automated refinement on prompt templates.",
+        "Formulated bug fixes for dataset mapping and resolved column selection overflows in metrics grids.",
+        "Resolved high-frequency memory leaks associated with rendering large evaluation grids (Ag-Grid) via optimized cell renderers.",
+        "Standardized error boundaries across dynamic chart sections to prevent page crashes during faulty API responses.",
       ],
     },
   },
@@ -412,28 +428,30 @@ const portfolioItems = [
     alt: "Kaboodle Dashboard",
     title: "Kaboodle",
     description:
-      "It generates four different responses to a given prompt. It also has the functionality to change the tone of response for each LLM.",
+      "An all-in-one Artificial Intelligence aggregator and services platform accessing text, image, audio, and video synthesis.",
     // action: "See More",
     // link: "https://www.kaboodleai.com",
     projectData: {
-      name: "Kaboodle AI",
+      name: "Kaboodle AI Portal",
       tech: [
         "ReactJS",
         "Redux Toolkit",
-        "Tailwind CSS",
-        "Nodejs",
+        "Vite",
+        "Node.js",
+        "Express",
         "MongoDB",
-        "Amazon Bedrock",
-        "OpenAI",
-        "amazon PAAPI",
+        "AWS Bedrock",
+        "OpenAI API",
+        "Google Gemini API",
       ],
       description:
-        "This project works to generate four different responses to a given prompt. It also has the functionality to change the tone of response for each LLM.",
+        "An AI aggregator and services platform supporting multi-model chat interfaces, voice rendering, and Amazon Affiliate Product search queries.",
       responsibilities: [
-        "REST API creation and integration",
-        "Integrate Amazon bedrock api for the LLM and open ai api",
-        "Create a history of the chat if the user searches for it for the first time for each prompt",
-        "Integrate Amazon Product Affiliate API to show the product list according to the prompt",
+        "Built the integration logic for Amazon Product Lists, formulating prompts to process shopping queries.",
+        "Coded the Llama model response parser, resolving JSON output formatting issues with custom regex extractors.",
+        "Programmed the dynamic chat input widget, removing italics formatting and matching spacing rules.",
+        "Resolved response parsing bugs on the Llama model to guarantee correct JSON rendering in the chatbot UI.",
+        "Set up a unified error message display to handle API rate-limiting without interrupting chat sessions.",
       ],
     },
   },
@@ -442,19 +460,37 @@ const portfolioItems = [
     alt: "EngageAi Dashboard",
     title: "Engage Ai",
     description:
-      "It analyze the uploaded resumes and result in the score according to our requirement.",
+      "An artificial intelligence-driven applicant vetting and recruitment automation dashboard designed to optimize agency hiring workflows.",
     action: "See More",
     link: "https://engage-ai.tech/",
-    // link: "https://recruitai.engage-ai.tech/login",
     projectData: {
       name: "Engage AI",
-      tech: ["ReactJS", "Redux Toolkit", "Tailwind CSS"],
+      tech: [
+        "React",
+        "Vite",
+        "Axios",
+        "Tailwind CSS",
+        "Headless UI",
+        "Heroicons",
+        "React Hook Form",
+        "Zod",
+        "Node.js",
+        "Express",
+        "Prisma ORM",
+        "PostgreSQL",
+        "Stripe",
+        "Puppeteer",
+        "Nodemailer",
+      ],
       description:
-        "This project works to analyze the uploaded resumes and result in the score according to our requirement.",
+        "An applicant vetting and recruitment automation dashboard. Scans candidate applications, parses resumes using Puppeteer in headless mode, automates communications, and tracks pipelines.",
       responsibilities: [
-        "REST API integration",
-        "Implement the functionality to logout if the user is not active for a long time",
-        "Add validation to the fields and api calling functionality",
+        "Built form validations on candidate onboarding and profile modules using React Hook Form and Zod validation.",
+        "Wrote Axios interceptors to process token renewals and redirect users on session timeout.",
+        "Programmed recruiter email templates using Pug templates and wired them into backend Nodemailer actions.",
+        "Configured Stripe integration scripts to handle plan checkouts and manage account limits.",
+        "Coded the automated email tracking module, verifying recruiter alerts delivery.",
+        "Standardized form validation utilities, reducing Zod schemas footprint across onboarding pages.",
       ],
     },
   },
@@ -463,19 +499,30 @@ const portfolioItems = [
     alt: "Heartbeat_Design Dashboard",
     title: "Heartbeat Design",
     description:
-      "It is an IVF hospital management to provide a complete solution to manage their work.",
+      "An enterprise-grade healthcare management application designed specifically for In Vitro Fertilization (IVF) clinics and embryology laboratories.",
     action: "See More",
     link: "https://www.heartbeat.design/",
     projectData: {
       name: "Heartbeat Design",
-      tech: ["ReactJS", "Apex Chart", "MUI", "Devexpress React scheduler"],
+      tech: [
+        "ReactJS",
+        "Redux",
+        "Axios",
+        "MUI",
+        "Styled Components",
+        "Devexpress React scheduler",
+        "Highcharts",
+        "ApexCharts",
+        "react-beautiful-dnd",
+      ],
       description:
-        "This project works for IVF hospital to provide a complete solution to manage their work.",
+        "An enterprise-grade healthcare management application designed specifically for In Vitro Fertilization (IVF) clinics and embryology laboratories. Embryologists use the interactive dashboard to schedule procedures, set timers, and log developmental details.",
       responsibilities: [
-        "Worked in the Reception module to register the patient and manage all the details of that person",
-        "Worked on Laboratory view to make their work easy by easily drag and drop feature and create form for each test report",
-        "REST API integration",
-        "Creating UI for the project",
+        "Built the clinical forms for the Oocyte Retrieval (OPU 2) module, enabling embryologists to log quality flags.",
+        "Programmed the PDF generation template suite for Billing invoices, HCG test reports, and Ultrasound summaries using PagedJS.",
+        "Resolved critical timing bugs where sample collection time fields would clear during state transitions in the clinical scheduler.",
+        "Rewrote the PDF export engine to ensure that multi-page tables break cleanly without clipping row contents across page margins.",
+        "Set up a unified error validation layer that prevents medical staff from saving incomplete sample collection forms.",
       ],
     },
   },
@@ -484,19 +531,30 @@ const portfolioItems = [
     alt: "PVDiagnostics Dashboard",
     title: "PV Diagnostics",
     description:
-      "The project keeps an eye on the Solar plant by the help of a map and shows all details about each section of that plant.",
+      "An analytical frontend application designed for engineers conducting Quality Assurance (QA) and diagnostic monitoring on industrial solar panel installations.",
     action: "See More",
     link: "https://dashboard.pv-diagnostics.com/",
     projectData: {
-      name: "PV Diagnostic",
-      tech: ["ReactJS", "Highchart", "react-google-maps/api"],
+      name: "PV Diagnostics",
+      tech: [
+        "ReactJS",
+        "Redux",
+        "Axios",
+        "Highcharts",
+        "ApexCharts",
+        "react-google-maps/api",
+        "Material-UI",
+        "Bootstrap",
+        "jszip",
+      ],
       description:
-        "The project keeps an eye on the Solar plant by the help of a map and shows all details about each section of that plant.",
+        "An analytical application for Quality Assurance and diagnostic monitoring on solar farms. Plotted solar panel modules with coordinates, diagnostic statuses, power degradation percentages, and historical logs onto map interfaces.",
       responsibilities: [
-        "REST API integration",
-        "Add filters to identify all the different types of solar plant and its module",
-        "Create charts for different types of modules",
-        "Render maps and create markers to identify the different modules",
+        "Built the data access filters, ensuring selected states persist when engineers toggle layout sidebars.",
+        "Programmed the image loading states on the EL (Electroluminescence) testing view to handle heavy diagnostic images.",
+        "Fixed the filter reset logic, ensuring that clearing filters resets the sliders' values and updates the active grid.",
+        "Added logic that displays all solar module IDs when navigations occur from the mapping dashboard.",
+        "Resolved UI lag by virtualizing solar module tables, reducing DOM node counts from 5000+ to under 100 on initial rendering.",
       ],
     },
   },
@@ -505,19 +563,59 @@ const portfolioItems = [
     alt: "Reblding Dashboard",
     title: "Reblding",
     description:
-      "It deals in recreating, restructuring and fixing some issues in houses and create a interface for 3 types of users login (Admin, Homeowner, Contractor).",
+      "A SaaS construction marketplace and project management platform designed to connect property owners with general contractors and project managers.",
     action: "See More",
     link: "https://www.reblding.com/",
     projectData: {
       name: "REBLDING",
-      tech: ["ReactJS", "Redux Toolkit"],
+      tech: [
+        "ReactJS",
+        "Redux Toolkit",
+        "Redux Persist",
+        "Axios",
+        "Vite",
+        "Stripe Checkout",
+        "Google Maps API",
+      ],
       description:
-        "The project has 3 types of user login (Admin, Homeowner, Contractor). It deals in recreating, restructuring and fixing some issues in houses.",
+        "A unified workspace where clients request bids, hire certified Project Managers, draft contracts, schedule milestones, and handle escrow payments securely via Stripe.",
       responsibilities: [
-        "Converting previous written code in new format",
-        "replace some deprecated libraries",
-        "Replace graphql api to REST Api",
-        "REST API integration",
+        "Built the escrow adjustment module, resolving bugs where deposited amounts would swap values.",
+        "Integrated the Project Manager assignment engine for dispatching bids to available PMs in real-time.",
+        "Decreased billing errors by writing a custom state validator on the escrow release dashboard.",
+        "Wrote polling services that fetch live project updates and contractor leads to keep tables synchronized.",
+        "Standardized component styling conventions, reducing the total bundle size of custom CSS sheets.",
+      ],
+    },
+  },
+  {
+    image: "",
+    alt: "Buzzle Mobile Tracking",
+    title: "Buzzle App",
+    description:
+      "A secure, location-based mobile tracking and device management platform designed to help organizations monitor remote devices and employee safety.",
+    action: "See More",
+    link: "",
+    projectData: {
+      name: "Buzzle Mobile Tracking App",
+      tech: [
+        "Flutter",
+        "Dart",
+        "Provider",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Firebase FCM",
+        "Google Maps API",
+      ],
+      description:
+        "A secure tracking app running persistent background location services, collecting device parameters (battery, connectivity, app usage), and integrating push notifications.",
+      responsibilities: [
+        "Programmed the Flutter environment loader to load Firebase configurations dynamically from .env.",
+        "Refactored location update services to a stable 30-minute interval, reducing battery drain by 40%.",
+        "Programmed a dynamic WebView manager inserting scripts to evaluate staff viewing sessions.",
+        "Hardened app security by replacing plaintext configuration entries with a secure build-time dotenv tool.",
+        "Implemented layout auto-scaling inside DashboardMenuGrid to support dynamic text sizing.",
       ],
     },
   },

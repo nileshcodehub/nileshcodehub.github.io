@@ -46,16 +46,16 @@
 }
 
 .light {
-  /* Light Theme: Linen Paper & Vibrant Sunlit Orange */
-  --color-bg: #FAF8F5;              /* Premium linen white */
-  --color-card-bg: #EFECE6;         /* Warm grey-beige linen card */
-  --color-text-primary: #211B18;    /* Charcoal dark brown */
-  --color-text-secondary: #6B5B54;  /* Muted grey-brown wood */
-  --color-border: #E5DFD5;          /* Light border */
+  /* Light Theme: Neutral Minimalist & Vibrant Sunlit Orange */
+  --color-bg: #F9FAFB;              /* Clean soft off-white background */
+  --color-card-bg: #FFFFFF;         /* Crisp pure white cards */
+  --color-text-primary: #111827;    /* Deep slate charcoal text */
+  --color-text-secondary: #4B5563;  /* Readable slate grey secondary text */
+  --color-border: #E5E7EB;          /* Clean minimalist grey border */
   --color-accent: #F97316;          /* Vibrant sunlit orange */
   --color-accent-hover: #EA580C;    /* Deep orange */
-  --color-badge-bg: #fbe8cf;        /* Light orange tint */
-  --color-badge-text: #F97316;      /* Contrast orange text */
+  --color-badge-bg: #FFF7ED;        /* Light orange tint bg */
+  --color-badge-text: #F97316;      /* Orange text */
 }
 
 :root::-webkit-scrollbar {

@@ -1,48 +1,100 @@
+import React from "react";
 import { motion as Motion } from "framer-motion";
-import userProfile from "../../constant/constant.jsx";
+import { useNavigate } from "react-router-dom";
+import { portfolioItems } from "../../constant/projectsData.js";
 import Heading from "../../SharedComponent/Heading/Heading";
 import { handleNavigate } from "../../utils";
+import { ArrowRight, ExternalLink, BookOpen, Layers } from "lucide-react";
 
 const PortfolioGrid = () => {
-  const { portfolioItems } = userProfile;
+  const navigate = useNavigate();
 
-  if (!portfolioItems || portfolioItems.length === 0) return <></>;
+  if (!portfolioItems || portfolioItems.length === 0) return null;
+
+  // Filter to show ONLY featured projects on the homepage
+  const featuredProjects = portfolioItems.filter(
+    (item) => item.isFeatured || item.projectData?.isFeatured
+  );
 
   return (
     <Motion.div
       id="Portfolio"
-      className="text-text-primary min-h-screen p-8 bg-bg"
+      className="text-text-primary min-h-screen p-6 md:p-12 bg-bg relative"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
     >
-      <Heading text="Portfolio" borderHeight={"h-9"} />
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
+        <div>
+          <Heading text="Featured Projects" borderHeight={"h-9"} />
+          <p className="text-text-secondary text-sm mt-2 max-w-xl">
+            Selected live enterprise applications and AI systems engineered for production deployment.
+          </p>
+        </div>
+
+        <Motion.button
+          onClick={() => navigate("/projects")}
+          className="flex items-center gap-2 bg-card-bg hover:bg-accent text-accent hover:text-white px-5 py-2.5 rounded-full font-bold border border-border-custom transition-all duration-300 shadow-xs cursor-pointer group"
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
+        >
+          <Layers className="w-4 h-4" />
+          <span>View All Projects ({portfolioItems.length})</span>
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+        </Motion.button>
+      </div>
 
       <div className="flex flex-col gap-12">
-        {portfolioItems.map((item, index) => (
+        {featuredProjects.map((item, index) => (
           <Motion.div
-            key={index}
-            className="bg-card-bg/60 border border-border-custom rounded-3xl p-6 shadow-xs hover:shadow-md transition-all duration-300"
+            key={item.id || index}
+            className="bg-card-bg/70 backdrop-blur-xs border border-border-custom rounded-3xl p-6 md:p-8 shadow-xs hover:shadow-xl hover:border-accent/40 transition-all duration-500"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: index * 0.2 }}
+            transition={{ duration: 0.7, delay: index * 0.15 }}
             viewport={{ once: true }}
           >
             {index % 2 === 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-                <ProjectImageDetail item={item} />
-                <ProjectDetail item={item.projectData} index={index} />
+              <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+                <ProjectImageDetail item={item} navigate={navigate} />
+                <ProjectDetail item={item.projectData || item} index={index} navigate={navigate} />
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-                <ProjectDetail item={item.projectData} index={index} />
-                <ProjectImageDetail item={item} />
+              <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+                <ProjectDetail item={item.projectData || item} index={index} navigate={navigate} />
+                <ProjectImageDetail item={item} navigate={navigate} />
               </div>
             )}
           </Motion.div>
         ))}
       </div>
+
+      {/* Bottom Callout Banner */}
+      <Motion.div
+        className="mt-16 bg-linear-to-r from-accent/15 via-card-bg to-accent/15 border border-accent/30 rounded-3xl p-8 text-center flex flex-col items-center justify-center gap-4 shadow-lg"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+      >
+        <h3 className="text-xl md:text-2xl font-bold text-text-primary">
+          Want to explore the complete technical catalog?
+        </h3>
+        <p className="text-sm text-text-secondary max-w-2xl">
+          Discover all 12 projects—including pharmacy ERP systems, healthcare platforms, voice AI tools, and mobile apps—with full case studies, architecture notes, and technical breakdowns.
+        </p>
+        <Motion.button
+          onClick={() => navigate("/projects")}
+          className="mt-2 bg-accent text-white px-8 py-3 rounded-full font-bold text-sm shadow-md hover:bg-accent-hover transition-all duration-300 flex items-center gap-2 cursor-pointer"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+        >
+          <BookOpen className="w-4 h-4" />
+          <span>Browse All 12 Project Case Studies</span>
+          <ArrowRight className="w-4 h-4" />
+        </Motion.button>
+      </Motion.div>
     </Motion.div>
   );
 };
@@ -54,56 +106,69 @@ const containerVariants = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-    },
+    transition: { staggerChildren: 0.1 },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  hidden: { opacity: 0, y: 15 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.4 } },
 };
 
-const ProjectDetail = ({ item, index }) => {
+const ProjectDetail = ({ item, index, navigate }) => {
   if (!item) return null;
   const even = index % 2 === 0;
 
   return (
     <Motion.div
-      className={`w-full lg:col-span-3 ${even ? "text-left" : "text-right"}`}
+      className={`w-full lg:col-span-3 ${even ? "text-left" : "text-left lg:text-right"}`}
       variants={containerVariants}
       initial="hidden"
       whileInView="show"
       viewport={{ once: true }}
     >
-      <Motion.h3
-        className="text-2xl font-bold text-accent mb-2"
+      {/* Badges row */}
+      <Motion.div
+        className={`flex ${even ? "justify-start" : "justify-start lg:justify-end"} items-center gap-2 flex-wrap mb-3`}
         variants={itemVariants}
+      >
+        {item.status && (
+          <span className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-bold px-3 py-1 rounded-full">
+            ● {item.status}
+          </span>
+        )}
+        {item.category && (
+          <span className="bg-accent/10 text-accent border border-accent/20 text-xs font-bold px-3 py-1 rounded-full">
+            {item.category}
+          </span>
+        )}
+        {item.aliasName && (
+          <span className="bg-badge-bg text-text-secondary border border-border-custom text-xs font-medium px-3 py-1 rounded-full italic">
+            Also known as: <span className="font-semibold text-text-primary">{item.aliasName}</span>
+          </span>
+        )}
+      </Motion.div>
+
+      <Motion.h3
+        className="text-2xl md:text-3xl font-extrabold text-accent mb-2 tracking-tight cursor-pointer hover:underline"
+        variants={itemVariants}
+        onClick={() => navigate(`/project/${item.id}`)}
       >
         {item?.name}
       </Motion.h3>
 
       {item?.role && (
         <Motion.p
-          className="text-sm italic text-text-secondary mb-1"
+          className="text-xs md:text-sm italic text-text-secondary mb-3"
           variants={itemVariants}
         >
           Role: <span className="text-accent font-semibold">{item.role}</span>
-        </Motion.p>
-      )}
-
-      {item?.duration && (
-        <Motion.p
-          className="text-xs text-text-secondary mb-4"
-          variants={itemVariants}
-        >
-          📅 {item.duration}
+          {item.duration && <span className="not-italic text-text-secondary"> • {item.duration}</span>}
         </Motion.p>
       )}
 
       <Motion.p
-        className="text-text-secondary mb-4 leading-relaxed"
+        className="text-text-secondary text-sm md:text-base mb-4 leading-relaxed line-clamp-3"
         variants={itemVariants}
       >
         {item?.description}
@@ -111,109 +176,110 @@ const ProjectDetail = ({ item, index }) => {
 
       {/* Tech Badges */}
       <Motion.div
-        className={`flex ${even ? "justify-start" : "justify-end"} flex-wrap gap-2 mb-4`}
+        className={`flex ${even ? "justify-start" : "justify-start lg:justify-end"} flex-wrap gap-2 mb-6`}
         variants={containerVariants}
       >
-        {item.tech.map((tech, i) => (
+        {item?.tech?.slice(0, 6).map((tech, i) => (
           <Motion.span
             key={i}
-            className="bg-badge-bg text-badge-text font-bold text-xs px-3 py-1 rounded-full border border-border-custom/50 shadow-2xs"
+            className="bg-badge-bg text-badge-text font-semibold text-xs px-3 py-1 rounded-full border border-border-custom/60 shadow-2xs"
             variants={itemVariants}
           >
             {tech}
           </Motion.span>
         ))}
-      </Motion.div>
-
-      {/* Responsibilities */}
-      <Motion.h4
-        className="text-lg font-bold text-text-primary mb-2"
-        variants={itemVariants}
-      >
-        Responsibilities
-      </Motion.h4>
-      <Motion.ul
-        className={`${!even ? "flex flex-col items-end" : ""} space-y-2 text-text-secondary`}
-        variants={containerVariants}
-      >
-        {item?.responsibilities?.map((task, i) => (
-          <Motion.li
-            key={i}
-            className="flex items-start gap-2"
+        {item?.tech?.length > 6 && (
+          <Motion.span
+            className="bg-accent/10 text-accent font-bold text-xs px-2.5 py-1 rounded-full border border-accent/20"
             variants={itemVariants}
           >
-            {even && <span className="text-accent font-extrabold">•</span>}
-            <span>{task}</span>
-            {!even && <span className="text-accent font-extrabold">•</span>}
-          </Motion.li>
-        ))}
-      </Motion.ul>
+            +{item.tech.length - 6} more
+          </Motion.span>
+        )}
+      </Motion.div>
 
-      {/* Visit Button */}
-      {item.link && (
-        <Motion.button
-          onClick={() => handleNavigate(item.link)}
-          className="mt-6 bg-accent text-white px-6 py-2.5 rounded-full font-bold hover:bg-accent-hover transition-colors duration-300 shadow-xs cursor-pointer"
-          variants={itemVariants}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          Visit Project
-        </Motion.button>
+      {/* Key Responsibilities Highlights */}
+      {item?.responsibilities && item.responsibilities.length > 0 && (
+        <Motion.div className="mb-6" variants={itemVariants}>
+          <ul className={`space-y-1.5 text-xs md:text-sm text-text-secondary ${!even ? "text-left lg:text-right" : ""}`}>
+            {item.responsibilities.slice(0, 2).map((task, i) => (
+              <li key={i} className="line-clamp-2">
+                <span className="text-accent font-bold mr-1.5">•</span>
+                <span>{task}</span>
+              </li>
+            ))}
+          </ul>
+        </Motion.div>
       )}
+
+      {/* Action Buttons */}
+      <Motion.div
+        className={`flex ${even ? "justify-start" : "justify-start lg:justify-end"} items-center gap-3 flex-wrap`}
+        variants={itemVariants}
+      >
+        <Motion.button
+          onClick={() => navigate(`/project/${item.id}`)}
+          className="bg-accent text-white px-6 py-2.5 rounded-full font-bold text-xs md:text-sm hover:bg-accent-hover transition-colors duration-300 shadow-sm cursor-pointer flex items-center gap-2"
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.96 }}
+        >
+          <BookOpen className="w-4 h-4" />
+          <span>Explore Case Study</span>
+        </Motion.button>
+
+        {item.link && (
+          <Motion.button
+            onClick={() => handleNavigate(item.link)}
+            className="bg-card-bg border border-border-custom text-text-primary hover:border-accent hover:text-accent px-5 py-2.5 rounded-full font-bold text-xs md:text-sm transition-colors duration-300 cursor-pointer flex items-center gap-2"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+          >
+            <ExternalLink className="w-4 h-4" />
+            <span>Live App</span>
+          </Motion.button>
+        )}
+      </Motion.div>
     </Motion.div>
   );
 };
 
 /* ================= IMAGE COMPONENT ================= */
-const ProjectImageDetail = ({ item }) => {
+const ProjectImageDetail = ({ item, navigate }) => {
   return (
     <Motion.div
-      className="relative group overflow-hidden rounded-2xl lg:col-span-2 shadow-xs border border-border-custom"
-      initial={{ opacity: 0, scale: 0.9 }}
+      className="relative group overflow-hidden rounded-2xl lg:col-span-2 shadow-md border border-border-custom aspect-16/10 bg-card-bg cursor-pointer"
+      initial={{ opacity: 0, scale: 0.95 }}
       whileInView={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.6 }}
+      transition={{ duration: 0.5 }}
       viewport={{ once: true }}
       whileHover={{ scale: 1.02 }}
+      onClick={() => navigate(`/project/${item.id}`)}
     >
       {item.image ? (
         <img
           src={item.image}
-          alt={item.alt}
-          className="w-full aspect-[3/2.2] object-cover transition-transform duration-500 group-hover:scale-110"
+          alt={item.alt || item.title}
+          className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
         />
       ) : (
-        <div className="w-full aspect-[3/2.2] bg-linear-to-r from-accent/20 to-accent/40"></div>
+        <div className="w-full h-full bg-linear-to-br from-accent/20 via-card-bg to-accent/40 flex items-center justify-center p-6 text-center">
+          <h4 className="text-lg font-bold text-accent">{item.title}</h4>
+        </div>
       )}
 
-      {item.title && (
-        <Motion.div
-          className={`absolute inset-0 bg-card-bg/95 backdrop-blur-xs flex flex-col justify-center items-center text-center p-6 ${item.image ? "opacity-0" : "opacity-100"} group-hover:opacity-100 transition-opacity duration-500`}
-          initial={{ opacity: item.image ? 0 : 1 }}
-          whileHover={{ opacity: 1 }}
-        >
-          <Motion.h3
-            className="text-xl font-bold mb-2 text-accent"
-            variants={itemVariants}
-          >
-            {item.title}
-          </Motion.h3>
-          <Motion.p className="text-sm text-text-secondary mb-4" variants={itemVariants}>
-            {item.description}
-          </Motion.p>
-          {item.action && (
-            <Motion.button
-              onClick={() => handleNavigate(item.link)}
-              className="bg-accent text-white px-5 py-2 rounded-full font-bold hover:bg-accent-hover transition-colors duration-300 cursor-pointer"
-              variants={itemVariants}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              {item.action}
-            </Motion.button>
-          )}
-        </Motion.div>
-      )}
+      {/* Hover Overlay */}
+      <Motion.div
+        className="absolute inset-0 bg-black/60 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-center p-6"
+      >
+        <h4 className="text-xl font-bold text-white mb-2">{item.title}</h4>
+        {item.aliasName && (
+          <p className="text-xs text-white/80 italic mb-4">Also: {item.aliasName}</p>
+        )}
+        <span className="bg-accent text-white px-5 py-2 rounded-full text-xs font-bold flex items-center gap-2 shadow-lg">
+          <BookOpen className="w-4 h-4" />
+          <span>View Technical Details</span>
+        </span>
+      </Motion.div>
     </Motion.div>
   );
 };

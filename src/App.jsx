@@ -4,6 +4,8 @@ import Header from "./Components/Header/Header";
 import Blogs from "./Pages/Blogs";
 import MainPage from "./Pages/MainPage/MainPage";
 import Resume from "./Pages/Resume/Resume";
+import ProjectsPage from "./Pages/Projects/ProjectsPage";
+import ProjectDetailPage from "./Pages/Projects/ProjectDetailPage";
 import ScrollToTop from "./SharedComponent/ScrollToTop";
 import { Routes, Route } from "react-router-dom";
 
@@ -34,6 +36,8 @@ function App() {
       <Header theme={theme} toggleTheme={toggleTheme} />
       <Routes>
         <Route path="/" element={<MainPage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/project/:projectId" element={<ProjectDetailPage />} />
         <Route path="/blogs" element={<Blogs />} />
         <Route path="/resume" element={<Resume />} />
       </Routes>

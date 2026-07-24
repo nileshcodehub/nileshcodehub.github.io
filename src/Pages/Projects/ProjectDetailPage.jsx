@@ -9,14 +9,17 @@ import {
   ExternalLink,
   CheckCircle2,
   Cpu,
-  Layers,
   Award,
-  Sparkles,
   BookOpen,
   ChevronLeft,
   ChevronRight,
   ShieldCheck,
   Zap,
+  Target,
+  Users,
+  Lock,
+  Gauge,
+  Rocket,
 } from "lucide-react";
 
 const ProjectDetailPage = () => {
@@ -39,7 +42,6 @@ const ProjectDetailPage = () => {
     );
 
     if (index === -1) {
-      // Fallback to first project if not found
       return {
         project: portfolioItems[0],
         prevProject: portfolioItems[portfolioItems.length - 1],
@@ -89,7 +91,7 @@ const ProjectDetailPage = () => {
           </button>
 
           <span className="text-xs text-text-secondary font-medium">
-            Project Case Study
+            Technical Case Study
           </span>
         </div>
 
@@ -181,7 +183,64 @@ const ProjectDetailPage = () => {
 
         {/* Technical Breakdown Content */}
         <div className="space-y-12">
-          {/* Section 1: System Capabilities & Core Features */}
+          {/* Section 1: Business Problem Solved */}
+          {data.businessProblem && (
+            <Motion.section
+              className="bg-card-bg/60 border border-border-custom rounded-3xl p-6 md:p-8 shadow-xs"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center border border-rose-500/20">
+                  <Target className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-text-primary">Business Problem Solved</h3>
+                  <p className="text-xs text-text-secondary">Core industry pain points and domain challenges addressed</p>
+                </div>
+              </div>
+              <p className="text-xs md:text-sm text-text-secondary leading-relaxed bg-bg/60 border border-border-custom/50 p-4 rounded-2xl">
+                {data.businessProblem}
+              </p>
+            </Motion.section>
+          )}
+
+          {/* Section 2: User Roles & Target Workflow */}
+          {data.userRoles && data.userRoles.length > 0 && (
+            <Motion.section
+              className="bg-card-bg/60 border border-border-custom rounded-3xl p-6 md:p-8 shadow-xs"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center border border-blue-500/20">
+                  <Users className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-text-primary">User Roles & Access Workflows</h3>
+                  <p className="text-xs text-text-secondary">Target personas and role-based operational permissions</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {data.userRoles.map((roleText, i) => (
+                  <div
+                    key={i}
+                    className="bg-bg/60 border border-border-custom/50 p-4 rounded-2xl text-xs md:text-sm text-text-primary leading-relaxed"
+                  >
+                    <span className="text-accent font-bold block mb-1">User Role 0{i + 1}</span>
+                    <span className="text-text-secondary">{roleText}</span>
+                  </div>
+                ))}
+              </div>
+            </Motion.section>
+          )}
+
+          {/* Section 3: System Capabilities & Core Features */}
           {data.capabilities && data.capabilities.length > 0 && (
             <Motion.section
               className="bg-card-bg/60 border border-border-custom rounded-3xl p-6 md:p-8 shadow-xs"
@@ -214,7 +273,7 @@ const ProjectDetailPage = () => {
             </Motion.section>
           )}
 
-          {/* Section 2: Tech Stack Grid */}
+          {/* Section 4: Tech Stack Grid */}
           <Motion.section
             className="bg-card-bg/60 border border-border-custom rounded-3xl p-6 md:p-8 shadow-xs"
             initial={{ opacity: 0, y: 20 }}
@@ -245,7 +304,7 @@ const ProjectDetailPage = () => {
             </div>
           </Motion.section>
 
-          {/* Section 3: My Key Responsibilities */}
+          {/* Section 5: My Key Responsibilities */}
           {data.responsibilities && data.responsibilities.length > 0 && (
             <Motion.section
               className="bg-card-bg/60 border border-border-custom rounded-3xl p-6 md:p-8 shadow-xs"
@@ -260,7 +319,7 @@ const ProjectDetailPage = () => {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-text-primary">Key Contributions & Engineering Impact</h3>
-                  <p className="text-xs text-text-secondary">Specific modules written and performance optimizations delivered</p>
+                  <p className="text-xs text-text-secondary">Specific modules written and core tasks delivered</p>
                 </div>
               </div>
 
@@ -280,7 +339,75 @@ const ProjectDetailPage = () => {
             </Motion.section>
           )}
 
-          {/* Section 4: Learnings & Key Takeaways */}
+          {/* Section 6: Security & Compliance */}
+          {data.security && data.security.length > 0 && (
+            <Motion.section
+              className="bg-card-bg/60 border border-border-custom rounded-3xl p-6 md:p-8 shadow-xs"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center border border-indigo-500/20">
+                  <Lock className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-text-primary">Security & Compliance Architecture</h3>
+                  <p className="text-xs text-text-secondary">Authentication, authorization, and data privacy safeguards</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {data.security.map((sec, i) => (
+                  <div
+                    key={i}
+                    className="flex items-start gap-3 bg-bg/60 border border-border-custom/50 p-4 rounded-2xl text-xs md:text-sm text-text-secondary"
+                  >
+                    <span className="text-indigo-500 font-bold text-base">•</span>
+                    <span>{sec}</span>
+                  </div>
+                ))}
+              </div>
+            </Motion.section>
+          )}
+
+          {/* Section 7: Performance Optimizations */}
+          {data.performanceHits && data.performanceHits.length > 0 && (
+            <Motion.section
+              className="bg-card-bg/60 border border-border-custom rounded-3xl p-6 md:p-8 shadow-xs"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-2xl bg-teal-500/10 text-teal-500 flex items-center justify-center border border-teal-500/20">
+                  <Gauge className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-text-primary">Performance Optimizations & Metrics</h3>
+                  <p className="text-xs text-text-secondary">Latency reduction, bundle optimizations, and DOM rendering benchmarks</p>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                {data.performanceHits.map((perf, i) => (
+                  <div
+                    key={i}
+                    className="bg-bg/60 border border-border-custom/50 p-4 rounded-2xl text-xs md:text-sm text-text-primary flex items-center gap-3"
+                  >
+                    <span className="px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-500 font-extrabold text-xs">
+                      Metrics
+                    </span>
+                    <span className="text-text-secondary">{perf}</span>
+                  </div>
+                ))}
+              </div>
+            </Motion.section>
+          )}
+
+          {/* Section 8: Key Learnings & Takeaways */}
           {data.learnings && data.learnings.length > 0 && (
             <Motion.section
               className="bg-card-bg/60 border border-border-custom rounded-3xl p-6 md:p-8 shadow-xs"
@@ -309,6 +436,39 @@ const ProjectDetailPage = () => {
                     <p className="text-xs md:text-sm text-text-secondary leading-relaxed font-medium">
                       {learn}
                     </p>
+                  </div>
+                ))}
+              </div>
+            </Motion.section>
+          )}
+
+          {/* Section 9: Future Roadmap */}
+          {data.futureRoadmap && data.futureRoadmap.length > 0 && (
+            <Motion.section
+              className="bg-card-bg/60 border border-border-custom rounded-3xl p-6 md:p-8 shadow-xs"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-2xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center border border-cyan-500/20">
+                  <Rocket className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-text-primary">Future Roadmap & Improvements</h3>
+                  <p className="text-xs text-text-secondary">Planned technical enhancements and next-phase roadmap</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {data.futureRoadmap.map((item, i) => (
+                  <div
+                    key={i}
+                    className="flex items-start gap-3 bg-bg/60 border border-border-custom/50 p-4 rounded-2xl text-xs md:text-sm text-text-secondary"
+                  >
+                    <span className="text-cyan-500 font-bold text-base">→</span>
+                    <span>{item}</span>
                   </div>
                 ))}
               </div>

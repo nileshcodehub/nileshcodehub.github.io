@@ -146,11 +146,17 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
       )}
 
       {/* Main Image Stage */}
-      <div className="relative w-full aspect-video max-h-125 rounded-3xl overflow-hidden bg-black/60 border border-border-custom/80 shadow-xl group flex items-center justify-center">
+      <div
+        className={`relative w-full rounded-3xl overflow-hidden bg-black/80 border border-border-custom/80 shadow-xl group flex items-center justify-center ${
+          isMobileSlide
+            ? "min-h-[480px] sm:min-h-[540px] md:min-h-[560px] pt-16 pb-20 px-4"
+            : "aspect-video max-h-125"
+        }`}
+      >
         {/* Ambient Blur Background for Mobile Views */}
         {isMobileSlide && (
           <div
-            className="absolute inset-0 bg-cover bg-center filter blur-3xl opacity-30 scale-125 pointer-events-none"
+            className="absolute inset-0 bg-cover bg-center filter blur-3xl opacity-35 scale-125 pointer-events-none"
             style={{ backgroundImage: `url(${slideUrl})` }}
           />
         )}
@@ -176,23 +182,20 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
               animate={{ opacity: isImageLoading ? 0 : 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.4 }}
-              className="relative z-10 h-[88%] aspect-[9/19.5] max-h-115 rounded-[2.2rem] border-[5px] border-white/20 shadow-2xl overflow-hidden bg-black flex flex-col items-center my-auto"
+              className="relative z-10 h-full max-h-[400px] sm:max-h-[450px] aspect-[9/19] p-1.5 sm:p-2 rounded-[2rem] sm:rounded-[2.4rem] bg-neutral-900/90 border border-white/20 shadow-2xl flex items-center justify-center my-auto shrink-0 shadow-black/90"
             >
-              {/* iPhone Style Camera Notch */}
-              <div className="w-24 h-4 bg-black/90 rounded-b-xl border-x border-b border-white/10 absolute top-0 z-30 flex items-center justify-center">
-                <div className="w-3 h-3 rounded-full bg-white/10"></div>
+              <div className="w-full h-full rounded-[1.4rem] sm:rounded-[1.8rem] overflow-hidden bg-black relative flex items-center justify-center">
+                <img
+                  src={slideUrl}
+                  alt={slideCaption}
+                  loading="lazy"
+                  decoding="async"
+                  onLoad={() => setIsImageLoading(false)}
+                  className={`w-full h-full object-contain sm:object-cover object-top transition-opacity duration-500 ${
+                    isImageLoading ? "opacity-0" : "opacity-100"
+                  }`}
+                />
               </div>
-
-              <img
-                src={slideUrl}
-                alt={slideCaption}
-                loading="lazy"
-                decoding="async"
-                onLoad={() => setIsImageLoading(false)}
-                className={`w-full h-full object-cover object-top transition-opacity duration-500 ${
-                  isImageLoading ? "opacity-0" : "opacity-100"
-                }`}
-              />
             </Motion.div>
           ) : (
             /* Widescreen Desktop Stage Container */
@@ -214,64 +217,63 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
           )}
         </AnimatePresence>
 
-        {/* Overlay for Captions, Controls & Badge */}
-        <div className="absolute inset-0 bg-linear-to-t from-black/85 via-transparent to-black/30 opacity-90 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-4 md:p-6 pointer-events-none z-20">
-          {/* Top Controls */}
-          <div className="flex justify-between items-center pointer-events-auto">
-            <div className="flex items-center gap-2">
-              <span className="bg-black/70 backdrop-blur-md text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/10">
-                {currentIndex + 1} / {filteredScreenshots.length}
+        {/* Top Controls Bar */}
+        <div className="absolute top-3 left-3 right-3 flex justify-between items-center z-30 pointer-events-auto">
+          <div className="flex items-center gap-2">
+            <span className="bg-black/80 backdrop-blur-md text-white text-[11px] sm:text-xs font-semibold px-3 py-1.5 rounded-full border border-white/15 shadow-md">
+              {currentIndex + 1} / {filteredScreenshots.length}
+            </span>
+
+            {isMobileSlide ? (
+              <span className="bg-emerald-500/25 text-emerald-300 backdrop-blur-md text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full border border-emerald-500/40 flex items-center gap-1 shadow-md">
+                <Smartphone className="w-3 h-3" />
+                <span>Mobile View</span>
               </span>
-
-              {isMobileSlide ? (
-                <span className="bg-emerald-500/20 text-emerald-400 backdrop-blur-md text-xs font-bold px-2.5 py-1 rounded-full border border-emerald-500/30 flex items-center gap-1">
-                  <Smartphone className="w-3 h-3" />
-                  <span>Mobile View</span>
-                </span>
-              ) : (
-                <span className="bg-blue-500/20 text-blue-400 backdrop-blur-md text-xs font-bold px-2.5 py-1 rounded-full border border-blue-500/30 flex items-center gap-1">
-                  <Monitor className="w-3 h-3" />
-                  <span>Desktop View</span>
-                </span>
-              )}
-            </div>
-
-            <button
-              onClick={() => setIsLightboxOpen(true)}
-              className="bg-black/70 hover:bg-accent text-white p-2 rounded-full backdrop-blur-md border border-white/10 transition-all duration-300 cursor-pointer shadow-md"
-              title="Expand View"
-            >
-              <Maximize2 className="w-4 h-4" />
-            </button>
+            ) : (
+              <span className="bg-blue-500/25 text-blue-300 backdrop-blur-md text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full border border-blue-500/40 flex items-center gap-1 shadow-md">
+                <Monitor className="w-3 h-3" />
+                <span>Desktop View</span>
+              </span>
+            )}
           </div>
 
-          {/* Bottom Caption */}
-          {slideCaption && (
-            <div className="pointer-events-auto bg-black/75 backdrop-blur-md border border-white/10 p-3 md:p-4 rounded-2xl max-w-xl">
-              <p className="text-xs md:text-sm font-medium text-white/90">
+          <button
+            onClick={() => setIsLightboxOpen(true)}
+            className="bg-black/80 hover:bg-accent text-white p-2 rounded-full backdrop-blur-md border border-white/15 transition-all duration-300 cursor-pointer shadow-md"
+            title="Expand View"
+          >
+            <Maximize2 className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Bottom Caption Overlay */}
+        {slideCaption && (
+          <div className="absolute bottom-3 left-3 right-3 flex justify-center z-30 pointer-events-auto">
+            <div className="bg-black/80 backdrop-blur-md border border-white/15 p-2.5 sm:p-3.5 rounded-2xl max-w-lg text-center shadow-xl">
+              <p className="text-xs sm:text-sm font-medium text-white/95 leading-snug line-clamp-2">
                 {slideCaption}
               </p>
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Prev / Next Arrows */}
         {filteredScreenshots.length > 1 && (
           <>
             <button
               onClick={handlePrev}
-              className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/70 hover:bg-accent text-white p-3 rounded-full backdrop-blur-md border border-white/10 opacity-80 group-hover:opacity-100 transition-all duration-300 cursor-pointer shadow-lg hover:scale-110 z-30"
+              className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 bg-black/80 hover:bg-accent text-white p-2.5 sm:p-3 rounded-full backdrop-blur-md border border-white/15 opacity-80 group-hover:opacity-100 transition-all duration-300 cursor-pointer shadow-lg hover:scale-110 z-30"
               aria-label="Previous Slide"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 sm:w-5 h-4 sm:h-5" />
             </button>
 
             <button
               onClick={handleNext}
-              className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/70 hover:bg-accent text-white p-3 rounded-full backdrop-blur-md border border-white/10 opacity-80 group-hover:opacity-100 transition-all duration-300 cursor-pointer shadow-lg hover:scale-110 z-30"
+              className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 bg-black/80 hover:bg-accent text-white p-2.5 sm:p-3 rounded-full backdrop-blur-md border border-white/15 opacity-80 group-hover:opacity-100 transition-all duration-300 cursor-pointer shadow-lg hover:scale-110 z-30"
               aria-label="Next Slide"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 sm:w-5 h-4 sm:h-5" />
             </button>
           </>
         )}
@@ -328,21 +330,37 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
               <X className="w-6 h-6" />
             </button>
 
-            <Motion.img
-              initial={{ scale: 0.9 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.9 }}
-              src={slideUrl}
-              alt={slideCaption}
-              loading="lazy"
-              decoding="async"
-              className={`max-w-full rounded-2xl shadow-2xl border border-white/10 ${
-                isMobileSlide
-                  ? "max-h-[85vh] aspect-[9/19.5] object-cover rounded-[2rem] border-4 border-white/20"
-                  : "max-h-[85vh] object-contain"
-              }`}
-              onClick={(e) => e.stopPropagation()}
-            />
+            {isMobileSlide ? (
+              <Motion.div
+                initial={{ scale: 0.9 }}
+                animate={{ scale: 1 }}
+                exit={{ scale: 0.9 }}
+                className="relative h-[85vh] max-h-[660px] aspect-[9/19] p-2 sm:p-3 rounded-[2.5rem] bg-neutral-900 border border-white/20 shadow-2xl flex items-center justify-center my-auto"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="w-full h-full rounded-[1.8rem] overflow-hidden bg-black relative flex items-center justify-center">
+                  <img
+                    src={slideUrl}
+                    alt={slideCaption}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-contain sm:object-cover object-top"
+                  />
+                </div>
+              </Motion.div>
+            ) : (
+              <Motion.img
+                initial={{ scale: 0.9 }}
+                animate={{ scale: 1 }}
+                exit={{ scale: 0.9 }}
+                src={slideUrl}
+                alt={slideCaption}
+                loading="lazy"
+                decoding="async"
+                className="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl border border-white/10"
+                onClick={(e) => e.stopPropagation()}
+              />
+            )}
           </Motion.div>
         )}
       </AnimatePresence>

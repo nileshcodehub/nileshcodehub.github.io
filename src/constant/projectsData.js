@@ -279,7 +279,7 @@ export const portfolioItems = [
         { url: "/projects-details/miseit-ai/15.avif", caption: "MiseIt AI - Automated Safety Flag Inspector", type: "desktop" },
         { url: "/projects-details/miseit-ai/16.avif", caption: "MiseIt AI - System Settings & User Permissions", type: "desktop" },
         { url: "/projects-details/miseit-ai/17.avif", caption: "MiseIt AI - Web Platform Command Center", type: "desktop" },
-        { url: "/projects-details/miseit-ai/18.avif", caption: "MiseIt AI Mobile App - Chef Recipe Companion & Instant Query", type: "mobile" },
+        { url: "/projects-details/miseit-ai/18.avif", caption: "MiseIt AI - Chef Recipe Companion & Instant Query", type: "desktop" },
         { url: "/projects-details/miseit-ai/19.avif", caption: "MiseIt AI Mobile App - Kitchen Staff Shift Schedule & Clock-In", type: "mobile" },
         { url: "/projects-details/miseit-ai/20.avif", caption: "MiseIt AI Mobile App - Quick Safety Audit & Checklist", type: "mobile" },
         { url: "/projects-details/miseit-ai/21.avif", caption: "MiseIt AI Mobile App - Live Recipe Prep Instructions", type: "mobile" },

@@ -245,6 +245,8 @@ const ProjectDetail = ({ item, index, navigate }) => {
 
 /* ================= IMAGE COMPONENT ================= */
 const ProjectImageDetail = ({ item, navigate }) => {
+  const cardImage = item.image || item.projectData?.image || (item.projectData?.screenshots?.[0]?.url || item.projectData?.screenshots?.[0]);
+
   return (
     <Motion.div
       className="relative group overflow-hidden rounded-2xl lg:col-span-2 shadow-md border border-border-custom aspect-16/10 bg-card-bg cursor-pointer"
@@ -255,10 +257,12 @@ const ProjectImageDetail = ({ item, navigate }) => {
       whileHover={{ scale: 1.02 }}
       onClick={() => navigate(`/project/${item.id}`)}
     >
-      {item.image ? (
+      {cardImage ? (
         <img
-          src={item.image}
+          src={cardImage}
           alt={item.alt || item.title}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
         />
       ) : (

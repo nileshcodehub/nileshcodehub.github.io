@@ -163,38 +163,45 @@ const ProjectsPage = () => {
                     className="bg-card-bg/80 border border-border-custom/80 hover:border-accent/50 rounded-3xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300 group"
                   >
                     {/* Top Image / Gradient Box */}
-                    <div className="relative w-full aspect-video overflow-hidden bg-bg/50 cursor-pointer" onClick={() => navigate(`/project/${item.id}`)}>
-                      {item.image ? (
-                        <img
-                          src={item.image}
-                          alt={item.alt || item.title}
-                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-linear-to-br from-accent/20 via-card-bg to-accent/40 flex items-center justify-center p-6 text-center">
-                          <h4 className="text-lg font-bold text-accent">{item.title}</h4>
+                    {(() => {
+                      const cardImage = item.image || item.projectData?.image || (item.projectData?.screenshots?.[0]?.url || item.projectData?.screenshots?.[0]);
+                      return (
+                        <div className="relative w-full aspect-video overflow-hidden bg-bg/50 cursor-pointer" onClick={() => navigate(`/project/${item.id}`)}>
+                          {cardImage ? (
+                            <img
+                              src={cardImage}
+                              alt={item.alt || item.title}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-linear-to-br from-accent/20 via-card-bg to-accent/40 flex items-center justify-center p-6 text-center">
+                              <h4 className="text-lg font-bold text-accent">{item.title}</h4>
+                            </div>
+                          )}
+
+                          {/* Top Badges */}
+                          <div className="absolute top-3 left-3 right-3 flex justify-between items-center gap-2 pointer-events-none">
+                            {item.status && (
+                              <span className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full backdrop-blur-md shadow-xs ${
+                                item.status === "Live"
+                                  ? "bg-emerald-500/90 text-white"
+                                  : "bg-accent/90 text-white"
+                              }`}>
+                                {item.status}
+                              </span>
+                            )}
+
+                            {item.category && (
+                              <span className="bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold px-2.5 py-1 rounded-full border border-white/10">
+                                {item.category}
+                              </span>
+                            )}
+                          </div>
                         </div>
-                      )}
-
-                      {/* Top Badges */}
-                      <div className="absolute top-3 left-3 right-3 flex justify-between items-center gap-2 pointer-events-none">
-                        {item.status && (
-                          <span className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full backdrop-blur-md shadow-xs ${
-                            item.status === "Live"
-                              ? "bg-emerald-500/90 text-white"
-                              : "bg-accent/90 text-white"
-                          }`}>
-                            {item.status}
-                          </span>
-                        )}
-
-                        {item.category && (
-                          <span className="bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold px-2.5 py-1 rounded-full border border-white/10">
-                            {item.category}
-                          </span>
-                        )}
-                      </div>
-                    </div>
+                      );
+                    })()}
 
                     {/* Card Content */}
                     <div className="p-6 flex-1 flex flex-col justify-between">

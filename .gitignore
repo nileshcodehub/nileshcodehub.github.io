@@ -43,3 +43,9 @@ lerna-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+.gemini
+.agents
+.Projects_Details
+project_images
+project_images_backup

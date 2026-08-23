@@ -54,14 +54,14 @@ const ContactMe = () => {
             <FaFacebookF />
           </Link>
           <Link
-            to={"https://www.instagram.com/gyantocode/"}
+            to={"https://www.instagram.com/nileslabs/"}
             target="_blank"
             className="text-white text-2xl"
           >
             <FaInstagram />
           </Link>
           <Link
-            to={"https://www.linkedin.com/in/nileshcodehub/"}
+            to={"https://www.linkedin.com/in/nileslabs/"}
             target="_blank"
             className="text-white text-2xl"
           >

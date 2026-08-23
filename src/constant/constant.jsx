@@ -48,15 +48,15 @@ const personalDetail = [
 
 const profileLinks = {
   facebook: "https://www.facebook.com/nileshunique/",
-  linkedin: "https://www.linkedin.com/in/nileshcodehub/",
+  linkedin: "https://www.linkedin.com/in/nileslabs/",
   whatsapp: "https://wa.me/+919911148122",
   phone: "+919911148122",
   email: "nilesh.document1@gmail.com",
-  github: "https://github.com/nileshcodehub",
+  github: "https://github.com/nileslabs",
   location: "Shanti Nagar, Gurgaon, Haryana, India",
 };
 
-const devBlogProfileLink = "https://dev.to/api/articles?username=nileshcodehub";
+const devBlogProfileLink = "https://dev.to/api/articles?username=nileslabs";
 
 const services = [
   {
@@ -285,8 +285,6 @@ const certificates = [
     image: ScalerResponsive,
   },
 ];
-
-
 
 const userProfile = {
   profileName: profileName,

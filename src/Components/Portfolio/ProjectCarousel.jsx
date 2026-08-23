@@ -25,15 +25,17 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
     }
 
     const desktopExists = screenshots.some(
-      (s) => (s?.type || s?.device) === "desktop"
+      (s) => (s?.type || s?.device) === "desktop",
     );
     const mobileExists = screenshots.some(
-      (s) => (s?.type || s?.device) === "mobile"
+      (s) => (s?.type || s?.device) === "mobile",
     );
 
     let filtered = screenshots;
     if (activeTab === "desktop") {
-      filtered = screenshots.filter((s) => (s?.type || s?.device) === "desktop");
+      filtered = screenshots.filter(
+        (s) => (s?.type || s?.device) === "desktop",
+      );
     } else if (activeTab === "mobile") {
       filtered = screenshots.filter((s) => (s?.type || s?.device) === "mobile");
     }
@@ -57,7 +59,10 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
           Screenshots Preview Coming Soon
         </h4>
         <p className="text-xs text-text-secondary max-w-md">
-          Visual demo snapshots for <span className="text-accent font-semibold">{projectTitle}</span> are currently being compiled. Explore the detailed technical case study below.
+          Visual demo snapshots for{" "}
+          <span className="text-accent font-semibold">{projectTitle}</span> are
+          currently being compiled. Explore the detailed technical case study
+          below.
         </p>
       </div>
     );
@@ -70,7 +75,10 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
 
   const handlePrev = () => {
     setIsImageLoading(true);
-    setCurrentIndex((prev) => (prev - 1 + filteredScreenshots.length) % filteredScreenshots.length);
+    setCurrentIndex(
+      (prev) =>
+        (prev - 1 + filteredScreenshots.length) % filteredScreenshots.length,
+    );
   };
 
   const handleSelectSlide = (idx) => {
@@ -87,12 +95,15 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
   };
 
   const currentSlide = filteredScreenshots[currentIndex] || screenshots[0];
-  const slideUrl = typeof currentSlide === "string" ? currentSlide : currentSlide?.url;
+  const slideUrl =
+    typeof currentSlide === "string" ? currentSlide : currentSlide?.url;
   const slideCaption =
     typeof currentSlide === "string"
       ? `Screenshot ${currentIndex + 1}`
-      : currentSlide?.caption || `${projectTitle} Screenshot ${currentIndex + 1}`;
-  const isMobileSlide = (currentSlide?.type || currentSlide?.device) === "mobile";
+      : currentSlide?.caption ||
+        `${projectTitle} Screenshot ${currentIndex + 1}`;
+  const isMobileSlide =
+    (currentSlide?.type || currentSlide?.device) === "mobile";
 
   return (
     <div className="w-full flex flex-col gap-4">
@@ -127,7 +138,15 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
               }`}
             >
               <Monitor className="w-3.5 h-3.5" />
-              <span>Desktop ({screenshots.filter((s) => (s?.type || s?.device) === "desktop").length})</span>
+              <span>
+                Desktop (
+                {
+                  screenshots.filter(
+                    (s) => (s?.type || s?.device) === "desktop",
+                  ).length
+                }
+                )
+              </span>
             </button>
 
             <button
@@ -139,7 +158,14 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
               }`}
             >
               <Smartphone className="w-3.5 h-3.5" />
-              <span>Mobile ({screenshots.filter((s) => (s?.type || s?.device) === "mobile").length})</span>
+              <span>
+                Mobile (
+                {
+                  screenshots.filter((s) => (s?.type || s?.device) === "mobile")
+                    .length
+                }
+                )
+              </span>
             </button>
           </div>
         </div>
@@ -149,7 +175,7 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
       <div
         className={`relative w-full rounded-3xl overflow-hidden bg-black/80 border border-border-custom/80 shadow-xl group flex items-center justify-center ${
           isMobileSlide
-            ? "min-h-[480px] sm:min-h-[540px] md:min-h-[560px] pt-16 pb-20 px-4"
+            ? "min-h-120 sm:min-h-135 md:min-h-140 pt-16 pb-20 px-4"
             : "aspect-video max-h-125"
         }`}
       >
@@ -182,7 +208,7 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
               animate={{ opacity: isImageLoading ? 0 : 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.4 }}
-              className="relative z-10 h-full max-h-[400px] sm:max-h-[450px] aspect-[9/19] p-1.5 sm:p-2 rounded-[2rem] sm:rounded-[2.4rem] bg-neutral-900/90 border border-white/20 shadow-2xl flex items-center justify-center my-auto shrink-0 shadow-black/90"
+              className="relative z-10 h-full max-h-100 sm:max-h-112.5 aspect-9/19 p-1.5 sm:p-2 rounded-4xl sm:rounded-4.5xl bg-neutral-900/90 border border-white/20 shadow-2xl flex items-center justify-center my-auto shrink-0 shadow-black/90"
             >
               <div className="w-full h-full rounded-[1.4rem] sm:rounded-[1.8rem] overflow-hidden bg-black relative flex items-center justify-center">
                 <img
@@ -335,7 +361,7 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
                 initial={{ scale: 0.9 }}
                 animate={{ scale: 1 }}
                 exit={{ scale: 0.9 }}
-                className="relative h-[85vh] max-h-[660px] aspect-[9/19] p-2 sm:p-3 rounded-[2.5rem] bg-neutral-900 border border-white/20 shadow-2xl flex items-center justify-center my-auto"
+                className="relative h-[85vh] max-h-165 aspect-9/19 p-2 sm:p-3 rounded-[2.5rem] bg-neutral-900 border border-white/20 shadow-2xl flex items-center justify-center my-auto"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="w-full h-full rounded-[1.8rem] overflow-hidden bg-black relative flex items-center justify-center">
@@ -369,5 +395,3 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
 };
 
 export default ProjectCarousel;
-
-

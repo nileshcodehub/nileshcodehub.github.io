@@ -5,8 +5,103 @@ import futureagi from "../assets/images/projects/futureagi.webp";
 import miseit from "../assets/images/projects/miseit.webp";
 import Heartbeat_Design from "../assets/images/projects/Heartbeat_Design.webp";
 import PVDiagnostics from "../assets/images/projects/PVDiagnostics.webp";
+import playground_api from "../assets/images/projects/playground_api.webp";
 
 export const portfolioItems = [
+  {
+    id: "playground-api",
+    isFeatured: true,
+    status: "Live",
+    category: "AI Platforms",
+    aliasName: "Stateful Mock REST & GraphQL Sandbox",
+    image: playground_api,
+    alt: "Playground API",
+    title: "Playground API",
+    description:
+      "A free, stateful mock REST & GraphQL API sandbox engineered for frontend prototyping, automated E2E testing (Cypress/Playwright), and AI coding agents with zero database setup.",
+    action: "See More",
+    link: "https://playground.nileslabs.com",
+    projectData: {
+      id: "playground-api",
+      name: "Playground API",
+      aliasName: "Stateful Mock REST & GraphQL Sandbox",
+      isFeatured: true,
+      status: "Live",
+      category: "AI Platforms",
+      role: "Full Stack Architect & Developer",
+      duration: "2026",
+      tech: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "GraphQL / GraphiQL",
+        "REST API",
+        "JWT Authentication",
+        "Web Crypto API",
+        "Node.js",
+        "Zod",
+        "Lucide Icons",
+      ],
+      description:
+        "A free, stateful mock REST and GraphQL backend engine designed for web & mobile developers, QA engineers, and AI coding copilots. Unlike traditional fake APIs that only echo mock payloads without persisting changes, Playground API provides an isolated, zero-login virtual session overlay that retains real CRUD mutations (POST, PUT, PATCH, DELETE) per visitor across browser reloads without altering global baseline records.",
+      businessProblem:
+        "Frontend developers, QA test automation suites (Playwright/Cypress), and AI coding agents frequently hit roadblocks when prototyping without a real backend. Legacy mock backends discard mutations immediately, cannot simulate JWT authentication token refresh cycles, lack network latency emulation, and share state across all public users. Playground API solves this with zero-setup, per-visitor virtual session isolation, network delay toggling, dynamic custom collections, and unified REST/GraphQL query interfaces.",
+      userRoles: [
+        "Frontend Engineers (Rapid CRUD prototyping, take-home coding challenges, React/Next.js/Flutter integrations)",
+        "QA & Test Automation Engineers (Deterministic E2E test runs with X-Playground-Identity, network delay, and 500 error boundary simulations)",
+        "AI Coding Agents & Copilots (Machine-readable /llms.txt specs, zero API key barriers, real-time mock data generation)",
+        "Educators & Bootcamps (Multi-student isolated sandboxes with zero database setup or student data collision)",
+      ],
+      security: [
+        "Zero-login anonymous session isolation preventing multi-tenant data bleed",
+        "Simulated JWT authentication loops with Bearer token header verification and automatic token expiry",
+        "Sanitized JSON schema validation and payload throttling to prevent denial-of-service abuse",
+      ],
+      performanceHits: [
+        "Architected in-memory virtual state overlay engine allowing millisecond-level CRUD persistence without disk/database I/O overhead.",
+        "Optimized bundle size with modular dynamic imports and AVIF/WebP image optimizations across the interactive API documentation and GraphiQL playground.",
+      ],
+      futureRoadmap: [
+        "Add real-time WebSocket and SSE event stream mock endpoints.",
+        "Support automated OpenAPI 3.0 / Swagger schema export and import.",
+        "Implement custom mock data generator using local LLM inference.",
+      ],
+      capabilities: [
+        "Real CRUD State Persistence across POST, PUT, PATCH, and DELETE operations in an isolated session overlay.",
+        "Unified REST (/api/v1/...) and GraphQL (/api/v1/graphql) gateway with interactive GraphiQL IDE.",
+        "Simulated JWT Auth cycles with /auth/login, /auth/refresh, and protected Bearer token profile endpoints.",
+        "Network Delay & Error Boundary Simulation via ?_delay=1500, ?_status=500, and X-Simulate-Delay headers.",
+        "Dynamic Custom Collections created on the fly (e.g., /custom/products, /custom/orders).",
+        "Machine-readable AI specifications at /llms.txt and /llms-full.txt with TypeScript typings.",
+        "Interactive API Studio and sandbox session quota & snapshot export/import.",
+      ],
+      responsibilities: [
+        "Designed and built the full Next.js full-stack application architecture, REST API routes, and GraphQL schema handlers.",
+        "Implemented the isolated session state overlay engine enabling persistent CRUD mutations per visitor.",
+        "Constructed the interactive documentation UI, API Studio, code snippet copy utilities, and GraphiQL explorer.",
+        "Configured simulated JWT authentication flows with protected routes and Bearer token verification.",
+        "Authored comprehensive machine-readable /llms.txt documentation for seamless AI copilot integration.",
+      ],
+      learnings: [
+        "Architecting virtual session isolation mechanisms for high-throughput public developer tools.",
+        "Unifying REST and GraphQL runtime execution engines within modern Next.js serverless route handlers.",
+        "Designing high-performance developer documentation interfaces with interactive playground consoles.",
+      ],
+      screenshots: [
+        { url: "/projects-details/playground-api/01.avif", caption: "Playground API - Free Stateful Mock REST & GraphQL Backend Hero & Live Session Sandbox", type: "desktop" },
+        { url: "/projects-details/playground-api/02.avif", caption: "Playground API - The Statefulness Problem: Traditional Mock APIs vs Virtual Session Overlay", type: "desktop" },
+        { url: "/projects-details/playground-api/03.avif", caption: "Playground API - 3-Step Architecture & Workflow (Zero Configuration Prototyping)", type: "desktop" },
+        { url: "/projects-details/playground-api/04.avif", caption: "Playground API - Target Use Cases: Frontend Devs, QA Engineers, AI Agents & Educators", type: "desktop" },
+        { url: "/projects-details/playground-api/05.avif", caption: "Playground API - Developer Superpowers: Persistence, Latency Simulation, JWT Auth & Custom Collections", type: "desktop" },
+        { url: "/projects-details/playground-api/06.avif", caption: "Playground API - Interactive API Studio & Real-time Request Runner", type: "desktop" },
+        { url: "/projects-details/playground-api/07.avif", caption: "Playground API - Comprehensive REST Endpoints Documentation & Code Snippets", type: "desktop" },
+        { url: "/projects-details/playground-api/08.avif", caption: "Playground API - Live Sandbox Session Quota, State Inspector & Reset Engine", type: "desktop" },
+        { url: "/projects-details/playground-api/09.avif", caption: "Playground API - GraphQL Playground & Schema Explorer", type: "desktop" },
+        { url: "/projects-details/playground-api/10.avif", caption: "Playground API - Dynamic Custom Collections & Snapshot Export/Import", type: "desktop" },
+      ],
+    },
+  },
   {
     id: "futureagi",
     isFeatured: true,

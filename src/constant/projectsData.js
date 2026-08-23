@@ -6,6 +6,7 @@ import miseit from "../assets/images/projects/miseit.webp";
 import Heartbeat_Design from "../assets/images/projects/Heartbeat_Design.webp";
 import PVDiagnostics from "../assets/images/projects/PVDiagnostics.webp";
 import playground_api from "../assets/images/projects/playground_api.webp";
+import limelightnova from "../assets/images/projects/limelightnova.webp";
 
 export const portfolioItems = [
   {
@@ -1088,6 +1089,104 @@ export const portfolioItems = [
         "Designing specialized EdTech micro-learning modules for healthcare workers.",
       ],
       screenshots: [],
+    },
+  },
+  {
+    id: "limelightnova",
+    isFeatured: false,
+    status: "Live",
+    category: "AI Platforms",
+    aliasName: "VIP Luxury Sourcing & AI Concierge",
+    image: limelightnova,
+    alt: "Limelight Nova",
+    title: "Limelight Nova",
+    description:
+      "An AI-powered luxury fashion concierge and global sourcing operations platform featuring WhatsApp request automation, multi-currency master catalog, and visual image AI search.",
+    action: "See More",
+    link: "https://limelightnova.com",
+    projectData: {
+      id: "limelightnova",
+      name: "Limelight Nova",
+      aliasName: "VIP Luxury Sourcing & AI Concierge Platform",
+      isFeatured: false,
+      status: "Live",
+      category: "AI Platforms",
+      role: "Full Stack Engineer",
+      duration: "2025 - 2026",
+      tech: [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "TanStack Query",
+        "Wouter",
+        "Node.js",
+        "Axios",
+        "WhatsApp Business API",
+        "AWS S3",
+        "Python / FastAPI",
+        "Computer Vision / Image AI",
+        "RAG / LangChain",
+      ],
+      description:
+        "A multi-tenant enterprise VIP fashion concierge and luxury sourcing platform designed for global personal shoppers, high-net-worth clients, luxury suppliers, and AI agents. The platform powers end-to-end luxury item procurement (Hermès, Chanel, Rolex, etc.), live WhatsApp concierge request routing, dynamic colour & material taxonomies, multi-currency price indexing (GBP/EUR/USD), and Aelita AI generative assistant and visual search tools.",
+      businessProblem:
+        "High-end luxury personal shoppers handle hundreds of rapid customer inquiries via WhatsApp with unstructured requests, demanding real-time supplier inventory lookups, rare handbag visual identification, multi-currency margin calculations, and authentications. Limelight Nova streamlines this through integrated WhatsApp webhook bridges, visual AI image recognition, and role-based concierge CRM pipelines.",
+      userRoles: [
+        "SuperAdmin (Unrestricted operational control, system settings, AI training oversight, multi-tenant configs)",
+        "Admin / Concierge Manager (Daily item sourcing, supplier communications, client order pipelines, marketing calendar)",
+        "Client (Private VIP luxury showroom catalog, master product inquiry, favorites list)",
+        "DataEntry (Catalog updates, master product serials, colour & material mapping)",
+      ],
+      security: [
+        "Strict Role-Based Access Control (RBAC) with dynamic frontend route guards across 5 distinct user roles",
+        "JWT Bearer token authentication with automatic expiry interceptors and secure session cleanup",
+        "AWS S3 presigned asset pipeline ensuring secure upload and delivery of high-res luxury product media",
+      ],
+      performanceHits: [
+        "Integrated TanStack Query client caching to eliminate redundant supplier and product catalog network requests.",
+        "Optimized high-resolution luxury photoshoot media delivery using responsive AVIF/WebP image transforms and S3 CDN caching.",
+      ],
+      futureRoadmap: [
+        "Integrate automated blockchain-backed certificate of authenticity verification.",
+        "Deploy real-time luxury price fluctuation and secondary market valuation predictor.",
+      ],
+      capabilities: [
+        "Master Product Directory with specs, serial authentications, and price histories in GBP/EUR/USD.",
+        "Colour & Material Catalog management for bespoke luxury leather and hardware variants.",
+        "Two-way WhatsApp Concierge Automation with real-time media ingestion and message threads.",
+        "Aelita LN AI Knowledge Bank & RAG assistant for automated luxury sourcing guidance.",
+        "Image AI Visual Search microservice for visual handbag and watch model detection.",
+        "Supplier CRM and supplier-specific stock mapping with markup margin calculators.",
+        "Marketing Hub managing luxury photoshoots, content calendars, newsletters, and private showroom events.",
+      ],
+      responsibilities: [
+        "Developed core dashboard modules, luxury product catalog views, and master product detail interfaces.",
+        "Implemented the Role-Based Access Control (RBAC) routing guard system with dynamic permissions.",
+        "Connected frontend components to backend REST endpoints with Axios interceptors and TanStack Query.",
+        "Built WhatsApp client request messaging feeds and interactive chat communication tools.",
+        "Integrated the Aelita AI chat interface, knowledge center, and visual Image AI search modules.",
+      ],
+      learnings: [
+        "Designing high-performance, aesthetically refined luxury e-commerce and concierge platforms.",
+        "Architecting multi-tier role-based routing systems in modern React & TypeScript applications.",
+        "Integrating generative AI RAG workflows and visual search pipelines into production operational CRMs.",
+      ],
+      screenshots: [
+        { url: "/projects-details/limelightnova/01.avif", caption: "Limelight Nova - Sign In & Secure Authentication Gateway", type: "desktop" },
+        { url: "/projects-details/limelightnova/02.avif", caption: "Limelight Nova - Operations Dashboard with Live Sourcing KPIs & Inventory Counters", type: "desktop" },
+        { url: "/projects-details/limelightnova/03.avif", caption: "Limelight Nova - Luxury Master Product Catalog & Multi-Currency Pricing", type: "desktop" },
+        { url: "/projects-details/limelightnova/04.avif", caption: "Limelight Nova - Luxury Product Details & Authentication Specs", type: "desktop" },
+        { url: "/projects-details/limelightnova/05.avif", caption: "Limelight Nova - WhatsApp VIP Client Request Feed & Message Threads", type: "desktop" },
+        { url: "/projects-details/limelightnova/06.avif", caption: "Limelight Nova - Global Luxury Supplier Directory & Sourcing Management", type: "desktop" },
+        { url: "/projects-details/limelightnova/07.avif", caption: "Limelight Nova - Supplier Product Catalog & Inventory Mapping", type: "desktop" },
+        { url: "/projects-details/limelightnova/08.avif", caption: "Limelight Nova - VIP Client CRM & Customer Relationship Management", type: "desktop" },
+        { url: "/projects-details/limelightnova/09.avif", caption: "Limelight Nova - Luxury Order Procurement & Sourcing Pipeline", type: "desktop" },
+        { url: "/projects-details/limelightnova/10.avif", caption: "Limelight Nova - Aelita LN AI Knowledge Bank & Concierge RAG Engine", type: "desktop" },
+        { url: "/projects-details/limelightnova/11.avif", caption: "Limelight Nova - Image AI Visual Search for Luxury Product Identification", type: "desktop" },
+        { url: "/projects-details/limelightnova/12.avif", caption: "Limelight Nova - Luxury Colour & Material Catalog Taxonomy", type: "desktop" },
+        { url: "/projects-details/limelightnova/13.avif", caption: "Limelight Nova - Role-Based Access Control & System Settings", type: "desktop" },
+      ],
     },
   },
 ];

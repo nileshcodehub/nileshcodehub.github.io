@@ -26,12 +26,18 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- Complete Project Case Studies & Details (All 13 Projects) -->
+  <!-- Complete Project Case Studies & Details (All 14 Projects) -->
   <url>
     <loc>https://nileslabs.com/project/playground-api</loc>
     <lastmod>2026-08-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nileslabs.com/project/limelightnova</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nileslabs.com/project/futureagi</loc>

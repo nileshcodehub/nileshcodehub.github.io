@@ -250,7 +250,7 @@ export default function CommandPalette({ isOpen, onClose, theme, toggleTheme }) 
               setActiveIndex(0);
             }}
             placeholder="Jump to a project, page, or action..."
-            className="w-full bg-transparent text-sm text-text-primary placeholder-text-secondary/60 focus:outline-none"
+            className="w-full bg-transparent text-sm text-text-primary placeholder-text-secondary/60 focus:outline-hidden"
           />
           <button
             type="button"

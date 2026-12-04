@@ -130,7 +130,7 @@ function ContactForm() {
                   key={item.key}
                   type="button"
                   onClick={item.onClick}
-                  className="group cursor-pointer flex items-center bg-card-bg hover:bg-accent/10 p-4 rounded-2xl w-full sm:w-auto min-w-0 justify-center gap-3 sm:gap-4 border border-border-custom hover:border-accent/40 shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 text-left"
+                  className="group cursor-pointer flex items-center bg-card-bg hover:bg-accent/10 p-4 rounded-2xl w-full sm:w-auto min-w-0 justify-center gap-3 sm:gap-4 border border-border-custom hover:border-accent/40 shadow-xs hover:shadow-md hover:scale-102 active:scale-98 transition-all duration-200 text-left"
                 >
                   {item.icon}
                   <div className="flex flex-col min-w-0">
@@ -174,7 +174,7 @@ function ContactForm() {
                       onChange={handleChange}
                       placeholder={field.placeholder}
                       rows="6"
-                      className={`${inputClass} resize-vertical`}
+                      className={`${inputClass} resize-y`}
                       required
                     />
                   ) : (
@@ -195,7 +195,7 @@ function ContactForm() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-accent text-white font-bold py-4 px-6 rounded-xl shadow-xs hover:bg-accent-hover hover:scale-[1.01] active:scale-[0.99] focus:ring-2 focus:ring-accent/40 disabled:opacity-50 cursor-pointer transition-all"
+                className="w-full bg-accent text-white font-bold py-4 px-6 rounded-xl shadow-xs hover:bg-accent-hover hover:scale-101 active:scale-99 focus:ring-2 focus:ring-accent/40 disabled:opacity-50 cursor-pointer transition-all"
               >
                 {isLoading ? "Sending..." : "Send Message"}
               </button>

@@ -139,7 +139,7 @@ const ProjectsPage = () => {
               placeholder="Search by name, alias, tech..."
               value={searchQuery}
               onChange={(e) => updateFilters(selectedCategory, e.target.value)}
-              className="w-full bg-bg border border-border-custom rounded-full pl-10 pr-14 py-2 text-xs md:text-sm text-text-primary focus:outline-none focus:border-accent transition-colors"
+              className="w-full bg-bg border border-border-custom rounded-full pl-10 pr-14 py-2 text-xs md:text-sm text-text-primary focus:outline-hidden focus:border-accent transition-colors"
             />
             {searchQuery && (
               <button

@@ -63,7 +63,7 @@ const PdfViewer = ({ src }) => {
   };
 
   return (
-    <div ref={containerRef} className="relative rounded-lg overflow-auto h-full min-h-[500px]">
+    <div ref={containerRef} className="relative rounded-lg overflow-auto h-full min-h-125">
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-border-custom/60 bg-bg/40">
         <span className="text-xs text-text-secondary">
           {useNativeFallback ? "Native Browser PDF Fallback" : "Interactive PDF Viewer"}
@@ -100,12 +100,12 @@ const PdfViewer = ({ src }) => {
           <object
             data={src}
             type="application/pdf"
-            className="w-full h-[75vh] min-h-[480px] rounded-xl border border-border-custom bg-white"
+            className="w-full h-[75vh] min-h-120 rounded-xl border border-border-custom bg-white"
           >
             <iframe
               src={src}
               title="Resume PDF Preview"
-              className="w-full h-[75vh] min-h-[480px] rounded-xl border border-border-custom bg-white"
+              className="w-full h-[75vh] min-h-120 rounded-xl border border-border-custom bg-white"
             />
             <div className="p-6 text-center space-y-3 bg-bg rounded-xl border border-border-custom mt-3">
               <p className="text-sm text-text-secondary">

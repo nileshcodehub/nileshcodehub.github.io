@@ -39,7 +39,7 @@ export default function ArticleCard({ article, showAuthor = false }) {
               alt={article.title}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-300"
+              className="w-full h-full object-cover hover:scale-103 transition-transform duration-300"
             />
           </a>
         )}

@@ -56,7 +56,7 @@ function DevInfo() {
             <button
               type="button"
               onClick={() => navigate("/projects")}
-              className="bg-accent text-white px-6 py-3 rounded-full font-bold text-sm shadow-xs hover:bg-accent-hover hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer inline-flex items-center gap-2"
+              className="bg-accent text-white px-6 py-3 rounded-full font-bold text-sm shadow-xs hover:bg-accent-hover hover:scale-102 active:scale-98 transition-all cursor-pointer inline-flex items-center gap-2"
             >
               <span>Explore Case Studies</span>
               <LuArrowRight className="w-4 h-4" />
@@ -106,7 +106,7 @@ function DevInfo() {
                 height={384}
                 fetchPriority="high"
                 decoding="sync"
-                className="w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 object-cover rounded-[2.5rem] sm:rounded-[3rem] md:rounded-[4.5rem] transition-transform duration-300 hover:scale-[1.02]"
+                className="w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 object-cover rounded-[2.5rem] sm:rounded-[3rem] md:rounded-[4.5rem] transition-transform duration-300 hover:scale-102"
               />
             </div>
           )}

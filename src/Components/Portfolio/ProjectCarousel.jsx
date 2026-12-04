@@ -243,7 +243,7 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
 
         {isMobileSlide ? (
           <div className="relative z-10 h-full max-h-92 sm:max-h-112.5 aspect-9/19 flex items-center justify-center my-auto shrink-0">
-            <MobileDeviceFrame className="w-full h-full p-1.5 sm:p-2 rounded-4xl sm:rounded-4.5xl bg-neutral-900/90 border border-white/20 shadow-2xl shadow-black/90 flex items-center justify-center">
+            <MobileDeviceFrame className="w-full h-full p-1.5 sm:p-2 rounded-4xl sm:rounded-[2.25rem] bg-neutral-900/90 border border-white/20 shadow-2xl shadow-black/90 flex items-center justify-center">
               <img
                 key={slideUrl || safeIndex}
                 ref={imgRef}
@@ -285,12 +285,12 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
             {isMobileSlide ? (
               <span className="bg-emerald-500/25 text-emerald-300 backdrop-blur-md text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full border border-emerald-500/40 flex items-center gap-1 shadow-md">
                 <LuSmartphone className="w-3 h-3" />
-                <span className="hidden xs:inline sm:inline">Mobile View</span>
+                <span className="hidden sm:inline">Mobile View</span>
               </span>
             ) : (
               <span className="bg-blue-500/25 text-blue-300 backdrop-blur-md text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full border border-blue-500/40 flex items-center gap-1 shadow-md">
                 <LuMonitor className="w-3 h-3" />
-                <span className="hidden xs:inline sm:inline">Desktop View</span>
+                <span className="hidden sm:inline">Desktop View</span>
               </span>
             )}
           </div>

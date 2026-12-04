@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef, useCallback } from "react";
+import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import { m as Motion, AnimatePresence } from "framer-motion";
 import {
   LuChevronLeft,
@@ -12,12 +12,33 @@ import {
   LuLayers,
 } from "react-icons/lu";
 
+function MobileDeviceFrame({ children, className, onClick }) {
+  return (
+    <div className={className} onClick={onClick}>
+      <div className="w-full h-full rounded-[1.4rem] sm:rounded-[1.8rem] overflow-hidden bg-black relative flex items-center justify-center">
+        {children}
+      </div>
+    </div>
+  );
+}
+
 const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
   const [activeTab, setActiveTab] = useState("all");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-  const [loadedUrl, setLoadedUrl] = useState("");
+  const [loadedUrls, setLoadedUrls] = useState(() => new Set());
   const imgRef = useRef(null);
+  const touchStartX = useRef(null);
+
+  const markLoaded = useCallback((url) => {
+    if (!url) return;
+    setLoadedUrls((prev) => {
+      if (prev.has(url)) return prev;
+      const next = new Set(prev);
+      next.add(url);
+      return next;
+    });
+  }, []);
 
   const { hasDesktop, hasMobile, desktopCount, mobileCount, filteredScreenshots } = useMemo(() => {
     if (!screenshots || screenshots.length === 0) {
@@ -59,17 +80,26 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
       : currentSlide?.caption || `${projectTitle} Screenshot ${safeIndex + 1}`;
   const isMobileSlide = (currentSlide?.type || currentSlide?.device) === "mobile";
 
-  const isImageLoading = Boolean(slideUrl) && loadedUrl !== slideUrl;
+  const isImageLoading = Boolean(slideUrl) && !loadedUrls.has(slideUrl);
 
   useEffect(() => {
-    if (!slideUrl || loadedUrl === slideUrl) return;
+    if (!slideUrl || loadedUrls.has(slideUrl)) return undefined;
     const frame = requestAnimationFrame(() => {
       if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
-        setLoadedUrl(slideUrl);
+        markLoaded(slideUrl);
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [slideUrl, loadedUrl]);
+  }, [slideUrl, loadedUrls, markLoaded]);
+
+  useEffect(() => {
+    if (!isLightboxOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isLightboxOpen]);
 
   const handleNext = useCallback(() => {
     if (filteredScreenshots.length <= 1) return;
@@ -82,7 +112,7 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
   }, [filteredScreenshots.length]);
 
   useEffect(() => {
-    if (filteredScreenshots.length === 0) return;
+    if (filteredScreenshots.length === 0) return undefined;
 
     const handleKeyDown = (e) => {
       if (e.key === "Escape" && isLightboxOpen) {
@@ -97,6 +127,22 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isLightboxOpen, filteredScreenshots.length, handleNext, handlePrev]);
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.changedTouches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null || filteredScreenshots.length <= 1) return;
+    const deltaX = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(deltaX) < 40) return;
+    if (deltaX < 0) {
+      handleNext();
+    } else {
+      handlePrev();
+    }
+  };
 
   if (!screenshots || screenshots.length === 0) {
     return (
@@ -117,11 +163,23 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
     );
   }
 
-  const handleSelectSlide = (idx) => {
-    if (idx !== safeIndex) {
-      setCurrentIndex(idx);
-    }
-  };
+  const viewTabs = [
+    {
+      key: "all",
+      label: `All (${screenshots.length})`,
+      icon: <LuLayers className="w-3.5 h-3.5" />,
+    },
+    {
+      key: "desktop",
+      label: `Desktop (${desktopCount})`,
+      icon: <LuMonitor className="w-3.5 h-3.5" />,
+    },
+    {
+      key: "mobile",
+      label: `Mobile (${mobileCount})`,
+      icon: <LuSmartphone className="w-3.5 h-3.5" />,
+    },
+  ];
 
   const handleTabChange = (tab) => {
     setActiveTab(tab);
@@ -130,7 +188,6 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
 
   return (
     <div className="w-full flex flex-col gap-3 sm:gap-4">
-      {/* Top Device Filter Bar (Rendered if both Desktop & Mobile images exist) */}
       {hasDesktop && hasMobile && (
         <div className="flex items-center justify-between flex-wrap gap-2 sm:gap-3 pb-1">
           <span className="text-xs font-bold text-text-secondary uppercase tracking-wider">
@@ -138,57 +195,35 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
           </span>
 
           <div className="flex items-center gap-1 p-1 bg-card-bg/80 border border-border-custom rounded-2xl shadow-xs overflow-x-auto max-w-full scrollbar-none">
-            <button
-              type="button"
-              onClick={() => handleTabChange("all")}
-              className={`flex items-center gap-1.5 text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-xl transition-all cursor-pointer shrink-0 ${
-                activeTab === "all"
-                  ? "bg-accent text-white shadow-xs"
-                  : "text-text-secondary hover:text-text-primary hover:bg-bg/50"
-              }`}
-            >
-              <LuLayers className="w-3.5 h-3.5" />
-              <span>All ({screenshots.length})</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleTabChange("desktop")}
-              className={`flex items-center gap-1.5 text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-xl transition-all cursor-pointer shrink-0 ${
-                activeTab === "desktop"
-                  ? "bg-accent text-white shadow-xs"
-                  : "text-text-secondary hover:text-text-primary hover:bg-bg/50"
-              }`}
-            >
-              <LuMonitor className="w-3.5 h-3.5" />
-              <span>Desktop ({desktopCount})</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleTabChange("mobile")}
-              className={`flex items-center gap-1.5 text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-xl transition-all cursor-pointer shrink-0 ${
-                activeTab === "mobile"
-                  ? "bg-accent text-white shadow-xs"
-                  : "text-text-secondary hover:text-text-primary hover:bg-bg/50"
-              }`}
-            >
-              <LuSmartphone className="w-3.5 h-3.5" />
-              <span>Mobile ({mobileCount})</span>
-            </button>
+            {viewTabs.map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => handleTabChange(tab.key)}
+                className={`flex items-center gap-1.5 text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-xl transition-all cursor-pointer shrink-0 ${
+                  activeTab === tab.key
+                    ? "bg-accent text-white shadow-xs"
+                    : "text-text-secondary hover:text-text-primary hover:bg-bg/50"
+                }`}
+              >
+                {tab.icon}
+                <span>{tab.label}</span>
+              </button>
+            ))}
           </div>
         </div>
       )}
 
       {/* Main Image Stage */}
       <div
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
         className={`relative w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-black/80 border border-border-custom/80 shadow-xl group flex items-center justify-center ${
           isMobileSlide
             ? "min-h-105 sm:min-h-130 md:min-h-140 pt-14 pb-8 px-4"
             : "aspect-video max-h-125"
         }`}
       >
-        {/* Ambient Blur Background for Mobile Views */}
         {isMobileSlide && slideUrl && (
           <div
             className="absolute inset-0 bg-cover bg-center filter blur-3xl opacity-35 scale-125 pointer-events-none"
@@ -196,7 +231,6 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
           />
         )}
 
-        {/* Loading Spinner & Skeleton Placeholder */}
         {isImageLoading && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-card-bg/90 backdrop-blur-xs transition-opacity duration-300">
             <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-3 text-accent animate-pulse">
@@ -210,32 +244,30 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
 
         <AnimatePresence mode="wait">
           {isMobileSlide ? (
-            /* Mobile Device Frame Container */
             <Motion.div
               key={slideUrl || safeIndex}
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: isImageLoading ? 0 : 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.35 }}
-              className="relative z-10 h-full max-h-92 sm:max-h-112.5 aspect-9/19 p-1.5 sm:p-2 rounded-4xl sm:rounded-4.5xl bg-neutral-900/90 border border-white/20 shadow-2xl flex items-center justify-center my-auto shrink-0 shadow-black/90"
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.25 }}
+              className="relative z-10 h-full max-h-92 sm:max-h-112.5 aspect-9/19 flex items-center justify-center my-auto shrink-0"
             >
-              <div className="w-full h-full rounded-[1.4rem] sm:rounded-[1.8rem] overflow-hidden bg-black relative flex items-center justify-center">
+              <MobileDeviceFrame className="w-full h-full p-1.5 sm:p-2 rounded-4xl sm:rounded-4.5xl bg-neutral-900/90 border border-white/20 shadow-2xl shadow-black/90 flex items-center justify-center">
                 <img
                   ref={imgRef}
                   src={slideUrl}
                   alt={slideCaption}
                   loading="lazy"
                   decoding="async"
-                  onLoad={() => setLoadedUrl(slideUrl)}
-                  onError={() => setLoadedUrl(slideUrl)}
-                  className={`w-full h-full object-contain sm:object-cover object-top transition-opacity duration-500 ${
+                  onLoad={() => markLoaded(slideUrl)}
+                  onError={() => markLoaded(slideUrl)}
+                  className={`w-full h-full object-contain sm:object-cover object-top transition-opacity duration-300 ${
                     isImageLoading ? "opacity-0" : "opacity-100"
                   }`}
                 />
-              </div>
+              </MobileDeviceFrame>
             </Motion.div>
           ) : (
-            /* Widescreen Desktop Stage Container */
             <Motion.img
               key={slideUrl || safeIndex}
               ref={imgRef}
@@ -243,15 +275,15 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
               alt={slideCaption}
               loading="lazy"
               decoding="async"
-              onLoad={() => setLoadedUrl(slideUrl)}
-              onError={() => setLoadedUrl(slideUrl)}
-              className={`w-full h-full object-cover object-top transition-opacity duration-500 ${
+              onLoad={() => markLoaded(slideUrl)}
+              onError={() => markLoaded(slideUrl)}
+              className={`w-full h-full object-cover object-top transition-opacity duration-300 ${
                 isImageLoading ? "opacity-0" : "opacity-100"
               }`}
-              initial={{ opacity: 0, scale: 1.02 }}
-              animate={{ opacity: isImageLoading ? 0 : 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.35 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: isImageLoading ? 0 : 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
             />
           )}
         </AnimatePresence>
@@ -311,7 +343,6 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
         )}
       </div>
 
-      {/* Caption Bar Below Stage (Keeps Screenshot UI Unobstructed) */}
       {slideCaption && (
         <div className="bg-card-bg/80 border border-border-custom/80 px-4 py-2.5 rounded-2xl text-center">
           <p className="text-xs sm:text-sm font-medium text-text-secondary leading-snug">
@@ -320,7 +351,6 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
         </div>
       )}
 
-      {/* Thumbnails Row */}
       {filteredScreenshots.length > 1 && (
         <div className="flex items-center justify-start sm:justify-center gap-2.5 sm:gap-3 overflow-x-auto py-1.5 px-1 scrollbar-none">
           {filteredScreenshots.map((item, idx) => {
@@ -330,7 +360,7 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
               <button
                 type="button"
                 key={thumbUrl || idx}
-                onClick={() => handleSelectSlide(idx)}
+                onClick={() => idx !== safeIndex && setCurrentIndex(idx)}
                 aria-label={`View screenshot ${idx + 1}`}
                 className={`relative w-18 h-12 sm:w-20 sm:h-14 md:w-24 md:h-16 rounded-xl overflow-hidden border-2 transition-all duration-300 cursor-pointer shrink-0 ${
                   safeIndex === idx
@@ -363,6 +393,11 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${projectTitle} screenshot viewer`}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
             className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 md:p-8"
             onClick={() => setIsLightboxOpen(false)}
           >
@@ -404,13 +439,13 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
 
             {isMobileSlide ? (
               <Motion.div
-                initial={{ scale: 0.9 }}
+                initial={{ scale: 0.94 }}
                 animate={{ scale: 1 }}
-                exit={{ scale: 0.9 }}
-                className="relative h-[80vh] sm:h-[85vh] max-h-165 aspect-9/19 p-2 sm:p-3 rounded-[2.5rem] bg-neutral-900 border border-white/20 shadow-2xl flex items-center justify-center my-auto"
+                exit={{ scale: 0.94 }}
+                className="relative h-[80vh] sm:h-[85vh] max-h-165 aspect-9/19 flex items-center justify-center my-auto"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="w-full h-full rounded-[1.8rem] overflow-hidden bg-black relative flex items-center justify-center">
+                <MobileDeviceFrame className="w-full h-full p-2 sm:p-3 rounded-[2.5rem] bg-neutral-900 border border-white/20 shadow-2xl flex items-center justify-center">
                   <img
                     src={slideUrl}
                     alt={slideCaption}
@@ -418,13 +453,13 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
                     decoding="async"
                     className="w-full h-full object-contain sm:object-cover object-top"
                   />
-                </div>
+                </MobileDeviceFrame>
               </Motion.div>
             ) : (
               <Motion.img
-                initial={{ scale: 0.9 }}
+                initial={{ scale: 0.94 }}
                 animate={{ scale: 1 }}
-                exit={{ scale: 0.9 }}
+                exit={{ scale: 0.94 }}
                 src={slideUrl}
                 alt={slideCaption}
                 loading="lazy"

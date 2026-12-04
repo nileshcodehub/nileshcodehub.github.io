@@ -1,4 +1,3 @@
-import React from "react";
 import PdfViewer from "../../SharedComponent/PDFViewer/PdfViewer";
 import resume from "../../assets/Resume/Nilesh_Resume.pdf";
 import { LuDownload } from "react-icons/lu";

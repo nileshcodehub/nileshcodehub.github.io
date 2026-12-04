@@ -1,4 +1,4 @@
-import React, { useMemo, useEffect } from "react";
+import { useMemo, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { portfolioItems } from "../../constant/projectsData.js";
 import ProjectCarousel from "../../Components/Portfolio/ProjectCarousel.jsx";

@@ -12,7 +12,10 @@ function About() {
   } = userProfile;
 
   return (
-    <div id="About" className="text-text-primary px-4 py-8 sm:px-6 md:p-8 font-sans bg-bg">
+    <div
+      id="About"
+      className="text-text-primary px-4 py-10 sm:px-6 md:px-8 md:py-12 font-sans bg-bg"
+    >
       <div className="max-w-7xl mx-auto">
         {/* About Me Section */}
         <section className="mb-14 sm:mb-16">

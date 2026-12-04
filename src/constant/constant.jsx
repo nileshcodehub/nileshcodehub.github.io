@@ -34,6 +34,7 @@ const profileLinks = {
   linkedin: "https://www.linkedin.com/in/nileslabs/",
   whatsapp: "https://wa.me/+919911148122",
   phone: "+919911148122",
+  phoneDisplay: "(+91) 9911148122",
   email: "nilesh.document1@gmail.com",
   github: "https://github.com/nileslabs",
   location: "Shanti Nagar, Gurgaon, Haryana, India",

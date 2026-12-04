@@ -1,26 +1,29 @@
-import React, { useState } from "react";
-import { LuExternalLink, LuHeart, LuMessageSquare, LuClock } from "react-icons/lu";
-import { Blogs as articlesData } from "../constant/blogs";
+import { useMemo, useState } from "react";
+import { LuRefreshCw } from "react-icons/lu";
+import ArticleCard, { BlogSkeletonGrid } from "../SharedComponent/ArticleCard/ArticleCard";
+import { useDevToArticles } from "../hooks/useDevToArticles";
 
 const Blogs = () => {
-  const [articles] = useState(articlesData);
+  const { articles, loading, error, retry } = useDevToArticles({ enabled: true });
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedTag, setSelectedTag] = useState("");
 
-  // Get all unique tags
-  const allTags = [...new Set(articles.flatMap((article) => article.tag_list || []))].filter(
-    Boolean
+  const allTags = useMemo(
+    () => [...new Set(articles.flatMap((article) => article.tag_list || []))].filter(Boolean),
+    [articles]
   );
 
-  // Filter articles based on search term and selected tag
-  const filteredArticles = articles.filter((article) => {
-    const matchesSearch =
-      article.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      article.description.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesTag =
-      selectedTag === "" || (article.tag_list && article.tag_list.includes(selectedTag));
-    return matchesSearch && matchesTag;
-  });
+  const filteredArticles = useMemo(() => {
+    const query = searchTerm.toLowerCase();
+    return articles.filter((article) => {
+      const matchesSearch =
+        article.title.toLowerCase().includes(query) ||
+        article.description.toLowerCase().includes(query);
+      const matchesTag =
+        selectedTag === "" || (article.tag_list && article.tag_list.includes(selectedTag));
+      return matchesSearch && matchesTag;
+    });
+  }, [articles, searchTerm, selectedTag]);
 
   return (
     <div className="pt-24 min-h-screen bg-bg text-text-primary">
@@ -55,103 +58,36 @@ const Blogs = () => {
         </div>
 
         {/* Articles list */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredArticles.map((article) => (
-            <article
-              key={article.id}
-              className="bg-card-bg text-text-primary overflow-hidden border border-border-custom hover:border-accent/40 rounded-3xl flex flex-col h-full shadow-xs hover:shadow-md transition-all duration-300"
-            >
-              {article.cover_image && (
-                <a
-                  href={article.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block h-48 overflow-hidden border-b border-border-custom"
-                >
-                  <img
-                    src={article.cover_image}
-                    alt={article.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                  />
-                </a>
-              )}
-              <div className="p-5 grow">
-                <div className="flex items-center mb-4">
-                  <img
-                    src={article.user.profile_image_90}
-                    alt={article.user.name}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-8 h-8 rounded-full mr-2 border border-border-custom"
-                  />
-                  <div>
-                    <p className="text-sm font-semibold">{article.user.name}</p>
-                    <p className="text-xs text-text-secondary">{article.readable_publish_date}</p>
-                  </div>
-                </div>
-                <h2 className="text-xl font-bold text-accent mb-2">
-                  <a
-                    href={article.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:underline inline-flex items-start gap-1.5"
-                  >
-                    <span>{article.title}</span>
-                  </a>
-                </h2>
-                <p className="text-text-secondary text-sm mb-4 line-clamp-3">
-                  {article.description}
-                </p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {article.tag_list &&
-                    article.tag_list.map((tag) => (
-                      <span
-                        key={tag}
-                        className="bg-badge-bg text-badge-text font-bold text-xs px-2.5 py-1 rounded-full border border-border-custom/50 shadow-2xs"
-                      >
-                        #{tag}
-                      </span>
-                    ))}
-                </div>
-              </div>
-              <div className="border-t border-border-custom/60 px-5 py-4 text-text-secondary text-xs flex justify-between items-center bg-card-bg/30">
-                <div className="flex items-center space-x-4">
-                  <span className="flex items-center gap-1.5">
-                    <LuHeart className="w-3.5 h-3.5 text-accent" />
-                    {article.public_reactions_count}
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <LuMessageSquare className="w-3.5 h-3.5 text-text-secondary" />
-                    {article.comments_count}
-                  </span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex items-center gap-1">
-                    <LuClock className="w-3.5 h-3.5" />
-                    {article.reading_time_minutes} min read
-                  </span>
-                  <a
-                    href={article.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-accent font-semibold hover:underline"
-                  >
-                    <span>Read</span>
-                    <LuExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {filteredArticles.length === 0 && (
-          <div className="text-center pt-24">
-            <p className="text-xl text-text-secondary">
-              No articles found matching your search criteria
+        {loading ? (
+          <BlogSkeletonGrid count={6} />
+        ) : error ? (
+          <div className="bg-card-bg border border-border-custom rounded-3xl p-8 sm:p-12 text-center my-8">
+            <p className="text-base font-semibold text-text-primary mb-2">{error}</p>
+            <p className="text-xs text-text-secondary mb-5">
+              Please check your connection and try again.
             </p>
+            <button
+              type="button"
+              onClick={retry}
+              className="inline-flex items-center gap-2 bg-accent text-white px-5 py-2.5 rounded-full text-xs font-bold hover:bg-accent-hover transition-colors cursor-pointer"
+            >
+              <LuRefreshCw className="w-3.5 h-3.5" />
+              <span>Retry</span>
+            </button>
+          </div>
+        ) : filteredArticles.length === 0 ? (
+          <div className="text-center pt-20">
+            <p className="text-lg text-text-secondary">
+              {articles.length === 0
+                ? "No articles available right now."
+                : "No articles found matching your search criteria."}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredArticles.map((article) => (
+              <ArticleCard key={article.id} article={article} showAuthor />
+            ))}
           </div>
         )}
       </main>

@@ -1664,17 +1664,4 @@ export const portfolioItems = [
   },
 ];
 
-// Helper functions for modular access
-export const getFeaturedProjects = () =>
-  portfolioItems.filter((item) => item.isFeatured || item.projectData?.isFeatured);
-
-export const getAllProjects = () => portfolioItems;
-
-export const getProjectById = (id) =>
-  portfolioItems.find(
-    (item) =>
-      (item.id || "").toLowerCase() === (id || "").toLowerCase() ||
-      (item.title || "").toLowerCase().replace(/\s+/g, "-") === (id || "").toLowerCase()
-  );
-
 export default portfolioItems;

@@ -4,8 +4,11 @@ import { LuExternalLink, LuFileText } from "react-icons/lu";
 import "react-pdf/dist/Page/TextLayer.css";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 
-// Use CDN worker to avoid local server MIME type issues
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@5.4.296/build/pdf.worker.min.mjs`;
+// Bundle matching pdfjs-dist worker locally so version always matches react-pdf
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+  "pdfjs-dist/build/pdf.worker.min.mjs",
+  import.meta.url
+).toString();
 
 const PdfViewer = ({ src }) => {
   const [numPages, setNumPages] = useState(null);

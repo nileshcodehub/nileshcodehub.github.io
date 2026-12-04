@@ -4,21 +4,12 @@ import { AnimatePresence, m as Motion } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
 import Logo from "./../../assets/images/nkLogo.webp";
 import { scrollToSection } from "../../utils";
+import { NAV_LINKS } from "../../constant/navigation";
 
 function Header({ theme, toggleTheme, onOpenCommandPalette }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-
-  const links = [
-    { id: "About", label: "About" },
-    { id: "Experience", label: "Experience" },
-    { id: "Certificates", label: "Certificates" },
-    { id: "Portfolio", label: "Projects" },
-    { id: "Blogs", label: "Blogs", path: "/blogs" },
-    { id: "ContactMe", label: "Contact" },
-    { id: "Resume", label: "Resume", path: "/resume" },
-  ];
 
   const handleLinkClick = (link) => {
     setIsMenuOpen(false);
@@ -61,7 +52,7 @@ function Header({ theme, toggleTheme, onOpenCommandPalette }) {
         {/* Desktop Nav */}
         <nav className="hidden md:block" aria-label="Primary Navigation">
           <ul className="flex space-x-3.5 lg:space-x-6 items-center">
-            {links.map((link) => {
+            {NAV_LINKS.map((link) => {
               const isActive = link.path && location.pathname === link.path;
               return (
                 <li key={link.id}>
@@ -138,7 +129,7 @@ function Header({ theme, toggleTheme, onOpenCommandPalette }) {
               transition={{ duration: 0.2, ease: "easeInOut" }}
             >
               <ul className="flex flex-col space-y-3">
-                {links.map((link) => (
+                {NAV_LINKS.map((link) => (
                   <li key={link.id}>
                     <button
                       type="button"

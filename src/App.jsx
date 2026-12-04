@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useCallback, Suspense, lazy } from "react";
-import "./App.css";
+import { useState, useEffect, useCallback, Suspense, lazy } from "react";
 import Header from "./Components/Header/Header";
 import MainPage from "./Pages/MainPage/MainPage";
 import ScrollToTop from "./SharedComponent/ScrollToTop";
+import ErrorBoundary from "./SharedComponent/ErrorBoundary";
 import { Routes, Route } from "react-router-dom";
 import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 
@@ -10,6 +10,7 @@ const ProjectsPage = lazy(() => import("./Pages/Projects/ProjectsPage"));
 const ProjectDetailPage = lazy(() => import("./Pages/Projects/ProjectDetailPage"));
 const Blogs = lazy(() => import("./Pages/Blogs"));
 const Resume = lazy(() => import("./Pages/Resume/Resume"));
+const NotFound = lazy(() => import("./Pages/NotFound"));
 const CommandPalette = lazy(() => import("./Components/CommandPalette/CommandPalette"));
 
 function PageLoader() {
@@ -23,10 +24,16 @@ function PageLoader() {
   );
 }
 
-function App() {
-  const [theme, setTheme] = useState(() => {
+function getInitialTheme() {
+  try {
     return localStorage.getItem("theme") || "dark";
-  });
+  } catch {
+    return "dark";
+  }
+}
+
+function App() {
+  const [theme, setTheme] = useState(getInitialTheme);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
 
   useEffect(() => {
@@ -38,7 +45,11 @@ function App() {
       root.classList.add("dark");
       root.classList.remove("light");
     }
-    localStorage.setItem("theme", theme);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Ignore storage write errors in restricted browser modes
+    }
   }, [theme]);
 
   useEffect(() => {
@@ -66,15 +77,18 @@ function App() {
             toggleTheme={toggleTheme}
             onOpenCommandPalette={() => setIsPaletteOpen(true)}
           />
-          <Suspense fallback={<PageLoader />}>
-            <Routes>
-              <Route path="/" element={<MainPage />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/project/:projectId" element={<ProjectDetailPage />} />
-              <Route path="/blogs" element={<Blogs />} />
-              <Route path="/resume" element={<Resume />} />
-            </Routes>
-          </Suspense>
+          <ErrorBoundary>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route path="/" element={<MainPage />} />
+                <Route path="/projects" element={<ProjectsPage />} />
+                <Route path="/project/:projectId" element={<ProjectDetailPage />} />
+                <Route path="/blogs" element={<Blogs />} />
+                <Route path="/resume" element={<Resume />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
           {isPaletteOpen && (
             <Suspense fallback={null}>
               <CommandPalette

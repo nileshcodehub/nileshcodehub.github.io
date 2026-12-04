@@ -1,8 +1,8 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import { portfolioItems } from "../../constant/projectsData.js";
 import Heading from "../../SharedComponent/Heading/Heading";
 import { handleNavigate } from "../../utils";
+import { getProjectCoverImage } from "../../utils/projectHelpers";
 import { LuArrowRight, LuExternalLink, LuBookOpen, LuLayers } from "react-icons/lu";
 
 const PortfolioGrid = () => {
@@ -171,11 +171,7 @@ const ProjectDetail = ({ item, navigate }) => {
 };
 
 const ProjectImageDetail = ({ item, navigate }) => {
-  const cardImage =
-    item.image ||
-    item.projectData?.image ||
-    item.projectData?.screenshots?.[0]?.url ||
-    item.projectData?.screenshots?.[0];
+  const cardImage = getProjectCoverImage(item);
 
   return (
     <div

@@ -15,7 +15,9 @@ import {
   LuLayers,
 } from "react-icons/lu";
 import userProfile from "../../constant/constant.jsx";
+import { NAV_LINKS } from "../../constant/navigation";
 import { scrollToSection } from "../../utils";
+import { getProjectMeta } from "../../utils/projectHelpers";
 
 export default function CommandPalette({ isOpen, onClose, theme, toggleTheme }) {
   const navigate = useNavigate();
@@ -88,63 +90,25 @@ export default function CommandPalette({ isOpen, onClose, theme, toggleTheme }) 
   }, [email, onClose]);
 
   const commands = useMemo(() => {
-    const baseCommands = [
-      {
-        id: "nav-projects",
-        group: "Pages",
-        label: "All Projects & Case Studies",
-        hint: "/projects",
-        icon: <LuLayers className="w-4 h-4" />,
-        action: () => navigateRoute("/projects"),
-      },
-      {
-        id: "nav-blogs",
-        group: "Pages",
-        label: "Engineering Articles",
-        hint: "/blogs",
-        icon: <LuBookOpen className="w-4 h-4" />,
-        action: () => navigateRoute("/blogs"),
-      },
-      {
-        id: "nav-resume",
-        group: "Pages",
-        label: "Resume & PDF Viewer",
-        hint: "/resume",
-        icon: <LuFileText className="w-4 h-4" />,
-        action: () => navigateRoute("/resume"),
-      },
-      {
-        id: "sec-about",
-        group: "Sections",
-        label: "About & Engineering Stack",
-        hint: "#About",
-        icon: <LuCompass className="w-4 h-4" />,
-        action: () => navigateSection("About"),
-      },
-      {
-        id: "sec-exp",
-        group: "Sections",
-        label: "Experience & Education",
-        hint: "#Experience",
-        icon: <LuCompass className="w-4 h-4" />,
-        action: () => navigateSection("Experience"),
-      },
-      {
-        id: "sec-portfolio",
-        group: "Sections",
-        label: "Featured Case Studies",
-        hint: "#Portfolio",
-        icon: <LuCompass className="w-4 h-4" />,
-        action: () => navigateSection("Portfolio"),
-      },
-      {
-        id: "sec-contact",
-        group: "Sections",
-        label: "Contact Form",
-        hint: "#ContactMe",
-        icon: <LuCompass className="w-4 h-4" />,
-        action: () => navigateSection("ContactMe"),
-      },
+    const navCommands = NAV_LINKS.map((link) => ({
+      id: `nav-${link.id}`,
+      group: link.path ? "Pages" : "Sections",
+      label: link.paletteLabel || link.label,
+      hint: link.path || `#${link.id}`,
+      icon: link.path ? <LuFileText className="w-4 h-4" /> : <LuCompass className="w-4 h-4" />,
+      action: () => (link.path ? navigateRoute(link.path) : navigateSection(link.id)),
+    }));
+
+    const allProjectsCommand = {
+      id: "nav-all-projects",
+      group: "Pages",
+      label: "All Projects & Case Studies",
+      hint: "/projects",
+      icon: <LuLayers className="w-4 h-4" />,
+      action: () => navigateRoute("/projects"),
+    };
+
+    const actionCommands = [
       {
         id: "act-theme",
         group: "Actions",
@@ -193,19 +157,19 @@ export default function CommandPalette({ isOpen, onClose, theme, toggleTheme }) 
     ].filter(Boolean);
 
     const projectCommands = projects.map((item) => {
-      const techList = item.projectData?.tech?.slice(0, 4).join(", ") || "";
+      const meta = getProjectMeta(item);
       return {
-        id: `proj-${item.id}`,
+        id: `proj-${meta.id}`,
         group: "Case Studies",
-        label: item.title || item.projectData?.name,
-        hint: item.category || "Project",
-        keywords: `${item.aliasName || ""} ${techList}`,
+        label: meta.title,
+        hint: meta.category || "Project",
+        keywords: `${meta.alias} ${meta.tech.slice(0, 4).join(", ")}`,
         icon: <LuBookOpen className="w-4 h-4 text-accent" />,
-        action: () => navigateRoute(`/project/${item.id}`),
+        action: () => navigateRoute(`/project/${meta.id}`),
       };
     });
 
-    const all = [...baseCommands, ...projectCommands];
+    const all = [allProjectsCommand, ...navCommands, ...actionCommands, ...projectCommands];
     const trimmed = query.trim().toLowerCase();
     if (!trimmed) return all;
 

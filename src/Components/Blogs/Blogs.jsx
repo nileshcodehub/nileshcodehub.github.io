@@ -1,26 +1,18 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  LuCalendar,
-  LuHeart,
-  LuMessageSquare,
-  LuClock,
-  LuExternalLink,
-  LuArrowRight,
-} from "react-icons/lu";
+import { LuArrowRight, LuRefreshCw } from "react-icons/lu";
 import Heading from "../../SharedComponent/Heading/Heading";
-import userProfile from "../../constant/constant.jsx";
+import ArticleCard, { BlogSkeletonGrid } from "../../SharedComponent/ArticleCard/ArticleCard";
+import { useDevToArticles } from "../../hooks/useDevToArticles";
 
 function DevToBlogFeed() {
-  const { devBlogProfileLink } = userProfile;
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [shouldLoad, setShouldLoad] = useState(false);
   const sectionRef = useRef(null);
+  const { articles: posts, loading, error, retry } = useDevToArticles({ enabled: shouldLoad });
 
   useEffect(() => {
     const node = sectionRef.current;
-    if (!node || shouldLoad) return;
+    if (!node || shouldLoad) return undefined;
 
     if (typeof IntersectionObserver === "undefined") {
       const frame = requestAnimationFrame(() => setShouldLoad(true));
@@ -41,41 +33,6 @@ function DevToBlogFeed() {
     return () => observer.disconnect();
   }, [shouldLoad]);
 
-  useEffect(() => {
-    if (!shouldLoad) return;
-    let active = true;
-
-    async function loadArticles() {
-      try {
-        const res = await fetch(devBlogProfileLink);
-        const data = await res.json();
-        if (active && Array.isArray(data) && data.length > 0) {
-          setPosts(data);
-          setLoading(false);
-          return;
-        }
-      } catch (err) {
-        console.error("Error fetching articles:", err);
-      }
-
-      try {
-        const fallbackModule = await import("../../constant/blogs.js");
-        if (active && Array.isArray(fallbackModule.Blogs)) {
-          setPosts(fallbackModule.Blogs);
-        }
-      } catch (fallbackErr) {
-        console.error("Error loading fallback articles:", fallbackErr);
-      } finally {
-        if (active) setLoading(false);
-      }
-    }
-
-    loadArticles();
-    return () => {
-      active = false;
-    };
-  }, [shouldLoad, devBlogProfileLink]);
-
   return (
     <section ref={sectionRef} id="Blogs" className="text-text-primary px-4 py-8 sm:p-8 bg-bg">
       <div className="max-w-7xl mx-auto">
@@ -91,117 +48,29 @@ function DevToBlogFeed() {
           </Link>
         </div>
 
-        {loading ? (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {[0, 1, 2].map((skeletonIdx) => (
-              <div
-                key={skeletonIdx}
-                className="bg-card-bg border border-border-custom rounded-3xl overflow-hidden animate-pulse"
-              >
-                <div className="aspect-16/10 bg-border-custom/40" />
-                <div className="p-6 space-y-3">
-                  <div className="h-5 bg-border-custom/60 rounded-md w-3/4" />
-                  <div className="h-4 bg-border-custom/40 rounded-md w-full" />
-                  <div className="h-4 bg-border-custom/40 rounded-md w-5/6" />
-                </div>
-              </div>
-            ))}
+        {loading || !shouldLoad ? (
+          <BlogSkeletonGrid count={3} />
+        ) : error ? (
+          <div className="bg-card-bg border border-border-custom rounded-3xl p-8 text-center">
+            <p className="text-sm font-semibold text-text-primary mb-4">{error}</p>
+            <button
+              type="button"
+              onClick={retry}
+              className="inline-flex items-center gap-2 bg-accent text-white px-5 py-2.5 rounded-full text-xs font-bold hover:bg-accent-hover transition-colors cursor-pointer"
+            >
+              <LuRefreshCw className="w-3.5 h-3.5" />
+              <span>Retry</span>
+            </button>
+          </div>
+        ) : posts.length === 0 ? (
+          <div className="text-center text-text-secondary mt-12">
+            <p className="text-lg">No articles found</p>
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {posts.slice(0, 6).map((post) => (
-              <article
-                key={post.id}
-                className="bg-card-bg border border-border-custom hover:border-accent/40 rounded-3xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  {(post.cover_image || post.social_image) && (
-                    <a
-                      href={post.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block aspect-16/10 overflow-hidden border-b border-border-custom"
-                    >
-                      <img
-                        src={post.cover_image || post.social_image}
-                        alt={post.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-300"
-                      />
-                    </a>
-                  )}
-
-                  <div className="p-5 sm:p-6 flex flex-col gap-3">
-                    <div className="flex items-center justify-between gap-2 text-xs text-text-secondary font-mono">
-                      <span className="inline-flex items-center gap-1.5">
-                        <LuCalendar className="w-3.5 h-3.5 text-accent" />
-                        <span>{post.readable_publish_date}</span>
-                      </span>
-                      {post.reading_time_minutes && (
-                        <span className="inline-flex items-center gap-1">
-                          <LuClock className="w-3.5 h-3.5" />
-                          <span>{post.reading_time_minutes} min</span>
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className="text-xl font-bold text-accent hover:text-accent-hover transition-colors leading-snug">
-                      <a
-                        href={post.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:underline"
-                      >
-                        {post.title}
-                      </a>
-                    </h3>
-
-                    <p className="text-text-secondary line-clamp-3 leading-relaxed text-sm">
-                      {post.description}
-                    </p>
-
-                    {post.tag_list && post.tag_list.length > 0 && (
-                      <p className="text-xs text-text-secondary/90 pt-1">
-                        {post.tag_list
-                          .slice(0, 4)
-                          .map((tag) => `#${tag}`)
-                          .join("  ")}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="px-5 sm:px-6 py-4 border-t border-border-custom/60 flex items-center justify-between text-xs text-text-secondary">
-                  <div className="flex items-center gap-4">
-                    <span className="inline-flex items-center gap-1.5">
-                      <LuHeart className="w-3.5 h-3.5 text-accent" />
-                      <span>{post.public_reactions_count}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <LuMessageSquare className="w-3.5 h-3.5" />
-                      <span>{post.comments_count}</span>
-                    </span>
-                  </div>
-
-                  <a
-                    href={post.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-accent hover:underline"
-                  >
-                    <span>Read</span>
-                    <LuExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </article>
+              <ArticleCard key={post.id} article={post} />
             ))}
-          </div>
-        )}
-
-        {!loading && posts.length === 0 && (
-          <div className="text-center text-text-secondary mt-12">
-            <p className="text-lg">No articles found</p>
           </div>
         )}
       </div>

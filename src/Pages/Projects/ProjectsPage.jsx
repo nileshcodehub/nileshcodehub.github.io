@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { motion as Motion, AnimatePresence } from "framer-motion";
+import { m as Motion, AnimatePresence } from "framer-motion";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { portfolioItems } from "../../constant/projectsData.js";
 import Heading from "../../SharedComponent/Heading/Heading";
@@ -179,7 +179,7 @@ const ProjectsPage = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <AnimatePresence mode="popLayout">
+            <AnimatePresence mode="sync">
               {filteredProjects.map((item, idx) => {
                 const data = item.projectData || item;
                 const alias = item.aliasName || data.aliasName;
@@ -192,11 +192,10 @@ const ProjectsPage = () => {
                 return (
                   <Motion.div
                     key={item.id || idx}
-                    layout
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.3, delay: idx * 0.05 }}
+                    transition={{ duration: 0.25 }}
                     className="bg-card-bg/80 border border-border-custom/80 hover:border-accent/50 rounded-3xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300 group"
                   >
                     {/* Top Image / Gradient Box */}

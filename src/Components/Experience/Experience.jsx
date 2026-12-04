@@ -1,4 +1,4 @@
-import { motion as Motion } from "framer-motion";
+import { m as Motion } from "framer-motion";
 import userProfile from "../../constant/constant.jsx";
 import Heading from "../../SharedComponent/Heading/Heading";
 import { EachItem } from "./EachItem";

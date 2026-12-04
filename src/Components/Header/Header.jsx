@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { LuMenu, LuX, LuSun, LuMoon } from "react-icons/lu";
-import { AnimatePresence, motion as Motion } from "framer-motion";
+import { AnimatePresence, m as Motion } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
 import Logo from "./../../assets/images/nkLogo.webp";
 import { scrollToSection } from "../../utils";

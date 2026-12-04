@@ -1,5 +1,5 @@
 import React from "react";
-import { motion as Motion } from "framer-motion";
+import { m as Motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { portfolioItems } from "../../constant/projectsData.js";
 import Heading from "../../SharedComponent/Heading/Heading";

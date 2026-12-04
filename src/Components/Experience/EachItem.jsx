@@ -1,4 +1,4 @@
-import { motion as Motion } from "framer-motion";
+import { m as Motion } from "framer-motion";
 
 const lineVariants = {
   hidden: { scaleY: 0 },
@@ -10,15 +10,6 @@ const dotVariants = {
   visible: {
     scale: 1,
     transition: { type: "spring", stiffness: 500, damping: 20 },
-  },
-  pulse: {
-    scale: [1, 1.2, 1],
-    boxShadow: [
-      "0 0 0px rgba(251, 191, 36, 0.7)",
-      "0 0 12px rgba(251, 191, 36, 0.9)",
-      "0 0 0px rgba(251, 191, 36, 0.7)",
-    ],
-    transition: { repeat: Infinity, duration: 2 },
   },
 };
 
@@ -70,7 +61,7 @@ export const EachItem = ({
       <Motion.div
         className="absolute -left-[0.45rem] mt-2 bg-accent w-3.5 h-3.5 rounded-full border border-bg shadow-xs"
         initial="hidden"
-        whileInView={["visible", "pulse"]}
+        whileInView="visible"
         viewport={{ once: true }}
         variants={dotVariants}
       />
@@ -138,6 +129,8 @@ export const EachItem = ({
           <img
             src={image}
             alt={title}
+            loading="lazy"
+            decoding="async"
             className="w-full h-auto max-h-72 md:h-40 md:w-auto object-cover rounded-2xl border border-border-custom shadow-xs"
           />
         </Motion.div>

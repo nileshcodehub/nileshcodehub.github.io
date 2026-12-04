@@ -2,7 +2,7 @@ import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { handleCall, handleOpenMail } from "../../utils";
 import { FaEnvelope, FaPhoneAlt } from "react-icons/fa";
-import { motion as Motion } from "framer-motion";
+import { m as Motion } from "framer-motion";
 
 function ContactForm() {
   const [formData, setFormData] = useState({

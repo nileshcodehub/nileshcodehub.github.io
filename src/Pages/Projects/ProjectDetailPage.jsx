@@ -1,6 +1,6 @@
 import React, { useMemo, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { motion as Motion } from "framer-motion";
+import { m as Motion } from "framer-motion";
 import { portfolioItems } from "../../constant/projectsData.js";
 import ProjectCarousel from "../../Components/Portfolio/ProjectCarousel.jsx";
 import { handleNavigate } from "../../utils.jsx";

@@ -1,7 +1,7 @@
 import Heading from "../../SharedComponent/Heading/Heading";
 import { handleNavigate } from "../../utils";
 import userProfile from "../../constant/constant.jsx";
-import { motion as Motion } from "framer-motion";
+import { m as Motion } from "framer-motion";
 
 function About() {
   const {
@@ -67,6 +67,8 @@ function About() {
             <img
               src={profileImage2}
               alt="Nilesh Kumar"
+              loading="lazy"
+              decoding="async"
               className="rounded-[2.5rem] relative object-cover w-full h-auto"
             />
           </Motion.div>
@@ -144,6 +146,8 @@ function About() {
                     <img
                       src={service.icon}
                       alt={service.title}
+                      loading="lazy"
+                      decoding="async"
                       className="h-12 w-12 object-contain"
                     />
                   ) : (

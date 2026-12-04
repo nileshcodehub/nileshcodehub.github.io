@@ -8,7 +8,6 @@ import ScalerResponsive from "./../assets/certificates/Responsive_Web_Design_Wor
 import frontEnd from "./../assets/images/icons/front-end.svg";
 import backend from "./../assets/images/icons/backend.svg";
 import api from "./../assets/images/icons/api.svg";
-import { portfolioItems } from "./projectsData";
 import { FaCss3, FaGitAlt, FaHtml5, FaNodeJs, FaReact } from "react-icons/fa";
 import {
   SiExpress,
@@ -22,7 +21,6 @@ import {
 } from "react-icons/si";
 import { BsGrid3X3Gap } from "react-icons/bs";
 import { RiNextjsLine, RiNotionFill } from "react-icons/ri";
-import { Blogs } from "./blogs";
 import { getExperienceDuration, getExperienceLabel } from "../utils/career";
 
 const profileName = "Nilesh Kumar";
@@ -303,9 +301,7 @@ const userProfile = {
   experience,
   education,
   certificates,
-  portfolioItems,
   devBlogProfileLink,
-  blogs: Blogs,
 };
 
 export default userProfile;

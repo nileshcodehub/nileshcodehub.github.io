@@ -1,21 +1,21 @@
 import React from "react";
 import PdfViewer from "../../SharedComponent/PDFViewer/PdfViewer";
 import resume from "../../assets/Resume/Nilesh_Resume.pdf";
-import { Download } from "lucide-react";
+import { LuDownload } from "react-icons/lu";
 
 const Resume = () => {
   return (
-    <div className="pt-24 min-h-screen bg-bg text-text-primary">
-      <div className="mx-auto">
-        <div className="flex justify-between items-center mb-8 px-4 md:px-8 max-w-5xl mx-auto">
-          <h1 className="text-3xl font-bold text-accent">My Resume</h1>
+    <div className="pt-24 pb-12 min-h-screen bg-bg text-text-primary px-4 sm:px-6">
+      <div className="mx-auto max-w-5xl">
+        <div className="flex flex-wrap justify-between items-center gap-3 mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-accent">My Resume</h1>
           <a
             href={resume}
             download="Nilesh_Resume.pdf"
-            className="flex items-center gap-2 bg-accent hover:bg-accent-hover text-bg px-6 py-2 rounded-full transition-all duration-300 font-semibold shadow-xs hover:shadow-md"
+            className="flex items-center gap-2 bg-accent hover:bg-accent-hover text-bg px-4 sm:px-6 py-2 rounded-full transition-all duration-300 font-semibold text-sm shadow-xs hover:shadow-md"
           >
-            <Download size={20} />
-            Download PDF
+            <LuDownload size={18} />
+            <span>Download PDF</span>
           </a>
         </div>
 

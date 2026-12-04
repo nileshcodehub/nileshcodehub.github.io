@@ -29,9 +29,9 @@ function DevToBlogFeed() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
+      <div className="min-h-screen bg-bg flex items-center justify-center">
         <Motion.div
-          className="text-amber-400 text-xl"
+          className="text-accent text-xl font-semibold"
           animate={{ opacity: [0.4, 1, 0.4] }}
           transition={{ repeat: Infinity, duration: 1.5 }}
         >
@@ -64,7 +64,7 @@ function DevToBlogFeed() {
   };
 
   return (
-    <div id="Blogs" className="text-text-primary min-h-screen p-8 bg-bg">
+    <div id="Blogs" className="text-text-primary min-h-screen px-4 py-8 sm:p-8 bg-bg">
       <Heading text="My Latest Blogs" borderHeight={"h-9"} />
 
       <div className="container mx-auto">

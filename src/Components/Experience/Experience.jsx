@@ -27,14 +27,14 @@ const Experience = () => {
       {experience.length > 0 && (
         <Motion.div
           id="Experience"
-          className="bg-bg text-text-primary py-12 px-8"
+          className="bg-bg text-text-primary py-10 px-4 sm:py-12 sm:px-8"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
           variants={container}
         >
           <Heading text="Experience" borderHeight={"h-9"} />
-          <div className="ml-6 space-y-10">
+          <div className="ml-2 sm:ml-6 space-y-8 sm:space-y-10">
             {experience.map((exp, index) => (
               <Motion.div key={index} variants={fadeInUp}>
                 <EachItem
@@ -52,14 +52,14 @@ const Experience = () => {
 
       {education.length > 0 && (
         <Motion.div
-          className="bg-bg text-text-primary py-12 px-8 pb-16"
+          className="bg-bg text-text-primary py-10 px-4 sm:py-12 sm:px-8 pb-14 sm:pb-16"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
           variants={container}
         >
           <Heading text="Education" borderHeight={"h-9"} />
-          <div className="ml-6 space-y-10">
+          <div className="ml-2 sm:ml-6 space-y-8 sm:space-y-10">
             {education.map((edu, index) => (
               <Motion.div key={index} variants={fadeInUp}>
                 <EachItem

@@ -42,9 +42,9 @@ function About() {
   };
 
   return (
-    <div id="About" className="text-text-primary p-8 font-sans bg-bg">
+    <div id="About" className="text-text-primary px-4 py-8 sm:px-6 md:p-8 font-sans bg-bg">
       {/* About Me Section */}
-      <section className="mb-16">
+      <section className="mb-12 sm:mb-16">
         <Motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -72,7 +72,7 @@ function About() {
           </Motion.div>
 
           {/* Text and Details */}
-          <div className="flex-1 flex flex-col justify-center sm:min-w-[400px]">
+          <div className="flex-1 flex flex-col justify-center min-w-0">
             {mainJobRole && (
               <Motion.div
                 className="flex items-start"
@@ -81,8 +81,8 @@ function About() {
                 variants={fadeUp}
                 viewport={{ once: true }}
               >
-                <div className="w-1.5 h-16 bg-accent mr-4 shrink-0 rounded-full"></div>
-                <p className="text-text-secondary leading-relaxed text-lg">
+                <div className="w-1.5 h-16 bg-accent mr-3 sm:mr-4 shrink-0 rounded-full"></div>
+                <p className="text-text-secondary leading-relaxed text-base sm:text-lg">
                   I’m a <span className="text-accent font-bold"> {mainJobRole} </span>
                   {aboutDescription}
                 </p>
@@ -91,7 +91,7 @@ function About() {
 
             {personalDetail.length > 0 && (
               <Motion.div
-                className="text-text-primary p-6 bg-card-bg/50 border border-border-custom rounded-2xl mt-6 shadow-2xs"
+                className="text-text-primary p-4 sm:p-6 bg-card-bg/50 border border-border-custom rounded-2xl mt-6 shadow-2xs"
                 variants={staggerList}
                 initial="hidden"
                 whileInView="visible"
@@ -99,11 +99,11 @@ function About() {
               >
                 <ul className="space-y-3">
                   {personalDetail.map((item, index) => (
-                    <Motion.li key={index} className="flex text-sm" variants={listItem}>
-                      <span className="min-w-24 md:min-w-40 font-semibold text-text-secondary">
+                    <Motion.li key={index} className="flex text-sm gap-2" variants={listItem}>
+                      <span className="min-w-24 sm:min-w-32 md:min-w-40 font-semibold text-text-secondary shrink-0">
                         {item.title}
                       </span>
-                      <span>: {item.value}</span>
+                      <span className="min-w-0 break-words">: {item.value}</span>
                     </Motion.li>
                   ))}
                 </ul>
@@ -151,7 +151,7 @@ function About() {
                   )}
                 </div>
                 <h3 className="text-lg font-bold text-text-primary">{service.title}</h3>
-                <p className="text-sm text-text-secondary text-justify leading-relaxed">
+                <p className="text-sm text-text-secondary text-left leading-relaxed">
                   {service.description}
                 </p>
               </Motion.div>
@@ -172,12 +172,13 @@ function About() {
             <Heading text="My Skills" borderHeight={"h-9"} />
           </Motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
             {skills.map((skill, index) => (
-              <Motion.div
+              <Motion.button
+                type="button"
                 key={index}
                 onClick={() => handleNavigate(skill.link)}
-                className="group cursor-pointer bg-card-bg p-4 rounded-2xl flex flex-col items-center justify-center border border-border-custom shadow-xs hover:shadow-md hover:border-accent/40 transition-all duration-300"
+                className="group cursor-pointer bg-card-bg p-3.5 sm:p-4 rounded-2xl flex flex-col items-center justify-center border border-border-custom shadow-xs hover:shadow-md hover:border-accent/40 transition-all duration-300 text-center"
                 custom={index}
                 variants={cardVariant}
                 initial="hidden"
@@ -194,10 +195,10 @@ function About() {
                     skill.icon
                   )}
                 </div>
-                <div className="text-sm font-semibold text-text-secondary group-hover:text-accent transition-colors duration-200">
+                <div className="text-xs sm:text-sm font-semibold text-text-secondary group-hover:text-accent transition-colors duration-200">
                   {skill.name}
                 </div>
-              </Motion.div>
+              </Motion.button>
             ))}
           </div>
         </section>

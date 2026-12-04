@@ -76,7 +76,7 @@ export const EachItem = ({
       />
 
       {/* Text Content */}
-      <div className="flex flex-col ml-8 flex-1">
+      <div className="flex flex-col ml-5 sm:ml-8 flex-1">
         <Motion.h3
           className="text-xl font-bold text-text-primary"
           initial="hidden"
@@ -113,7 +113,7 @@ export const EachItem = ({
 
           {description && (
             <Motion.p
-              className="text-text-secondary leading-relaxed text-justify text-sm"
+              className="text-text-secondary leading-relaxed text-left text-sm"
               variants={descriptionVariants}
               initial="hidden"
               whileInView="visible"
@@ -128,7 +128,7 @@ export const EachItem = ({
       {/* Right Image */}
       {image && (
         <Motion.div
-          className="shrink-0 w-full pl-8 md:w-auto mt-4 md:mt-0 md:ml-4"
+          className="shrink-0 w-full pl-5 sm:pl-8 md:w-auto mt-4 md:mt-0 md:ml-4 md:pl-0"
           variants={imageVariants}
           initial="hidden"
           whileInView="visible"

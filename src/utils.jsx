@@ -3,7 +3,10 @@ import userProfile from "./constant/constant.jsx";
 const { location, phone, email } = userProfile?.profileLinks || {};
 
 export const scrollToSection = (id) => {
-  document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth" });
+  }
 };
 
 export const handleCall = () => {
@@ -18,11 +21,11 @@ export const handleOpenMaps = () => {
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     location
   )}`;
-  window.open(mapsUrl, "_blank");
+  window.open(mapsUrl, "_blank", "noopener,noreferrer");
 };
 
 export const handleNavigate = (link) => {
   if (link) {
-    window.open(link, "_blank", "rel=noopener noreferrer");
+    window.open(link, "_blank", "noopener,noreferrer");
   }
 };

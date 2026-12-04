@@ -132,43 +132,45 @@ function ContactForm() {
           >
             Quick Contact
           </Motion.h2>
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+          <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 sm:gap-4">
             {/* Email */}
-            <Motion.div
+            <Motion.button
+              type="button"
               onClick={handleOpenMail}
-              className="group cursor-pointer flex items-center bg-card-bg hover:bg-accent/10 p-4 rounded-2xl min-w-max sm:w-auto justify-center gap-4 border border-border-custom hover:border-accent/40 shadow-xs hover:shadow-md transition-all duration-300"
+              className="group cursor-pointer flex items-center bg-card-bg hover:bg-accent/10 p-4 rounded-2xl w-full sm:w-auto min-w-0 justify-center gap-3 sm:gap-4 border border-border-custom hover:border-accent/40 shadow-xs hover:shadow-md transition-all duration-300 text-left"
               variants={itemVariants}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
             >
-              <FaEnvelope className="text-xl text-accent group-hover:text-accent-hover transition-colors duration-300" />
-              <div className="flex flex-col">
+              <FaEnvelope className="text-xl text-accent group-hover:text-accent-hover transition-colors duration-300 shrink-0" />
+              <div className="flex flex-col min-w-0">
                 <span className="text-xs text-text-secondary font-medium">
                   Email
                 </span>
-                <span className="text-text-primary font-bold group-hover:text-accent transition-colors duration-200">
+                <span className="text-sm sm:text-base text-text-primary font-bold group-hover:text-accent transition-colors duration-200 break-all">
                   nilesh.document1@gmail.com
                 </span>
               </div>
-            </Motion.div>
+            </Motion.button>
             {/* Phone */}
-            <Motion.div
+            <Motion.button
+              type="button"
               onClick={handleCall}
-              className="group cursor-pointer flex items-center bg-card-bg hover:bg-accent/10 p-4 rounded-2xl min-w-max sm:w-auto justify-center gap-4 border border-border-custom hover:border-accent/40 shadow-xs hover:shadow-md transition-all duration-300"
+              className="group cursor-pointer flex items-center bg-card-bg hover:bg-accent/10 p-4 rounded-2xl w-full sm:w-auto min-w-0 justify-center gap-3 sm:gap-4 border border-border-custom hover:border-accent/40 shadow-xs hover:shadow-md transition-all duration-300 text-left"
               variants={itemVariants}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
             >
-              <FaPhoneAlt className="text-xl text-accent group-hover:text-accent-hover transition-colors duration-300" />
-              <div className="flex flex-col">
+              <FaPhoneAlt className="text-xl text-accent group-hover:text-accent-hover transition-colors duration-300 shrink-0" />
+              <div className="flex flex-col min-w-0">
                 <span className="text-xs text-text-secondary font-medium">
                   Phone
                 </span>
-                <span className="text-text-primary font-bold group-hover:text-accent transition-colors duration-200">
+                <span className="text-sm sm:text-base text-text-primary font-bold group-hover:text-accent transition-colors duration-200">
                   (+91) 9911148122
                 </span>
               </div>
-            </Motion.div>
+            </Motion.button>
           </div>
           <Motion.div className="text-center mt-4" variants={itemVariants}>
             <p className="text-text-secondary text-sm">
@@ -187,7 +189,7 @@ function ContactForm() {
         >
           <Motion.form
             onSubmit={handleSubmit}
-            className="p-8"
+            className="p-5 sm:p-8"
             variants={containerVariants}
             initial="hidden"
             whileInView="show"
@@ -228,7 +230,7 @@ function ContactForm() {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="nilesh.document1@gmail.com"
+                  placeholder="you@example.com"
                   className="w-full px-4 py-3 bg-bg border border-border-custom rounded-xl text-text-primary placeholder-text-secondary/40 focus:outline-hidden focus:ring-2 focus:ring-accent/40 transition-all"
                   required
                 />
@@ -313,7 +315,7 @@ function ContactForm() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <div className="flex items-center justify-between text-xs text-text-secondary">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-text-secondary">
             <span>Your information is secure and never shared</span>
             <div className="flex items-center space-x-4">
               <span className="flex items-center">

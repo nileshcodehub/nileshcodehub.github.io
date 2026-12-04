@@ -27,14 +27,14 @@ const Certificates = () => {
       {certificates && certificates.length > 0 && (
         <Motion.div
           id="Certificates"
-          className="bg-bg text-text-primary py-12 px-8 pb-16"
+          className="bg-bg text-text-primary py-10 px-4 sm:py-12 sm:px-8 pb-14 sm:pb-16"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
           variants={container}
         >
           <Heading text="Certificates" borderHeight={"h-9"} />
-          <div className="ml-6 space-y-10">
+          <div className="ml-2 sm:ml-6 space-y-8 sm:space-y-10">
             {certificates.map((cert, index) => (
               <Motion.div key={index} variants={fadeInUp}>
                 <EachItem

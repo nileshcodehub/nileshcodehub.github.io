@@ -1,5 +1,3 @@
-import apaapi from "./../assets/images/icons/apaapi_logo.png";
-import bedrock from "./../assets/images/icons/bedrock.svg";
 import responsive from "./../assets/images/icons/responsive.svg";
 import frontEnd from "./../assets/images/icons/front-end.svg";
 import backend from "./../assets/images/icons/backend.svg";

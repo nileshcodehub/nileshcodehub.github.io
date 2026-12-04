@@ -38,9 +38,6 @@ export default defineConfig({
             if (id.includes("react-pdf") || id.includes("pdfjs-dist")) {
               return "pdf-vendor";
             }
-            if (id.includes("framer-motion")) {
-              return "motion-vendor";
-            }
             if (id.includes("react-router")) {
               return "router-vendor";
             }

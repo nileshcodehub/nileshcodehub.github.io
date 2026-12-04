@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { LuMenu, LuX, LuSun, LuMoon, LuCommand } from "react-icons/lu";
-import { AnimatePresence, m as Motion } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
 import Logo from "./../../assets/images/nkLogo.webp";
 import { scrollToSection } from "../../utils";
@@ -110,41 +109,39 @@ function Header({ theme, toggleTheme, onOpenCommandPalette }) {
       </header>
 
       {/* Mobile Menu Backdrop + Drawer */}
-      <AnimatePresence>
-        {isMenuOpen && (
-          <>
-            <Motion.div
-              className="md:hidden fixed inset-0 bg-black/40 backdrop-blur-[2px] z-30"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsMenuOpen(false)}
-            />
-            <Motion.nav
-              aria-label="Mobile Navigation"
-              className="md:hidden fixed left-1/2 -translate-x-1/2 top-20 w-[95%] max-h-[calc(100vh-6rem)] overflow-y-auto bg-card-bg/95 backdrop-blur-md border border-border-custom rounded-2xl shadow-lg p-5 z-40"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2, ease: "easeInOut" }}
-            >
-              <ul className="flex flex-col space-y-3">
-                {NAV_LINKS.map((link) => (
-                  <li key={link.id}>
-                    <button
-                      type="button"
-                      className="w-full text-left cursor-pointer text-text-primary hover:text-accent font-medium text-base py-2 border-b border-border-custom/30"
-                      onClick={() => handleLinkClick(link)}
-                    >
-                      {link.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </Motion.nav>
-          </>
-        )}
-      </AnimatePresence>
+      <div
+        aria-hidden={!isMenuOpen}
+        onClick={() => setIsMenuOpen(false)}
+        className={`md:hidden fixed inset-0 bg-black/40 backdrop-blur-[2px] z-30 transition-opacity duration-200 ${
+          isMenuOpen
+            ? "opacity-100 visible pointer-events-auto"
+            : "opacity-0 invisible pointer-events-none"
+        }`}
+      />
+      <nav
+        aria-label="Mobile Navigation"
+        aria-hidden={!isMenuOpen}
+        className={`md:hidden fixed left-1/2 -translate-x-1/2 top-20 w-[95%] max-h-[calc(100vh-6rem)] overflow-y-auto bg-card-bg/95 backdrop-blur-md border border-border-custom rounded-2xl shadow-lg p-5 z-40 transition-all duration-200 ${
+          isMenuOpen
+            ? "opacity-100 translate-y-0 visible pointer-events-auto"
+            : "opacity-0 -translate-y-2 invisible pointer-events-none"
+        }`}
+      >
+        <ul className="flex flex-col space-y-3">
+          {NAV_LINKS.map((link) => (
+            <li key={link.id}>
+              <button
+                type="button"
+                tabIndex={isMenuOpen ? 0 : -1}
+                className="w-full text-left cursor-pointer text-text-primary hover:text-accent font-medium text-base py-2 border-b border-border-custom/30"
+                onClick={() => handleLinkClick(link)}
+              >
+                {link.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   );
 }

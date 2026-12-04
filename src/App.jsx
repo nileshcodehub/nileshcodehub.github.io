@@ -4,7 +4,6 @@ import MainPage from "./Pages/MainPage/MainPage";
 import ScrollToTop from "./SharedComponent/ScrollToTop";
 import ErrorBoundary from "./SharedComponent/ErrorBoundary";
 import { Routes, Route } from "react-router-dom";
-import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 
 const ProjectsPage = lazy(() => import("./Pages/Projects/ProjectsPage"));
 const ProjectDetailPage = lazy(() => import("./Pages/Projects/ProjectDetailPage"));
@@ -68,40 +67,36 @@ function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <LazyMotion features={domAnimation}>
-        <div className="bg-bg text-text-primary min-h-screen transition-colors duration-300">
-          <ScrollToTop />
-          <Header
+    <div className="bg-bg text-text-primary min-h-screen transition-colors duration-300">
+      <ScrollToTop />
+      <Header
+        theme={theme}
+        toggleTheme={toggleTheme}
+        onOpenCommandPalette={() => setIsPaletteOpen(true)}
+      />
+      <ErrorBoundary>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<MainPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/project/:projectId" element={<ProjectDetailPage />} />
+            <Route path="/blogs" element={<Blogs />} />
+            <Route path="/resume" element={<Resume />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </ErrorBoundary>
+      {isPaletteOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            isOpen={isPaletteOpen}
+            onClose={() => setIsPaletteOpen(false)}
             theme={theme}
             toggleTheme={toggleTheme}
-            onOpenCommandPalette={() => setIsPaletteOpen(true)}
           />
-          <ErrorBoundary>
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={<MainPage />} />
-                <Route path="/projects" element={<ProjectsPage />} />
-                <Route path="/project/:projectId" element={<ProjectDetailPage />} />
-                <Route path="/blogs" element={<Blogs />} />
-                <Route path="/resume" element={<Resume />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </ErrorBoundary>
-          {isPaletteOpen && (
-            <Suspense fallback={null}>
-              <CommandPalette
-                isOpen={isPaletteOpen}
-                onClose={() => setIsPaletteOpen(false)}
-                theme={theme}
-                toggleTheme={toggleTheme}
-              />
-            </Suspense>
-          )}
-        </div>
-      </LazyMotion>
-    </MotionConfig>
+        </Suspense>
+      )}
+    </div>
   );
 }
 

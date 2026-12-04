@@ -1,5 +1,4 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from "react";
-import { m as Motion, AnimatePresence } from "framer-motion";
 import {
   LuChevronLeft,
   LuChevronRight,
@@ -242,51 +241,39 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
           </div>
         )}
 
-        <AnimatePresence mode="wait">
-          {isMobileSlide ? (
-            <Motion.div
-              key={slideUrl || safeIndex}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: isImageLoading ? 0 : 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.25 }}
-              className="relative z-10 h-full max-h-92 sm:max-h-112.5 aspect-9/19 flex items-center justify-center my-auto shrink-0"
-            >
-              <MobileDeviceFrame className="w-full h-full p-1.5 sm:p-2 rounded-4xl sm:rounded-4.5xl bg-neutral-900/90 border border-white/20 shadow-2xl shadow-black/90 flex items-center justify-center">
-                <img
-                  ref={imgRef}
-                  src={slideUrl}
-                  alt={slideCaption}
-                  loading="lazy"
-                  decoding="async"
-                  onLoad={() => markLoaded(slideUrl)}
-                  onError={() => markLoaded(slideUrl)}
-                  className={`w-full h-full object-contain sm:object-cover object-top transition-opacity duration-300 ${
-                    isImageLoading ? "opacity-0" : "opacity-100"
-                  }`}
-                />
-              </MobileDeviceFrame>
-            </Motion.div>
-          ) : (
-            <Motion.img
-              key={slideUrl || safeIndex}
-              ref={imgRef}
-              src={slideUrl}
-              alt={slideCaption}
-              loading="lazy"
-              decoding="async"
-              onLoad={() => markLoaded(slideUrl)}
-              onError={() => markLoaded(slideUrl)}
-              className={`w-full h-full object-cover object-top transition-opacity duration-300 ${
-                isImageLoading ? "opacity-0" : "opacity-100"
-              }`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: isImageLoading ? 0 : 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-            />
-          )}
-        </AnimatePresence>
+        {isMobileSlide ? (
+          <div className="relative z-10 h-full max-h-92 sm:max-h-112.5 aspect-9/19 flex items-center justify-center my-auto shrink-0">
+            <MobileDeviceFrame className="w-full h-full p-1.5 sm:p-2 rounded-4xl sm:rounded-4.5xl bg-neutral-900/90 border border-white/20 shadow-2xl shadow-black/90 flex items-center justify-center">
+              <img
+                key={slideUrl || safeIndex}
+                ref={imgRef}
+                src={slideUrl}
+                alt={slideCaption}
+                loading="lazy"
+                decoding="async"
+                onLoad={() => markLoaded(slideUrl)}
+                onError={() => markLoaded(slideUrl)}
+                className={`w-full h-full object-contain sm:object-cover object-top transition-opacity duration-300 ${
+                  isImageLoading ? "opacity-0" : "opacity-100"
+                }`}
+              />
+            </MobileDeviceFrame>
+          </div>
+        ) : (
+          <img
+            key={slideUrl || safeIndex}
+            ref={imgRef}
+            src={slideUrl}
+            alt={slideCaption}
+            loading="lazy"
+            decoding="async"
+            onLoad={() => markLoaded(slideUrl)}
+            onError={() => markLoaded(slideUrl)}
+            className={`w-full h-full object-cover object-top transition-opacity duration-300 ${
+              isImageLoading ? "opacity-0" : "opacity-100"
+            }`}
+          />
+        )}
 
         {/* Top Controls Bar */}
         <div className="absolute top-3 left-3 right-3 flex justify-between items-center z-30 pointer-events-auto">
@@ -387,90 +374,89 @@ const ProjectCarousel = ({ screenshots = [], projectTitle = "Project" }) => {
       )}
 
       {/* Lightbox Modal */}
-      <AnimatePresence>
-        {isLightboxOpen && (
-          <Motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${projectTitle} screenshot viewer`}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 md:p-8"
-            onClick={() => setIsLightboxOpen(false)}
-          >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!isLightboxOpen}
+        aria-label={`${projectTitle} screenshot viewer`}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className={`fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 md:p-8 transition-opacity duration-200 ${
+          isLightboxOpen
+            ? "opacity-100 visible pointer-events-auto"
+            : "opacity-0 invisible pointer-events-none"
+        }`}
+        onClick={() => setIsLightboxOpen(false)}
+      >
+        <button
+          type="button"
+          tabIndex={isLightboxOpen ? 0 : -1}
+          onClick={() => setIsLightboxOpen(false)}
+          aria-label="Close expanded view"
+          className="absolute top-4 right-4 sm:top-6 sm:right-6 text-white/80 hover:text-white bg-white/10 p-2.5 sm:p-3 rounded-full hover:bg-accent transition-colors cursor-pointer z-50"
+        >
+          <LuX className="w-5 h-5 sm:w-6 sm:h-6" />
+        </button>
+
+        {filteredScreenshots.length > 1 && (
+          <>
             <button
               type="button"
-              onClick={() => setIsLightboxOpen(false)}
-              aria-label="Close expanded view"
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 text-white/80 hover:text-white bg-white/10 p-2.5 sm:p-3 rounded-full hover:bg-accent transition-colors cursor-pointer z-50"
+              tabIndex={isLightboxOpen ? 0 : -1}
+              onClick={(e) => {
+                e.stopPropagation();
+                handlePrev();
+              }}
+              aria-label="Previous screenshot"
+              className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 text-white/80 hover:text-white bg-white/10 p-2.5 sm:p-3 rounded-full hover:bg-accent transition-colors cursor-pointer z-50"
             >
-              <LuX className="w-5 h-5 sm:w-6 sm:h-6" />
+              <LuChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
+            <button
+              type="button"
+              tabIndex={isLightboxOpen ? 0 : -1}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleNext();
+              }}
+              aria-label="Next screenshot"
+              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 text-white/80 hover:text-white bg-white/10 p-2.5 sm:p-3 rounded-full hover:bg-accent transition-colors cursor-pointer z-50"
+            >
+              <LuChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+            </button>
+          </>
+        )}
 
-            {filteredScreenshots.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handlePrev();
-                  }}
-                  aria-label="Previous screenshot"
-                  className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 text-white/80 hover:text-white bg-white/10 p-2.5 sm:p-3 rounded-full hover:bg-accent transition-colors cursor-pointer z-50"
-                >
-                  <LuChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleNext();
-                  }}
-                  aria-label="Next screenshot"
-                  className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 text-white/80 hover:text-white bg-white/10 p-2.5 sm:p-3 rounded-full hover:bg-accent transition-colors cursor-pointer z-50"
-                >
-                  <LuChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-                </button>
-              </>
-            )}
-
-            {isMobileSlide ? (
-              <Motion.div
-                initial={{ scale: 0.94 }}
-                animate={{ scale: 1 }}
-                exit={{ scale: 0.94 }}
-                className="relative h-[80vh] sm:h-[85vh] max-h-165 aspect-9/19 flex items-center justify-center my-auto"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <MobileDeviceFrame className="w-full h-full p-2 sm:p-3 rounded-[2.5rem] bg-neutral-900 border border-white/20 shadow-2xl flex items-center justify-center">
-                  <img
-                    src={slideUrl}
-                    alt={slideCaption}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-contain sm:object-cover object-top"
-                  />
-                </MobileDeviceFrame>
-              </Motion.div>
-            ) : (
-              <Motion.img
-                initial={{ scale: 0.94 }}
-                animate={{ scale: 1 }}
-                exit={{ scale: 0.94 }}
+        {isMobileSlide ? (
+          <div
+            className={`relative h-[80vh] sm:h-[85vh] max-h-165 aspect-9/19 flex items-center justify-center my-auto transition-transform duration-200 ${
+              isLightboxOpen ? "scale-100" : "scale-95"
+            }`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <MobileDeviceFrame className="w-full h-full p-2 sm:p-3 rounded-[2.5rem] bg-neutral-900 border border-white/20 shadow-2xl flex items-center justify-center">
+              <img
                 src={slideUrl}
                 alt={slideCaption}
                 loading="lazy"
                 decoding="async"
-                className="max-w-full max-h-[82vh] object-contain rounded-2xl shadow-2xl border border-white/10"
-                onClick={(e) => e.stopPropagation()}
+                className="w-full h-full object-contain sm:object-cover object-top"
               />
-            )}
-          </Motion.div>
+            </MobileDeviceFrame>
+          </div>
+        ) : (
+          <img
+            src={slideUrl}
+            alt={slideCaption}
+            loading="lazy"
+            decoding="async"
+            className={`max-w-full max-h-[82vh] object-contain rounded-2xl shadow-2xl border border-white/10 transition-transform duration-200 ${
+              isLightboxOpen ? "scale-100" : "scale-95"
+            }`}
+            onClick={(e) => e.stopPropagation()}
+          />
         )}
-      </AnimatePresence>
+      </div>
     </div>
   );
 };

@@ -8,9 +8,9 @@ const Blogs = () => {
   const [selectedTag, setSelectedTag] = useState("");
 
   // Get all unique tags
-  const allTags = [
-    ...new Set(articles.flatMap((article) => article.tag_list || [])),
-  ].filter(Boolean);
+  const allTags = [...new Set(articles.flatMap((article) => article.tag_list || []))].filter(
+    Boolean
+  );
 
   // Filter articles based on search term and selected tag
   const filteredArticles = articles.filter((article) => {
@@ -18,8 +18,7 @@ const Blogs = () => {
       article.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       article.description.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesTag =
-      selectedTag === "" ||
-      (article.tag_list && article.tag_list.includes(selectedTag));
+      selectedTag === "" || (article.tag_list && article.tag_list.includes(selectedTag));
     return matchesSearch && matchesTag;
   });
 
@@ -89,9 +88,7 @@ const Blogs = () => {
                   />
                   <div>
                     <p className="text-sm font-semibold">{article.user.name}</p>
-                    <p className="text-xs text-text-secondary">
-                      {article.readable_publish_date}
-                    </p>
+                    <p className="text-xs text-text-secondary">{article.readable_publish_date}</p>
                   </div>
                 </div>
                 <h2 className="text-xl font-bold text-accent mb-2">

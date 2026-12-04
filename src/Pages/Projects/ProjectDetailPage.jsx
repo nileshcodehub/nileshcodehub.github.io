@@ -14,9 +14,7 @@ import {
 function SectionHeader({ title, subtitle }) {
   return (
     <div className="mb-5 pb-3 border-b border-border-custom flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-      <h2 className="text-xl sm:text-2xl font-bold text-text-primary tracking-tight">
-        {title}
-      </h2>
+      <h2 className="text-xl sm:text-2xl font-bold text-text-primary tracking-tight">{title}</h2>
       {subtitle && <span className="text-xs text-text-secondary">{subtitle}</span>}
     </div>
   );
@@ -297,10 +295,7 @@ const ProjectDetailPage = () => {
             {data.learnings && data.learnings.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                 {data.learnings.map((learn, i) => (
-                  <div
-                    key={i}
-                    className="bg-card-bg/50 border border-border-custom p-4 rounded-xl"
-                  >
+                  <div key={i} className="bg-card-bg/50 border border-border-custom p-4 rounded-xl">
                     <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
                       {learn}
                     </p>
@@ -311,9 +306,7 @@ const ProjectDetailPage = () => {
 
             {data.futureRoadmap && data.futureRoadmap.length > 0 && (
               <div className="bg-card-bg/40 border border-border-custom rounded-2xl p-5">
-                <h3 className="text-sm font-bold text-text-primary mb-3">
-                  Next-Phase Roadmap
-                </h3>
+                <h3 className="text-sm font-bold text-text-primary mb-3">Next-Phase Roadmap</h3>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm text-text-secondary">
                   {data.futureRoadmap.map((item, i) => (
                     <li key={i} className="flex items-start gap-2">

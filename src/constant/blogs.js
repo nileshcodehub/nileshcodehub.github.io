@@ -46,8 +46,7 @@ export const Blogs = [
   {
     type_of: "article",
     id: 2472200,
-    title:
-      "How to Fix “Permission Denied (publickey)” When Using Git with GitHub on Windows",
+    title: "How to Fix “Permission Denied (publickey)” When Using Git with GitHub on Windows",
     description:
       "Description: If you're seeing Permission denied (publickey) when trying to push to GitHub using Git...",
     readable_publish_date: "May 30",
@@ -249,12 +248,7 @@ export const Blogs = [
     published_at: "2024-12-17T18:10:44Z",
     last_comment_at: "2024-12-17T18:10:44Z",
     reading_time_minutes: 3,
-    tag_list: [
-      "amazonapi",
-      "affiliatemarketing",
-      "amazonproducts",
-      "nodejsdevelopment",
-    ],
+    tag_list: ["amazonapi", "affiliatemarketing", "amazonproducts", "nodejsdevelopment"],
     tags: "amazonapi, affiliatemarketing, amazonproducts, nodejsdevelopment",
     user: {
       name: "Nilesh Kumar",
@@ -298,12 +292,7 @@ export const Blogs = [
     published_at: "2024-12-14T11:29:21Z",
     last_comment_at: "2024-12-16T23:43:43Z",
     reading_time_minutes: 4,
-    tag_list: [
-      "reactnative",
-      "voicerecorderapp",
-      "speechtotext",
-      "nileslabs",
-    ],
+    tag_list: ["reactnative", "voicerecorderapp", "speechtotext", "nileslabs"],
     tags: "reactnative, voicerecorderapp, speechtotext, nileslabs",
     user: {
       name: "Nilesh Kumar",
@@ -339,8 +328,7 @@ export const Blogs = [
       "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F4m7ep02af5k74b2mhisk.png",
     social_image:
       "https://media2.dev.to/dynamic/image/width=1000,height=500,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F4m7ep02af5k74b2mhisk.png",
-    canonical_url:
-      "https://dev.to/nileslabs/download-base64-audio-files-in-react-in-two-ways-28pl",
+    canonical_url: "https://dev.to/nileslabs/download-base64-audio-files-in-react-in-two-ways-28pl",
     created_at: "2024-11-16T07:02:59Z",
     edited_at: "2025-03-07T20:32:46Z",
     crossposted_at: null,
@@ -541,8 +529,7 @@ export const Blogs = [
   {
     type_of: "article",
     id: 2083149,
-    title:
-      "Mastering JavaScript Objects: Comparison, Manipulation, and Control Techniques",
+    title: "Mastering JavaScript Objects: Comparison, Manipulation, and Control Techniques",
     description:
       "JavaScript objects are incredibly powerful and versatile. They allow us to store complex data and...",
     readable_publish_date: "Nov 7 '24",

@@ -9,13 +9,7 @@ import userProfile from "./../../constant/constant.jsx";
 
 function DevInfo() {
   const navigate = useNavigate();
-  const {
-    profileName,
-    typeWriterTexts,
-    description,
-    profileImage,
-    profileLinks,
-  } = userProfile;
+  const { profileName, typeWriterTexts, description, profileImage, profileLinks } = userProfile;
   const { facebook, linkedin, whatsapp, phone, github } = profileLinks || {};
   const experienceLabel = getExperienceLabel();
 
@@ -50,11 +44,7 @@ function DevInfo() {
           </h1>
 
           <div className="text-lg sm:text-xl font-semibold text-text-secondary mb-4 flex justify-center lg:justify-start">
-            <Typewriter
-              texts={typeWriterTexts}
-              speed={100}
-              delayBetweenTexts={1000}
-            />
+            <Typewriter texts={typeWriterTexts} speed={100} delayBetweenTexts={1000} />
           </div>
 
           <p className="mb-7 text-sm sm:text-base text-text-secondary leading-relaxed max-w-lg mx-auto lg:mx-0">

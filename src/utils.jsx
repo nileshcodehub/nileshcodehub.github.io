@@ -18,9 +18,7 @@ export const handleOpenMail = () => {
 };
 
 export const handleOpenMaps = () => {
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    location
-  )}`;
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`;
   window.open(mapsUrl, "_blank", "noopener,noreferrer");
 };
 

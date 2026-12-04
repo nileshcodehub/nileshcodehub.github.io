@@ -44,14 +44,21 @@ export default defineConfig({
             if (id.includes("react-router")) {
               return "router-vendor";
             }
-            if (id.includes("react-dom") || id.includes(`${path.sep}react${path.sep}`) || id.includes("/react/")) {
+            if (
+              id.includes("react-dom") ||
+              id.includes(`${path.sep}react${path.sep}`) ||
+              id.includes("/react/")
+            ) {
               return "react-vendor";
             }
             if (id.includes("react-icons")) {
               return "icons-vendor";
             }
           }
-          if (id.includes("src/constant/projectsData") || id.includes("src\\constant\\projectsData")) {
+          if (
+            id.includes("src/constant/projectsData") ||
+            id.includes("src\\constant\\projectsData")
+          ) {
             return "projects-data";
           }
           if (id.includes("src/constant/blogs") || id.includes("src\\constant\\blogs")) {

@@ -1,11 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 
-const Typewriter = ({
-  texts,
-  className,
-  delayBetweenTexts = 1000,
-  speed = 100,
-}) => {
+const Typewriter = ({ texts, className, delayBetweenTexts = 1000, speed = 100 }) => {
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -31,10 +26,7 @@ const Typewriter = ({
   }, [currentTextIndex, displayText, isDeleting, texts, PAUSE_BETWEEN_TEXTS]);
 
   useEffect(() => {
-    const timer = setTimeout(
-      typeText,
-      isDeleting ? DELETING_SPEED : TYPING_SPEED
-    );
+    const timer = setTimeout(typeText, isDeleting ? DELETING_SPEED : TYPING_SPEED);
     return () => clearTimeout(timer);
   }, [typeText, isDeleting, DELETING_SPEED, TYPING_SPEED]);
 

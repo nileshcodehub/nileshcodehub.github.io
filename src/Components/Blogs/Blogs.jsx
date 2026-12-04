@@ -163,7 +163,10 @@ function DevToBlogFeed() {
 
                     {post.tag_list && post.tag_list.length > 0 && (
                       <p className="text-xs text-text-secondary/90 pt-1">
-                        {post.tag_list.slice(0, 4).map((tag) => `#${tag}`).join("  ")}
+                        {post.tag_list
+                          .slice(0, 4)
+                          .map((tag) => `#${tag}`)
+                          .join("  ")}
                       </p>
                     )}
                   </div>

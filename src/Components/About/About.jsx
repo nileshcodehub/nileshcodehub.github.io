@@ -12,10 +12,7 @@ function About() {
   } = userProfile;
 
   return (
-    <div
-      id="About"
-      className="text-text-primary px-4 py-8 sm:px-6 md:p-8 font-sans bg-bg"
-    >
+    <div id="About" className="text-text-primary px-4 py-8 sm:px-6 md:p-8 font-sans bg-bg">
       <div className="max-w-7xl mx-auto">
         {/* About Me Section */}
         <section className="mb-14 sm:mb-16">
@@ -39,11 +36,7 @@ function About() {
                 <div className="flex items-start">
                   <div className="w-1.5 h-16 bg-accent mr-3 sm:mr-4 shrink-0 rounded-full" />
                   <p className="text-text-secondary leading-relaxed text-base sm:text-lg">
-                    I’m a{" "}
-                    <span className="text-accent font-bold">
-                      {" "}
-                      {mainJobRole}{" "}
-                    </span>
+                    I’m a <span className="text-accent font-bold"> {mainJobRole} </span>
                     {aboutDescription}
                   </p>
                 </div>
@@ -57,9 +50,7 @@ function About() {
                         <span className="min-w-24 sm:min-w-32 md:min-w-40 font-semibold text-text-secondary shrink-0">
                           {item.title}
                         </span>
-                        <span className="min-w-0 wrap-break-word">
-                          : {item.value}
-                        </span>
+                        <span className="min-w-0 wrap-break-word">: {item.value}</span>
                       </li>
                     ))}
                   </ul>
@@ -84,9 +75,7 @@ function About() {
                       : ""
                   }`}
                 >
-                  <h3 className="text-lg font-bold text-text-primary">
-                    {pillar.title}
-                  </h3>
+                  <h3 className="text-lg font-bold text-text-primary">{pillar.title}</h3>
                   <p className="text-sm text-text-secondary text-left leading-relaxed">
                     {pillar.description}
                   </p>
@@ -107,9 +96,7 @@ function About() {
                   key={group.category}
                   className="bg-card-bg/60 border border-border-custom rounded-2xl p-5 sm:p-6"
                 >
-                  <h3 className="text-base font-bold text-accent mb-2">
-                    {group.category}
-                  </h3>
+                  <h3 className="text-base font-bold text-accent mb-2">{group.category}</h3>
                   <p className="text-sm text-text-secondary leading-relaxed">
                     {group.items.join(" · ")}
                   </p>

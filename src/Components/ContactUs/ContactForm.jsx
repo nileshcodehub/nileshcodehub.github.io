@@ -25,12 +25,7 @@ function ContactForm() {
     setIsLoading(true);
     setStatus("");
 
-    if (
-      !formData.name ||
-      !formData.email ||
-      !formData.subject ||
-      !formData.description
-    ) {
+    if (!formData.name || !formData.email || !formData.subject || !formData.description) {
       setStatus("Please fill in all fields");
       setIsLoading(false);
       return;
@@ -78,10 +73,7 @@ function ContactForm() {
       <div className="w-full max-w-2xl">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1
-            id="ContactMe"
-            className="text-4xl font-extrabold text-accent mb-4"
-          >
+          <h1 id="ContactMe" className="text-4xl font-extrabold text-accent mb-4">
             Get In Touch
           </h1>
           <p className="text-text-secondary text-lg">
@@ -91,9 +83,7 @@ function ContactForm() {
 
         {/* Quick Contact Options */}
         <div className="mb-8">
-          <h2 className="text-xl font-bold text-text-primary mb-4 text-center">
-            Quick Contact
-          </h2>
+          <h2 className="text-xl font-bold text-text-primary mb-4 text-center">Quick Contact</h2>
           <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 sm:gap-4">
             {/* Email */}
             <button
@@ -103,9 +93,7 @@ function ContactForm() {
             >
               <FaEnvelope className="text-xl text-accent group-hover:text-accent-hover transition-colors duration-200 shrink-0" />
               <div className="flex flex-col min-w-0">
-                <span className="text-xs text-text-secondary font-medium">
-                  Email
-                </span>
+                <span className="text-xs text-text-secondary font-medium">Email</span>
                 <span className="text-sm sm:text-base text-text-primary font-bold group-hover:text-accent transition-colors duration-200 break-all">
                   nilesh.document1@gmail.com
                 </span>
@@ -119,9 +107,7 @@ function ContactForm() {
             >
               <FaPhoneAlt className="text-xl text-accent group-hover:text-accent-hover transition-colors duration-200 shrink-0" />
               <div className="flex flex-col min-w-0">
-                <span className="text-xs text-text-secondary font-medium">
-                  Phone
-                </span>
+                <span className="text-xs text-text-secondary font-medium">Phone</span>
                 <span className="text-sm sm:text-base text-text-primary font-bold group-hover:text-accent transition-colors duration-200">
                   (+91) 9911148122
                 </span>
@@ -141,10 +127,7 @@ function ContactForm() {
             <div className="space-y-6">
               {/* Name Field */}
               <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-bold text-text-primary mb-2"
-                >
+                <label htmlFor="name" className="block text-sm font-bold text-text-primary mb-2">
                   Full Name
                 </label>
                 <input
@@ -161,10 +144,7 @@ function ContactForm() {
 
               {/* Email Field */}
               <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-bold text-text-primary mb-2"
-                >
+                <label htmlFor="email" className="block text-sm font-bold text-text-primary mb-2">
                   Email Address
                 </label>
                 <input
@@ -181,10 +161,7 @@ function ContactForm() {
 
               {/* Subject Field */}
               <div>
-                <label
-                  htmlFor="subject"
-                  className="block text-sm font-bold text-text-primary mb-2"
-                >
+                <label htmlFor="subject" className="block text-sm font-bold text-text-primary mb-2">
                   Subject
                 </label>
                 <input

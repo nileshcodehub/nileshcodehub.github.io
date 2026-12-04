@@ -10,8 +10,7 @@ export const CAREER_START = {
 export function getCompletedExperienceYears(referenceDate = new Date()) {
   const currentYear = referenceDate.getFullYear();
   const currentMonth = referenceDate.getMonth() + 1;
-  const totalMonths =
-    (currentYear - CAREER_START.year) * 12 + (currentMonth - CAREER_START.month);
+  const totalMonths = (currentYear - CAREER_START.year) * 12 + (currentMonth - CAREER_START.month);
   return Math.max(1, Math.floor(totalMonths / 12));
 }
 

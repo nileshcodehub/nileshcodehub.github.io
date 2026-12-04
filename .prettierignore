@@ -1,0 +1,8 @@
+dist
+node_modules
+package-lock.json
+yarn.lock
+.Projects_Details
+project_images
+public
+.agents

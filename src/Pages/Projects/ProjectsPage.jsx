@@ -49,8 +49,12 @@ const ProjectsPage = () => {
     return portfolioItems.filter((item) => {
       const data = item.projectData || item;
       const titleMatch = (item.title || data.name || "").toLowerCase().includes(normalizedQuery);
-      const aliasMatch = (item.aliasName || data.aliasName || "").toLowerCase().includes(normalizedQuery);
-      const descMatch = (item.description || data.description || "").toLowerCase().includes(normalizedQuery);
+      const aliasMatch = (item.aliasName || data.aliasName || "")
+        .toLowerCase()
+        .includes(normalizedQuery);
+      const descMatch = (item.description || data.description || "")
+        .toLowerCase()
+        .includes(normalizedQuery);
       const techMatch = (data.tech || []).some((t) => t.toLowerCase().includes(normalizedQuery));
 
       const matchesSearch = titleMatch || aliasMatch || descMatch || techMatch;
@@ -193,112 +197,112 @@ const ProjectsPage = () => {
                   key={item.id || idx}
                   className="bg-card-bg/80 border border-border-custom/80 hover:border-accent/50 rounded-3xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300 group"
                 >
-                    {/* Top Image / Gradient Box */}
-                    <div
-                      className="relative w-full aspect-video overflow-hidden bg-bg/50 cursor-pointer"
-                      onClick={() => navigate(`/project/${item.id}`)}
-                    >
-                      {cardImage ? (
-                        <img
-                          src={cardImage}
-                          alt={item.alt || item.title}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-linear-to-br from-accent/20 via-card-bg to-accent/40 flex items-center justify-center p-6 text-center">
-                          <h4 className="text-lg font-bold text-accent">{item.title}</h4>
-                        </div>
+                  {/* Top Image / Gradient Box */}
+                  <div
+                    className="relative w-full aspect-video overflow-hidden bg-bg/50 cursor-pointer"
+                    onClick={() => navigate(`/project/${item.id}`)}
+                  >
+                    {cardImage ? (
+                      <img
+                        src={cardImage}
+                        alt={item.alt || item.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-linear-to-br from-accent/20 via-card-bg to-accent/40 flex items-center justify-center p-6 text-center">
+                        <h4 className="text-lg font-bold text-accent">{item.title}</h4>
+                      </div>
+                    )}
+
+                    {/* Top Badges */}
+                    <div className="absolute top-3 left-3 right-3 flex justify-between items-center gap-2 pointer-events-none">
+                      {item.status && (
+                        <span
+                          className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full backdrop-blur-md shadow-xs ${
+                            item.status === "Live"
+                              ? "bg-emerald-500/90 text-white"
+                              : "bg-accent/90 text-white"
+                          }`}
+                        >
+                          {item.status}
+                        </span>
                       )}
 
-                      {/* Top Badges */}
-                      <div className="absolute top-3 left-3 right-3 flex justify-between items-center gap-2 pointer-events-none">
-                        {item.status && (
-                          <span
-                            className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full backdrop-blur-md shadow-xs ${
-                              item.status === "Live"
-                                ? "bg-emerald-500/90 text-white"
-                                : "bg-accent/90 text-white"
-                            }`}
-                          >
-                            {item.status}
-                          </span>
-                        )}
+                      {item.category && (
+                        <span className="bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold px-2.5 py-1 rounded-full border border-white/10">
+                          {item.category}
+                        </span>
+                      )}
+                    </div>
+                  </div>
 
-                        {item.category && (
-                          <span className="bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold px-2.5 py-1 rounded-full border border-white/10">
-                            {item.category}
+                  {/* Card Content */}
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      {/* Title & Alias */}
+                      <div className="mb-2">
+                        <h3
+                          className="text-xl font-bold text-text-primary hover:text-accent transition-colors cursor-pointer"
+                          onClick={() => navigate(`/project/${item.id}`)}
+                        >
+                          {item.title || data.name}
+                        </h3>
+                        {alias && (
+                          <p className="text-xs text-accent font-medium italic mt-0.5">
+                            Also known as: <span className="underline">{alias}</span>
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Description */}
+                      <p className="text-text-secondary text-xs md:text-sm line-clamp-3 mb-4 leading-relaxed">
+                        {item.description || data.description}
+                      </p>
+
+                      {/* Tech Badges */}
+                      <div className="flex flex-wrap gap-1.5 mb-6">
+                        {(data.tech || []).slice(0, 4).map((t, i) => (
+                          <span
+                            key={i}
+                            className="bg-bg text-text-secondary text-[11px] font-medium px-2.5 py-0.5 rounded-md border border-border-custom/50"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                        {(data.tech || []).length > 4 && (
+                          <span className="text-[11px] text-accent font-bold px-1 py-0.5">
+                            +{(data.tech || []).length - 4}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    {/* Card Content */}
-                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-                      <div>
-                        {/* Title & Alias */}
-                        <div className="mb-2">
-                          <h3
-                            className="text-xl font-bold text-text-primary hover:text-accent transition-colors cursor-pointer"
-                            onClick={() => navigate(`/project/${item.id}`)}
-                          >
-                            {item.title || data.name}
-                          </h3>
-                          {alias && (
-                            <p className="text-xs text-accent font-medium italic mt-0.5">
-                              Also known as: <span className="underline">{alias}</span>
-                            </p>
-                          )}
-                        </div>
+                    {/* Card Footer Actions */}
+                    <div className="pt-4 border-t border-border-custom/50 flex items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/project/${item.id}`)}
+                        className="flex items-center gap-1.5 text-accent hover:text-accent-hover font-bold text-xs cursor-pointer transition-colors"
+                      >
+                        <LuBookOpen className="w-3.5 h-3.5" />
+                        <span>View Technical Case Study</span>
+                      </button>
 
-                        {/* Description */}
-                        <p className="text-text-secondary text-xs md:text-sm line-clamp-3 mb-4 leading-relaxed">
-                          {item.description || data.description}
-                        </p>
-
-                        {/* Tech Badges */}
-                        <div className="flex flex-wrap gap-1.5 mb-6">
-                          {(data.tech || []).slice(0, 4).map((t, i) => (
-                            <span
-                              key={i}
-                              className="bg-bg text-text-secondary text-[11px] font-medium px-2.5 py-0.5 rounded-md border border-border-custom/50"
-                            >
-                              {t}
-                            </span>
-                          ))}
-                          {(data.tech || []).length > 4 && (
-                            <span className="text-[11px] text-accent font-bold px-1 py-0.5">
-                              +{(data.tech || []).length - 4}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Card Footer Actions */}
-                      <div className="pt-4 border-t border-border-custom/50 flex items-center justify-between gap-2">
+                      {item.link && (
                         <button
                           type="button"
-                          onClick={() => navigate(`/project/${item.id}`)}
-                          className="flex items-center gap-1.5 text-accent hover:text-accent-hover font-bold text-xs cursor-pointer transition-colors"
+                          onClick={() => handleNavigate(item.link)}
+                          className="p-2 text-text-secondary hover:text-accent rounded-full hover:bg-accent/10 transition-colors cursor-pointer"
+                          title="Visit Live Site"
+                          aria-label={`Visit ${item.title || data.name} live site`}
                         >
-                          <LuBookOpen className="w-3.5 h-3.5" />
-                          <span>View Technical Case Study</span>
+                          <LuExternalLink className="w-4 h-4" />
                         </button>
-
-                        {item.link && (
-                          <button
-                            type="button"
-                            onClick={() => handleNavigate(item.link)}
-                            className="p-2 text-text-secondary hover:text-accent rounded-full hover:bg-accent/10 transition-colors cursor-pointer"
-                            title="Visit Live Site"
-                            aria-label={`Visit ${item.title || data.name} live site`}
-                          >
-                            <LuExternalLink className="w-4 h-4" />
-                          </button>
-                        )}
-                      </div>
+                      )}
                     </div>
+                  </div>
                 </div>
               );
             })}

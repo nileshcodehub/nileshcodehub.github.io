@@ -65,15 +65,40 @@ const engineeringPillars = [
 const engineeringStack = [
   {
     category: "Frontend & UI",
-    items: ["React 19", "Next.js", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS", "MUI", "HTML5 / CSS3"],
+    items: [
+      "React 19",
+      "Next.js",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Tailwind CSS",
+      "MUI",
+      "HTML5 / CSS3",
+    ],
   },
   {
     category: "State, Data & Editors",
-    items: ["TanStack Query", "Zustand", "Redux Toolkit", "AG Grid Enterprise", "React Flow", "Monaco Editor", "React Hook Form", "Zod"],
+    items: [
+      "TanStack Query",
+      "Zustand",
+      "Redux Toolkit",
+      "AG Grid Enterprise",
+      "React Flow",
+      "Monaco Editor",
+      "React Hook Form",
+      "Zod",
+    ],
   },
   {
     category: "Backend & APIs",
-    items: ["Node.js", "Express.js", "GraphQL", "REST APIs", "PostgreSQL / Prisma", "MongoDB", "JWT / Web Crypto"],
+    items: [
+      "Node.js",
+      "Express.js",
+      "GraphQL",
+      "REST APIs",
+      "PostgreSQL / Prisma",
+      "MongoDB",
+      "JWT / Web Crypto",
+    ],
   },
   {
     category: "Tooling & Workflow",

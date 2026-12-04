@@ -23,9 +23,7 @@ export const EachItem = ({
         <p className="text-text-secondary font-semibold text-sm mt-0.5">{institution}</p>
 
         <div className="pl-1 sm:pl-2 mt-2">
-          {duration && (
-            <p className="text-text-secondary text-xs mb-3 font-mono">{duration}</p>
-          )}
+          {duration && <p className="text-text-secondary text-xs mb-3 font-mono">{duration}</p>}
 
           {description && (
             <p className="text-text-secondary leading-relaxed text-left text-sm mb-3">

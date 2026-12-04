@@ -67,11 +67,7 @@ const ContactMe = () => {
           >
             <FaLinkedinIn />
           </Link>
-          <Link
-            to={"https://wa.me/9911148122"}
-            target="_blank"
-            className="text-white text-2xl"
-          >
+          <Link to={"https://wa.me/9911148122"} target="_blank" className="text-white text-2xl">
             <FaWhatsapp />
           </Link>
         </div>

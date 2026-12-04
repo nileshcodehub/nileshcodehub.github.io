@@ -53,19 +53,25 @@ export default function CommandPalette({ isOpen, onClose, theme, toggleTheme }) 
     }
   }, [isOpen]);
 
-  const navigateSection = useCallback((sectionId) => {
-    onClose();
-    if (location.pathname !== "/") {
-      navigate("/", { state: { scrollTo: sectionId } });
-    } else {
-      scrollToSection(sectionId);
-    }
-  }, [location.pathname, navigate, onClose]);
+  const navigateSection = useCallback(
+    (sectionId) => {
+      onClose();
+      if (location.pathname !== "/") {
+        navigate("/", { state: { scrollTo: sectionId } });
+      } else {
+        scrollToSection(sectionId);
+      }
+    },
+    [location.pathname, navigate, onClose]
+  );
 
-  const navigateRoute = useCallback((path) => {
-    onClose();
-    navigate(path);
-  }, [navigate, onClose]);
+  const navigateRoute = useCallback(
+    (path) => {
+      onClose();
+      navigate(path);
+    },
+    [navigate, onClose]
+  );
 
   const handleCopyEmail = useCallback(async () => {
     if (!email) return;
@@ -210,7 +216,20 @@ export default function CommandPalette({ isOpen, onClose, theme, toggleTheme }) 
         (cmd.hint && cmd.hint.toLowerCase().includes(trimmed)) ||
         (cmd.keywords && cmd.keywords.toLowerCase().includes(trimmed))
     );
-  }, [projects, query, theme, copiedEmail, email, github, linkedin, navigateRoute, navigateSection, handleCopyEmail, toggleTheme, onClose]);
+  }, [
+    projects,
+    query,
+    theme,
+    copiedEmail,
+    email,
+    github,
+    linkedin,
+    navigateRoute,
+    navigateSection,
+    handleCopyEmail,
+    toggleTheme,
+    onClose,
+  ]);
 
   const clampedIndex = commands.length > 0 ? Math.min(activeIndex, commands.length - 1) : 0;
 

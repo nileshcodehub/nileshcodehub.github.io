@@ -8,10 +8,7 @@ const Experience = () => {
   return (
     <section className="bg-bg text-text-primary">
       {experience.length > 0 && (
-        <div
-          id="Experience"
-          className="max-w-7xl mx-auto py-10 px-4 sm:py-12 sm:px-8"
-        >
+        <div id="Experience" className="max-w-7xl mx-auto py-10 px-4 sm:py-12 sm:px-8">
           <Heading text="Experience" borderHeight={"h-9"} />
           <div className="ml-2 sm:ml-6 space-y-8 sm:space-y-10">
             {experience.map((exp, index) => (

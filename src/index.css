@@ -26,28 +26,28 @@
   scrollbar-color: var(--color-border) transparent;
 
   /* Default Theme: Dark (Obsidian Forest & Luminous Mint) */
-  --color-bg: #090D0B;
+  --color-bg: #090d0b;
   --color-card-bg: #111815;
-  --color-text-primary: #F4F3EF;
-  --color-text-secondary: #BACBC2;
-  --color-border: #1B2420;
-  --color-accent: #00E599;
-  --color-accent-hover: #00CC88;
-  --color-badge-bg: #11261E;
-  --color-badge-text: #00E599;
+  --color-text-primary: #f4f3ef;
+  --color-text-secondary: #bacbc2;
+  --color-border: #1b2420;
+  --color-accent: #00e599;
+  --color-accent-hover: #00cc88;
+  --color-badge-bg: #11261e;
+  --color-badge-text: #00e599;
 }
 
 .light {
   /* Light Theme: Neutral Minimalist & Vibrant Sunlit Orange */
-  --color-bg: #F9FAFB;
-  --color-card-bg: #FFFFFF;
+  --color-bg: #f9fafb;
+  --color-card-bg: #ffffff;
   --color-text-primary: #111827;
-  --color-text-secondary: #4B5563;
-  --color-border: #E5E7EB;
-  --color-accent: #F97316;
-  --color-accent-hover: #EA580C;
-  --color-badge-bg: #FFF7ED;
-  --color-badge-text: #F97316;
+  --color-text-secondary: #4b5563;
+  --color-border: #e5e7eb;
+  --color-accent: #f97316;
+  --color-accent-hover: #ea580c;
+  --color-badge-bg: #fff7ed;
+  --color-badge-text: #f97316;
 }
 
 ::-webkit-scrollbar {
@@ -88,5 +88,7 @@ body {
   padding: 0;
   background-color: var(--color-bg);
   color: var(--color-text-primary);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }

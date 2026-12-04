@@ -16,13 +16,17 @@ const PortfolioGrid = () => {
   );
 
   return (
-    <section id="Portfolio" className="text-text-primary px-4 py-8 sm:px-6 md:px-8 md:py-12 bg-bg relative">
+    <section
+      id="Portfolio"
+      className="text-text-primary px-4 py-8 sm:px-6 md:px-8 md:py-12 bg-bg relative"
+    >
       <div className="max-w-7xl mx-auto">
         <Heading text="Featured Projects" borderHeight={"h-9"} />
 
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 md:mb-10 gap-4">
           <p className="text-text-secondary text-sm max-w-xl">
-            Selected live enterprise applications and AI systems engineered for production deployment.
+            Selected live enterprise applications and AI systems engineered for production
+            deployment.
           </p>
 
           <button
@@ -64,7 +68,8 @@ const PortfolioGrid = () => {
               Browse All {totalProjectsCount} Projects &amp; Case Studies
             </h3>
             <p className="text-sm text-text-secondary mt-1 max-w-2xl">
-              Explore healthcare ERPs, pharmacy systems, voice AI tools, and mobile apps with architecture notes and screenshots.
+              Explore healthcare ERPs, pharmacy systems, voice AI tools, and mobile apps with
+              architecture notes and screenshots.
             </p>
           </div>
 

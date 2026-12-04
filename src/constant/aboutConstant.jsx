@@ -5,14 +5,7 @@ import frontEnd from "./../assets/images/icons/front-end.svg";
 import backend from "./../assets/images/icons/backend.svg";
 import api from "./../assets/images/icons/api.svg";
 import { SiRedux, SiJavascript, SiExpress, SiMongodb } from "react-icons/si";
-import {
-  FaUbuntu,
-  FaReact,
-  FaHtml5,
-  FaCss3,
-  FaNodeJs,
-  FaGitAlt,
-} from "react-icons/fa";
+import { FaUbuntu, FaReact, FaHtml5, FaCss3, FaNodeJs, FaGitAlt } from "react-icons/fa";
 import { RiNextjsLine } from "react-icons/ri";
 
 export const aboutProfileList = [

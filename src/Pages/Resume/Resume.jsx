@@ -6,6 +6,7 @@ import { LuDownload } from "react-icons/lu";
 const Resume = () => {
   return (
     <div className="pt-24 pb-12 min-h-screen bg-bg text-text-primary px-4 sm:px-6">
+      <title>Resume | Nilesh Kumar</title>
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-wrap justify-between items-center gap-3 mb-6 sm:mb-8">
           <h1 className="text-2xl sm:text-3xl font-bold text-accent">My Resume</h1>

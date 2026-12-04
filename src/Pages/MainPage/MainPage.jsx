@@ -31,6 +31,7 @@ function MainPage() {
 
   return (
     <div className="overflow-x-hidden scroll-smooth">
+      <title>Nilesh Kumar | Senior Frontend &amp; Full-Stack Engineer</title>
       <DevInfo />
       <About />
       <Experience />

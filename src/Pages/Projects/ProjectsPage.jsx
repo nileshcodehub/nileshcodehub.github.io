@@ -73,6 +73,7 @@ const ProjectsPage = () => {
 
   return (
     <div className="min-h-screen bg-bg text-text-primary pt-24 pb-16 px-4 sm:px-6 md:px-12 transition-colors duration-300">
+      <title>Projects &amp; Case Studies | Nilesh Kumar</title>
       {/* Top Header & Breadcrumb */}
       <div className="max-w-7xl mx-auto mb-8">
         <button
@@ -84,7 +85,7 @@ const ProjectsPage = () => {
           <span>Back to Home</span>
         </button>
 
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-8">
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-8">
           <div>
             <div className="flex items-center gap-3 mb-2">
               <Heading text="Projects & Case Studies" borderHeight="h-9" />
@@ -119,9 +120,9 @@ const ProjectsPage = () => {
         </div>
 
         {/* Search & Filter Controls */}
-        <div className="bg-card-bg/80 border border-border-custom rounded-3xl p-4 md:p-6 mb-10 shadow-xs flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="bg-card-bg/80 border border-border-custom rounded-3xl p-4 md:p-6 mb-10 shadow-xs flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
           {/* Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-1 md:pb-0 scrollbar-none">
+          <div className="flex items-center gap-2 overflow-x-auto w-full lg:w-auto pb-1 lg:pb-0 scrollbar-none">
             {CATEGORIES.map((cat) => (
               <button
                 type="button"
@@ -139,7 +140,7 @@ const ProjectsPage = () => {
           </div>
 
           {/* Search Input */}
-          <div className="relative w-full md:w-80">
+          <div className="relative w-full lg:w-80 shrink-0">
             <LuSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary" />
             <input
               type="text"

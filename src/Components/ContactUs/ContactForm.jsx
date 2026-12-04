@@ -89,13 +89,13 @@ function ContactForm() {
 
   return (
     <Motion.div
-      className="min-h-screen bg-bg flex items-center justify-center p-4 text-text-primary"
+      className="bg-bg flex items-center justify-center py-12 sm:py-16 px-4 sm:px-6 md:px-8 text-text-primary"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
     >
       <Motion.div
-        className="w-full max-w-2xl mt-12"
+        className="w-full max-w-2xl"
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}

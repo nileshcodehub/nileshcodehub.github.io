@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense, lazy } from "react";
+import React, { useState, useEffect, useCallback, Suspense, lazy } from "react";
 import "./App.css";
 import Header from "./Components/Header/Header";
 import MainPage from "./Pages/MainPage/MainPage";
@@ -10,6 +10,7 @@ const ProjectsPage = lazy(() => import("./Pages/Projects/ProjectsPage"));
 const ProjectDetailPage = lazy(() => import("./Pages/Projects/ProjectDetailPage"));
 const Blogs = lazy(() => import("./Pages/Blogs"));
 const Resume = lazy(() => import("./Pages/Resume/Resume"));
+const CommandPalette = lazy(() => import("./Components/CommandPalette/CommandPalette"));
 
 function PageLoader() {
   return (
@@ -26,6 +27,7 @@ function App() {
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem("theme") || "dark";
   });
+  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
 
   useEffect(() => {
     const root = window.document.documentElement;
@@ -39,16 +41,31 @@ function App() {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  const toggleTheme = () => {
+  useEffect(() => {
+    const handleShortcut = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setIsPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleShortcut);
+    return () => window.removeEventListener("keydown", handleShortcut);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
-  };
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation}>
         <div className="bg-bg text-text-primary min-h-screen transition-colors duration-300">
           <ScrollToTop />
-          <Header theme={theme} toggleTheme={toggleTheme} />
+          <Header
+            theme={theme}
+            toggleTheme={toggleTheme}
+            onOpenCommandPalette={() => setIsPaletteOpen(true)}
+          />
           <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<MainPage />} />
@@ -58,6 +75,16 @@ function App() {
               <Route path="/resume" element={<Resume />} />
             </Routes>
           </Suspense>
+          {isPaletteOpen && (
+            <Suspense fallback={null}>
+              <CommandPalette
+                isOpen={isPaletteOpen}
+                onClose={() => setIsPaletteOpen(false)}
+                theme={theme}
+                toggleTheme={toggleTheme}
+              />
+            </Suspense>
+          )}
         </div>
       </LazyMotion>
     </MotionConfig>

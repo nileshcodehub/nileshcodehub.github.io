@@ -1,5 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { m as Motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import {
+  LuCalendar,
+  LuHeart,
+  LuMessageSquare,
+  LuClock,
+  LuExternalLink,
+  LuArrowRight,
+} from "react-icons/lu";
 import Heading from "../../SharedComponent/Heading/Heading";
 import userProfile from "../../constant/constant.jsx";
 
@@ -10,7 +19,6 @@ function DevToBlogFeed() {
   const [shouldLoad, setShouldLoad] = useState(false);
   const sectionRef = useRef(null);
 
-  // Defer network + fallback bundle import until user scrolls near #Blogs
   useEffect(() => {
     const node = sectionRef.current;
     if (!node || shouldLoad) return;
@@ -70,12 +78,22 @@ function DevToBlogFeed() {
   }, [shouldLoad, devBlogProfileLink]);
 
   return (
-    <div ref={sectionRef} id="Blogs" className="text-text-primary min-h-screen px-4 py-8 sm:p-8 bg-bg">
-      <Heading text="My Latest Blogs" borderHeight={"h-9"} />
+    <section ref={sectionRef} id="Blogs" className="text-text-primary px-4 py-8 sm:p-8 bg-bg">
+      <div className="max-w-7xl mx-auto">
+        <Heading text="My Latest Blogs" borderHeight={"h-9"} />
 
-      <div className="container mx-auto">
+        <div className="flex justify-end mb-6">
+          <Link
+            to="/blogs"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover transition-colors"
+          >
+            <span>View All Articles</span>
+            <LuArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
         {loading ? (
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {[0, 1, 2].map((skeletonIdx) => (
               <div
                 key={skeletonIdx}
@@ -91,82 +109,105 @@ function DevToBlogFeed() {
             ))}
           </div>
         ) : (
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post) => (
-              <Motion.div
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {posts.slice(0, 6).map((post) => (
+              <Motion.article
                 key={post.id}
-                className="bg-card-bg border border-border-custom rounded-3xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300"
-                initial={{ opacity: 0, y: 24 }}
+                className="bg-card-bg border border-border-custom hover:border-accent/40 rounded-3xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, ease: "easeOut" }}
-                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
               >
-                {(post.cover_image || post.social_image) && (
-                  <div className="aspect-16/10 overflow-hidden border-b border-border-custom">
-                    <img
-                      src={post.cover_image || post.social_image}
-                      alt={post.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                )}
-
-                <div className="p-6 flex flex-col gap-3">
-                  <h3 className="text-xl font-bold text-accent hover:text-accent-hover transition-colors">
+                <div>
+                  {(post.cover_image || post.social_image) && (
                     <a
                       href={post.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:underline"
+                      className="block aspect-16/10 overflow-hidden border-b border-border-custom"
                     >
-                      {post.title}
+                      <img
+                        src={post.cover_image || post.social_image}
+                        alt={post.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-300"
+                      />
                     </a>
-                  </h3>
+                  )}
 
-                  <p className="text-text-secondary line-clamp-3 leading-relaxed text-sm">
-                    {post.description}
-                  </p>
+                  <div className="p-5 sm:p-6 flex flex-col gap-3">
+                    <div className="flex items-center justify-between gap-2 text-xs text-text-secondary font-mono">
+                      <span className="inline-flex items-center gap-1.5">
+                        <LuCalendar className="w-3.5 h-3.5 text-accent" />
+                        <span>{post.readable_publish_date}</span>
+                      </span>
+                      {post.reading_time_minutes && (
+                        <span className="inline-flex items-center gap-1">
+                          <LuClock className="w-3.5 h-3.5" />
+                          <span>{post.reading_time_minutes} min</span>
+                        </span>
+                      )}
+                    </div>
 
-                  <div className="space-y-2 text-xs text-text-secondary">
-                    <p className="flex items-center gap-2">
-                      <span className="text-accent font-semibold">📅 Published:</span>
-                      {post.readable_publish_date}
+                    <h3 className="text-xl font-bold text-accent hover:text-accent-hover transition-colors leading-snug">
+                      <a
+                        href={post.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:underline"
+                      >
+                        {post.title}
+                      </a>
+                    </h3>
+
+                    <p className="text-text-secondary line-clamp-3 leading-relaxed text-sm">
+                      {post.description}
                     </p>
 
                     {post.tag_list && post.tag_list.length > 0 && (
-                      <div className="flex flex-wrap gap-1 mt-3">
-                        {post.tag_list.map((tag, index) => (
-                          <span
-                            key={index}
-                            className="px-3 py-1 bg-badge-bg text-badge-text font-bold text-xs rounded-full border border-border-custom/50 shadow-2xs"
-                          >
-                            #{tag}
-                          </span>
-                        ))}
-                      </div>
+                      <p className="text-xs text-text-secondary/90 pt-1">
+                        {post.tag_list.slice(0, 4).map((tag) => `#${tag}`).join("  ")}
+                      </p>
                     )}
                   </div>
-
-                  <div className="mt-4 pt-4 border-t border-border-custom/60 flex items-center justify-between text-xs text-text-secondary font-medium">
-                    <span>💖 {post.public_reactions_count} reactions</span>
-                    <span>💬 {post.comments_count} comments</span>
-                  </div>
                 </div>
-              </Motion.div>
+
+                <div className="px-5 sm:px-6 py-4 border-t border-border-custom/60 flex items-center justify-between text-xs text-text-secondary">
+                  <div className="flex items-center gap-4">
+                    <span className="inline-flex items-center gap-1.5">
+                      <LuHeart className="w-3.5 h-3.5 text-accent" />
+                      <span>{post.public_reactions_count}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <LuMessageSquare className="w-3.5 h-3.5" />
+                      <span>{post.comments_count}</span>
+                    </span>
+                  </div>
+
+                  <a
+                    href={post.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-accent hover:underline"
+                  >
+                    <span>Read</span>
+                    <LuExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </Motion.article>
             ))}
           </div>
         )}
 
         {!loading && posts.length === 0 && (
           <div className="text-center text-text-secondary mt-12">
-            <p className="text-xl">No articles found</p>
+            <p className="text-lg">No articles found</p>
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 }
 

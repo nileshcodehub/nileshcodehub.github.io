@@ -6,45 +6,28 @@ import { EachItem } from "../Experience/EachItem";
 const Certificates = () => {
   const { certificates } = userProfile;
 
-  const container = {
-    hidden: {},
-    visible: {
-      transition: { staggerChildren: 0.25 },
-    },
-  };
-
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: "easeOut" },
-    },
-  };
-
   return (
-    <section>
+    <section className="bg-bg text-text-primary">
       {certificates && certificates.length > 0 && (
         <Motion.div
           id="Certificates"
-          className="bg-bg text-text-primary py-10 px-4 sm:py-12 sm:px-8 pb-14 sm:pb-16"
-          initial="hidden"
-          whileInView="visible"
+          className="max-w-7xl mx-auto py-10 px-4 sm:py-12 sm:px-8 pb-14 sm:pb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          variants={container}
+          transition={{ duration: 0.45 }}
         >
           <Heading text="Certificates" borderHeight={"h-9"} />
           <div className="ml-2 sm:ml-6 space-y-8 sm:space-y-10">
             {certificates.map((cert, index) => (
-              <Motion.div key={index} variants={fadeInUp}>
-                <EachItem
-                  title={cert.title}
-                  institution={cert.institution}
-                  duration={cert.duration}
-                  description={cert.description}
-                  image={cert.image || ""}
-                />
-              </Motion.div>
+              <EachItem
+                key={index}
+                title={cert.title}
+                institution={cert.institution}
+                duration={cert.duration}
+                description={cert.description}
+                image={cert.image || ""}
+              />
             ))}
           </div>
         </Motion.div>
@@ -54,4 +37,3 @@ const Certificates = () => {
 };
 
 export default Certificates;
-

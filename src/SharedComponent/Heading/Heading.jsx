@@ -1,5 +1,4 @@
-function Heading(props) {
-  const { text, borderHeight } = props;
+function Heading({ text, borderHeight = "h-9" }) {
   return (
     <div className="flex items-center">
       <div className={`border-b-2 border-accent ${borderHeight} flex-1 min-w-4`} />

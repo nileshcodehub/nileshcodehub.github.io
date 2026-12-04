@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { LuMenu, LuX, LuSun, LuMoon } from "react-icons/lu";
+import { LuMenu, LuX, LuSun, LuMoon, LuCommand } from "react-icons/lu";
 import { AnimatePresence, m as Motion } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
 import Logo from "./../../assets/images/nkLogo.webp";
 import { scrollToSection } from "../../utils";
 
-function Header({ theme, toggleTheme }) {
+function Header({ theme, toggleTheme, onOpenCommandPalette }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -14,7 +14,7 @@ function Header({ theme, toggleTheme }) {
     { id: "About", label: "About" },
     { id: "Experience", label: "Experience" },
     { id: "Certificates", label: "Certificates" },
-    { id: "Portfolio", label: "Portfolio" },
+    { id: "Portfolio", label: "Projects" },
     { id: "Blogs", label: "Blogs", path: "/blogs" },
     { id: "ContactMe", label: "Contact" },
     { id: "Resume", label: "Resume", path: "/resume" },
@@ -34,21 +34,11 @@ function Header({ theme, toggleTheme }) {
     }
   };
 
-  const linkAnimation = {
-    hidden: { opacity: 0, y: -20 },
-    visible: { opacity: 1, y: 0 },
-  };
-
   return (
     <div className="fixed top-0 right-0 left-0 z-50 flex flex-col items-center">
-      <Motion.header
-        className="bg-card-bg/85 backdrop-blur-md border border-border-custom shadow-xs z-50 w-[95%] max-w-7xl mt-3 sm:mt-4 px-4 sm:px-6 py-2 rounded-full flex justify-between items-center transition-all duration-300"
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-      >
+      <header className="bg-card-bg/85 backdrop-blur-md border border-border-custom shadow-xs z-50 w-[95%] max-w-7xl mt-3 sm:mt-4 px-4 lg:px-6 py-2 rounded-full flex justify-between items-center transition-all duration-300">
         {/* Logo */}
-        <Motion.button
+        <button
           type="button"
           onClick={() => {
             setIsMenuOpen(false);
@@ -60,39 +50,51 @@ function Header({ theme, toggleTheme }) {
           }}
           className="cursor-pointer focus:outline-hidden"
           aria-label="Go to Home"
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 0.6, ease: "backOut" }}
         >
-          <img src={Logo} alt="Nilesh Kumar logo" className="w-11 sm:w-12 h-8 sm:h-9 object-contain" />
-        </Motion.button>
+          <img
+            src={Logo}
+            alt="Nilesh Kumar logo"
+            className="w-11 sm:w-12 h-8 sm:h-9 object-contain"
+          />
+        </button>
 
         {/* Desktop Nav */}
         <nav className="hidden md:block" aria-label="Primary Navigation">
-          <ul className="flex space-x-6 items-center">
-            {links.map((link, index) => (
-              <Motion.li
-                key={link.id}
-                initial="hidden"
-                animate="visible"
-                variants={linkAnimation}
-                transition={{ delay: index * 0.1, duration: 0.4 }}
-              >
-                <Motion.button
-                  type="button"
-                  whileHover={{ scale: 1.05 }}
-                  className="cursor-pointer text-text-primary hover:text-accent transition-colors duration-200 font-medium text-sm"
-                  onClick={() => handleLinkClick(link)}
-                >
-                  {link.label}
-                </Motion.button>
-              </Motion.li>
-            ))}
+          <ul className="flex space-x-3.5 lg:space-x-6 items-center">
+            {links.map((link) => {
+              const isActive = link.path && location.pathname === link.path;
+              return (
+                <li key={link.id}>
+                  <button
+                    type="button"
+                    className={`cursor-pointer transition-colors duration-200 font-medium text-xs lg:text-sm whitespace-nowrap ${
+                      isActive ? "text-accent" : "text-text-primary hover:text-accent"
+                    }`}
+                    onClick={() => handleLinkClick(link)}
+                  >
+                    {link.label}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-1.5 sm:gap-3">
+          {/* Command Palette Trigger */}
+          {onOpenCommandPalette && (
+            <button
+              type="button"
+              onClick={onOpenCommandPalette}
+              aria-label="Open quick command palette"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-bg/70 hover:bg-bg border border-border-custom/80 hover:border-accent/50 text-text-secondary hover:text-text-primary text-xs font-mono transition-colors cursor-pointer"
+            >
+              <LuCommand className="w-3.5 h-3.5 text-accent" />
+              <span className="hidden sm:inline">K</span>
+            </button>
+          )}
+
           {/* Theme Toggle */}
           <button
             type="button"
@@ -114,7 +116,7 @@ function Header({ theme, toggleTheme }) {
             {isMenuOpen ? <LuX size={22} /> : <LuMenu size={22} />}
           </button>
         </div>
-      </Motion.header>
+      </header>
 
       {/* Mobile Menu Backdrop + Drawer */}
       <AnimatePresence>
@@ -133,26 +135,19 @@ function Header({ theme, toggleTheme }) {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25, ease: "easeInOut" }}
+              transition={{ duration: 0.2, ease: "easeInOut" }}
             >
               <ul className="flex flex-col space-y-3">
-                {links.map((link, index) => (
-                  <Motion.li
-                    key={link.id}
-                    initial={{ opacity: 0, y: -8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ delay: index * 0.04 }}
-                  >
-                    <Motion.button
+                {links.map((link) => (
+                  <li key={link.id}>
+                    <button
                       type="button"
-                      whileTap={{ scale: 0.98 }}
                       className="w-full text-left cursor-pointer text-text-primary hover:text-accent font-medium text-base py-2 border-b border-border-custom/30"
                       onClick={() => handleLinkClick(link)}
                     >
                       {link.label}
-                    </Motion.button>
-                  </Motion.li>
+                    </button>
+                  </li>
                 ))}
               </ul>
             </Motion.nav>

@@ -1,5 +1,4 @@
 import React from "react";
-import { m as Motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { portfolioItems } from "../../constant/projectsData.js";
 import Heading from "../../SharedComponent/Heading/Heading";
@@ -41,13 +40,9 @@ const PortfolioGrid = () => {
           {featuredProjects.map((item, index) => {
             const isEven = index % 2 === 0;
             return (
-              <Motion.article
+              <article
                 key={item.id || index}
                 className="bg-card-bg/70 border border-border-custom rounded-3xl p-4 sm:p-6 md:p-8 shadow-xs hover:border-accent/40 transition-colors duration-300"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: Math.min(index * 0.08, 0.25) }}
-                viewport={{ once: true }}
               >
                 <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 md:gap-8 items-center">
                   <div className={`lg:col-span-2 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
@@ -57,7 +52,7 @@ const PortfolioGrid = () => {
                     <ProjectDetail item={item.projectData || item} navigate={navigate} />
                   </div>
                 </div>
-              </Motion.article>
+              </article>
             );
           })}
         </div>

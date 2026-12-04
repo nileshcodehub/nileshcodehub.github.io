@@ -1,6 +1,5 @@
 import React, { useMemo, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { m as Motion } from "framer-motion";
 import { portfolioItems } from "../../constant/projectsData.js";
 import ProjectCarousel from "../../Components/Portfolio/ProjectCarousel.jsx";
 import { handleNavigate } from "../../utils.jsx";
@@ -99,12 +98,7 @@ const ProjectDetailPage = () => {
         </div>
 
         {/* Header Title & Metadata */}
-        <Motion.div
-          className="mb-10"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-        >
+        <div className="mb-10">
           <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium text-text-secondary mb-3">
             {project.status && (
               <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
@@ -173,7 +167,7 @@ const ProjectDetailPage = () => {
               )}
             </div>
           </div>
-        </Motion.div>
+        </div>
 
         {/* Screenshot Carousel Component */}
         <div className="mb-14">

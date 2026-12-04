@@ -2,7 +2,6 @@ import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { handleCall, handleOpenMail } from "../../utils";
 import { FaEnvelope, FaPhoneAlt } from "react-icons/fa";
-import { m as Motion } from "framer-motion";
 
 function ContactForm() {
   const [formData, setFormData] = useState({
@@ -74,39 +73,11 @@ function ContactForm() {
     }
   };
 
-  // Variants for staggered animations
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15 },
-    },
-  };
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-  };
-
   return (
-    <Motion.div
-      className="bg-bg flex items-center justify-center py-12 sm:py-16 px-4 sm:px-6 md:px-8 text-text-primary"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.8 }}
-    >
-      <Motion.div
-        className="w-full max-w-2xl"
-        initial={{ scale: 0.95, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-      >
+    <div className="bg-bg flex items-center justify-center py-12 sm:py-16 px-4 sm:px-6 md:px-8 text-text-primary">
+      <div className="w-full max-w-2xl">
         {/* Header */}
-        <Motion.div
-          className="text-center mb-8"
-          initial={{ y: -30, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6 }}
-        >
+        <div className="text-center mb-8">
           <h1
             id="ContactMe"
             className="text-4xl font-extrabold text-accent mb-4"
@@ -114,35 +85,23 @@ function ContactForm() {
             Get In Touch
           </h1>
           <p className="text-text-secondary text-lg">
-            Have a question or want to work together? I'd love to hear from you.
+            Have a question or want to work together? I&apos;d love to hear from you.
           </p>
-        </Motion.div>
+        </div>
 
         {/* Quick Contact Options */}
-        <Motion.div
-          className="mb-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-        >
-          <Motion.h2
-            className="text-xl font-bold text-text-primary mb-4 text-center"
-            variants={itemVariants}
-          >
+        <div className="mb-8">
+          <h2 className="text-xl font-bold text-text-primary mb-4 text-center">
             Quick Contact
-          </Motion.h2>
+          </h2>
           <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 sm:gap-4">
             {/* Email */}
-            <Motion.button
+            <button
               type="button"
               onClick={handleOpenMail}
-              className="group cursor-pointer flex items-center bg-card-bg hover:bg-accent/10 p-4 rounded-2xl w-full sm:w-auto min-w-0 justify-center gap-3 sm:gap-4 border border-border-custom hover:border-accent/40 shadow-xs hover:shadow-md transition-all duration-300 text-left"
-              variants={itemVariants}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
+              className="group cursor-pointer flex items-center bg-card-bg hover:bg-accent/10 p-4 rounded-2xl w-full sm:w-auto min-w-0 justify-center gap-3 sm:gap-4 border border-border-custom hover:border-accent/40 shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 text-left"
             >
-              <FaEnvelope className="text-xl text-accent group-hover:text-accent-hover transition-colors duration-300 shrink-0" />
+              <FaEnvelope className="text-xl text-accent group-hover:text-accent-hover transition-colors duration-200 shrink-0" />
               <div className="flex flex-col min-w-0">
                 <span className="text-xs text-text-secondary font-medium">
                   Email
@@ -151,17 +110,14 @@ function ContactForm() {
                   nilesh.document1@gmail.com
                 </span>
               </div>
-            </Motion.button>
+            </button>
             {/* Phone */}
-            <Motion.button
+            <button
               type="button"
               onClick={handleCall}
-              className="group cursor-pointer flex items-center bg-card-bg hover:bg-accent/10 p-4 rounded-2xl w-full sm:w-auto min-w-0 justify-center gap-3 sm:gap-4 border border-border-custom hover:border-accent/40 shadow-xs hover:shadow-md transition-all duration-300 text-left"
-              variants={itemVariants}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
+              className="group cursor-pointer flex items-center bg-card-bg hover:bg-accent/10 p-4 rounded-2xl w-full sm:w-auto min-w-0 justify-center gap-3 sm:gap-4 border border-border-custom hover:border-accent/40 shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 text-left"
             >
-              <FaPhoneAlt className="text-xl text-accent group-hover:text-accent-hover transition-colors duration-300 shrink-0" />
+              <FaPhoneAlt className="text-xl text-accent group-hover:text-accent-hover transition-colors duration-200 shrink-0" />
               <div className="flex flex-col min-w-0">
                 <span className="text-xs text-text-secondary font-medium">
                   Phone
@@ -170,34 +126,21 @@ function ContactForm() {
                   (+91) 9911148122
                 </span>
               </div>
-            </Motion.button>
+            </button>
           </div>
-          <Motion.div className="text-center mt-4" variants={itemVariants}>
+          <div className="text-center mt-4">
             <p className="text-text-secondary text-sm">
               Or fill out the form below for detailed inquiries
             </p>
-          </Motion.div>
-        </Motion.div>
+          </div>
+        </div>
 
         {/* Contact Form */}
-        <Motion.div
-          className="bg-card-bg border border-border-custom rounded-3xl shadow-xs overflow-hidden"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <Motion.form
-            onSubmit={handleSubmit}
-            className="p-5 sm:p-8"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-          >
+        <div className="bg-card-bg border border-border-custom rounded-3xl shadow-xs overflow-hidden">
+          <form onSubmit={handleSubmit} className="p-5 sm:p-8">
             <div className="space-y-6">
               {/* Name Field */}
-              <Motion.div variants={itemVariants}>
+              <div>
                 <label
                   htmlFor="name"
                   className="block text-sm font-bold text-text-primary mb-2"
@@ -214,10 +157,10 @@ function ContactForm() {
                   className="w-full px-4 py-3 bg-bg border border-border-custom rounded-xl text-text-primary placeholder-text-secondary/40 focus:outline-hidden focus:ring-2 focus:ring-accent/40 transition-all"
                   required
                 />
-              </Motion.div>
+              </div>
 
               {/* Email Field */}
-              <Motion.div variants={itemVariants}>
+              <div>
                 <label
                   htmlFor="email"
                   className="block text-sm font-bold text-text-primary mb-2"
@@ -234,10 +177,10 @@ function ContactForm() {
                   className="w-full px-4 py-3 bg-bg border border-border-custom rounded-xl text-text-primary placeholder-text-secondary/40 focus:outline-hidden focus:ring-2 focus:ring-accent/40 transition-all"
                   required
                 />
-              </Motion.div>
+              </div>
 
               {/* Subject Field */}
-              <Motion.div variants={itemVariants}>
+              <div>
                 <label
                   htmlFor="subject"
                   className="block text-sm font-bold text-text-primary mb-2"
@@ -254,10 +197,10 @@ function ContactForm() {
                   className="w-full px-4 py-3 bg-bg border border-border-custom rounded-xl text-text-primary placeholder-text-secondary/40 focus:outline-hidden focus:ring-2 focus:ring-accent/40 transition-all"
                   required
                 />
-              </Motion.div>
+              </div>
 
               {/* Description Field */}
-              <Motion.div variants={itemVariants}>
+              <div>
                 <label
                   htmlFor="description"
                   className="block text-sm font-bold text-text-primary mb-2"
@@ -274,47 +217,35 @@ function ContactForm() {
                   className="w-full px-4 py-3 bg-bg border border-border-custom rounded-xl text-text-primary placeholder-text-secondary/40 focus:outline-hidden focus:ring-2 focus:ring-accent/40 resize-vertical transition-all"
                   required
                 />
-              </Motion.div>
+              </div>
 
               {/* Submit Button */}
-              <Motion.button
+              <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-accent text-white font-bold py-4 px-6 rounded-xl shadow-xs hover:bg-accent-hover focus:ring-2 focus:ring-accent/40 disabled:opacity-50 cursor-pointer transition-colors"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                variants={itemVariants}
+                className="w-full bg-accent text-white font-bold py-4 px-6 rounded-xl shadow-xs hover:bg-accent-hover hover:scale-[1.01] active:scale-[0.99] focus:ring-2 focus:ring-accent/40 disabled:opacity-50 cursor-pointer transition-all"
               >
                 {isLoading ? "Sending..." : "Send Message"}
-              </Motion.button>
+              </button>
             </div>
-          </Motion.form>
+          </form>
 
           {/* Status Message */}
           {status && (
-            <Motion.div
-              className={`mx-8 mb-8 p-4 rounded-xl text-sm font-medium ${
+            <div
+              className={`mx-5 sm:mx-8 mb-6 sm:mb-8 p-4 rounded-xl text-sm font-medium ${
                 status.includes("successfully")
                   ? "bg-green-100 border border-green-300 text-green-800 dark:bg-green-950/20 dark:border-green-800 dark:text-green-200"
                   : "bg-red-100 border border-red-300 text-red-800 dark:bg-red-950/20 dark:border-red-800 dark:text-red-200"
               }`}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
             >
               {status}
-            </Motion.div>
+            </div>
           )}
-        </Motion.div>
+        </div>
 
         {/* Footer */}
-        <Motion.div
-          className="bg-card-bg/50 px-8 py-4 border-t border-border-custom mt-6 rounded-2xl"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
+        <div className="bg-card-bg/50 px-8 py-4 border-t border-border-custom mt-6 rounded-2xl">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-text-secondary">
             <span>Your information is secure and never shared</span>
             <div className="flex items-center space-x-4">
@@ -336,9 +267,9 @@ function ContactForm() {
               </span>
             </div>
           </div>
-        </Motion.div>
-      </Motion.div>
-    </Motion.div>
+        </div>
+      </div>
+    </div>
   );
 }
 

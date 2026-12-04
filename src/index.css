@@ -10,13 +10,6 @@
   --color-accent-hover: var(--color-accent-hover);
   --color-badge-bg: var(--color-badge-bg);
   --color-badge-text: var(--color-badge-text);
-
-  --animate-float: float 6s ease-in-out infinite;
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
 }
 
 :root {

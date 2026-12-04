@@ -1,4 +1,3 @@
-import { m as Motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 export const EachItem = ({
@@ -66,13 +65,7 @@ export const EachItem = ({
 
       {/* Right Image */}
       {image && (
-        <Motion.div
-          className="shrink-0 w-full pl-5 sm:pl-8 md:w-auto mt-2 md:mt-0 md:ml-4 md:pl-0"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          viewport={{ once: true }}
-        >
+        <div className="shrink-0 w-full pl-5 sm:pl-8 md:w-auto mt-2 md:mt-0 md:ml-4 md:pl-0">
           <img
             src={image}
             alt={title}
@@ -80,7 +73,7 @@ export const EachItem = ({
             decoding="async"
             className="w-full h-auto max-h-72 md:h-40 md:max-w-56 lg:max-w-72 md:w-auto object-cover rounded-2xl border border-border-custom shadow-xs"
           />
-        </Motion.div>
+        </div>
       )}
     </div>
   );

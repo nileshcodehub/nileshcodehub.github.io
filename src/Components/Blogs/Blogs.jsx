@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { m as Motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   LuCalendar,
@@ -111,13 +110,9 @@ function DevToBlogFeed() {
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {posts.slice(0, 6).map((post) => (
-              <Motion.article
+              <article
                 key={post.id}
                 className="bg-card-bg border border-border-custom hover:border-accent/40 rounded-3xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
               >
                 <div>
                   {(post.cover_image || post.social_image) && (
@@ -196,7 +191,7 @@ function DevToBlogFeed() {
                     <LuExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
-              </Motion.article>
+              </article>
             ))}
           </div>
         )}

@@ -1,4 +1,3 @@
-import { m as Motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { BsWhatsapp } from "react-icons/bs";
 import { FaFacebookF, FaGithub, FaLinkedinIn, FaPhoneAlt } from "react-icons/fa";
@@ -64,16 +63,14 @@ function DevInfo() {
 
           {/* CTA Buttons */}
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-8">
-            <Motion.button
+            <button
               type="button"
               onClick={() => navigate("/projects")}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="bg-accent text-white px-6 py-3 rounded-full font-bold text-sm shadow-xs hover:bg-accent-hover transition-colors cursor-pointer inline-flex items-center gap-2"
+              className="bg-accent text-white px-6 py-3 rounded-full font-bold text-sm shadow-xs hover:bg-accent-hover hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer inline-flex items-center gap-2"
             >
               <span>Explore Case Studies</span>
               <LuArrowRight className="w-4 h-4" />
-            </Motion.button>
+            </button>
 
             <button
               type="button"

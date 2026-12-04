@@ -1,6 +1,5 @@
 import Heading from "../../SharedComponent/Heading/Heading";
 import userProfile from "../../constant/constant.jsx";
-import { m as Motion } from "framer-motion";
 
 function About() {
   const {
@@ -13,7 +12,10 @@ function About() {
   } = userProfile;
 
   return (
-    <div id="About" className="text-text-primary px-4 py-8 sm:px-6 md:p-8 font-sans bg-bg">
+    <div
+      id="About"
+      className="text-text-primary px-4 py-8 sm:px-6 md:p-8 font-sans bg-bg"
+    >
       <div className="max-w-7xl mx-auto">
         {/* About Me Section */}
         <section className="mb-14 sm:mb-16">
@@ -37,7 +39,11 @@ function About() {
                 <div className="flex items-start">
                   <div className="w-1.5 h-16 bg-accent mr-3 sm:mr-4 shrink-0 rounded-full" />
                   <p className="text-text-secondary leading-relaxed text-base sm:text-lg">
-                    I’m a <span className="text-accent font-bold"> {mainJobRole} </span>
+                    I’m a{" "}
+                    <span className="text-accent font-bold">
+                      {" "}
+                      {mainJobRole}{" "}
+                    </span>
                     {aboutDescription}
                   </p>
                 </div>
@@ -51,7 +57,9 @@ function About() {
                         <span className="min-w-24 sm:min-w-32 md:min-w-40 font-semibold text-text-secondary shrink-0">
                           {item.title}
                         </span>
-                        <span className="min-w-0 break-words">: {item.value}</span>
+                        <span className="min-w-0 wrap-break-word">
+                          : {item.value}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -68,21 +76,21 @@ function About() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {engineeringPillars.map((pillar, index) => (
-                <Motion.div
+                <div
                   key={pillar.id}
                   className={`bg-card-bg p-6 rounded-3xl flex flex-col gap-3 border border-border-custom shadow-xs hover:border-accent/40 transition-colors duration-300 ${
-                    index === 2 && engineeringPillars.length === 3 ? "md:col-span-2 lg:col-span-1" : ""
+                    index === 2 && engineeringPillars.length === 3
+                      ? "md:col-span-2 lg:col-span-1"
+                      : ""
                   }`}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.08 }}
-                  viewport={{ once: true }}
                 >
-                  <h3 className="text-lg font-bold text-text-primary">{pillar.title}</h3>
+                  <h3 className="text-lg font-bold text-text-primary">
+                    {pillar.title}
+                  </h3>
                   <p className="text-sm text-text-secondary text-left leading-relaxed">
                     {pillar.description}
                   </p>
-                </Motion.div>
+                </div>
               ))}
             </div>
           </section>
